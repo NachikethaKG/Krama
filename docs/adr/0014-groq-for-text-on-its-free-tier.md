@@ -48,6 +48,13 @@ A spike on the 16 public gate tasks (`benchmarks/results/real-sites-groq/`) gave
 - **Results name their model.** Gate and benchmark results from Groq runs are kept apart from Gemini runs
   (`real-sites-groq/`). The exit-gate write-up says which provider produced which result.
 
+## Update (2026-11-28, same day)
+Groq's free tier also caps **tokens per day**, which its per-minute headers don't show. `gpt-oss-120b` refused
+with a per-day 429 after about **240,000 input tokens** (118 calls). For Krama, that daily token cap is the
+limit that binds, not the 1,000 requests: a step decision sends 1,000–6,000 tokens. Across the three models
+that is still roughly 10× the useful daily Gemini budget seen in the gate. The provider now sets aside a model
+that is out for the day for an hour, and only the LLM's own failure makes a gate task `quota` (#482).
+
 ## Consequences
 - A free-tier user can run many more tasks a day: about 1,000 requests per model instead of 20.
 - Groq sees less of a big page (14,000 characters). On very long pages the element a task needs may fall outside
