@@ -503,7 +503,8 @@ class InProcessExecutor:
         budget = _Recovery(max_replans=env.max_replans_per_run)
         self._paused_s[job.run_id] = 0.0
         stored: dict[int, dict[str, Any]] = {}
-        if job.kind == "reverify" and job.source_workflow_id is not None:
+        replay = job.kind in ("do_it", "reverify")
+        if replay and job.source_workflow_id is not None:
             stored = await store.stored_targets(job.source_workflow_id)
         t0 = time.perf_counter()
         i = 0
@@ -515,11 +516,22 @@ class InProcessExecutor:
                     message=f"The run took longer than {env.run_timeout_s:g} s (pauses not counted)",
                 )  # fmt: skip
                 return None
+            # A replay picks the same-named element closest to where it was recorded (#482); a high-risk step
+            # never guesses between look-alikes.
+            executor.near = _recorded_box(stored.get(step.seq)) if replay and step.risk != "high" else None
             out = await self._attempt(
                 job, step, executor, observer, page, budget.retry_count, verify_timeout_s
             )
             if out is None:
                 return None  # stopped by the policy, or cancelled
+            if replay and out.unclear and not step.expected_state.model_dump(exclude_none=True):
+                # The recorded run went on past this step with nothing to check (step mode, ADR 0011): the
+                # page showed no change. A replay does the same once the action ran, at the unclear step's
+                # lower confidence; later steps still have to prove themselves (#482).
+                rows.append(self._row(job, step, out))
+                budget.succeeded()
+                i += 1
+                continue
             if out.by_hand_pending:
                 by_hand = await self._by_hand(job, steps, i, rows, observer, page, verify_timeout_s)
                 if by_hand == "stopped":
@@ -1444,3 +1456,11 @@ def _viewport(config: SessionConfig) -> dict[str, Any]:
         "height": config.viewport_height,
         "device_scale_factor": config.device_scale_factor,
     }
+
+
+def _recorded_box(target: dict[str, Any] | None) -> tuple[float, float, float, float] | None:
+    """The stored step's element box (page pixels), if the workflow recorded one."""
+    box = (target or {}).get("bbox")
+    if isinstance(box, (list, tuple)) and len(box) == 4:
+        return (float(box[0]), float(box[1]), float(box[2]), float(box[3]))
+    return None
