@@ -273,9 +273,11 @@ def trouble_of(statuses: list[str]) -> str | None:
 
 
 def with_trouble(result: SiteResult, trouble: str | None) -> SiteResult:
-    """Only a run the provider stopped is no verdict. One that verified got past the trouble (another model
-    answered), so what failed after it, such as the no-LLM replay, is a real finding (trello-list, #482)."""
-    if trouble is not None and result.outcome != "verified":
+    """Only a run the provider stopped is no verdict: its failure says the LLM couldn't answer ("The LLM
+    couldn't decide the next step", "The LLM is unavailable"). Any other outcome got past the trouble
+    (another model answered), so it is a real finding: a replay that failed (trello-list), a wrong page
+    (crates-versions on Groq, #482)."""
+    if trouble is not None and result.outcome != "verified" and "LLM" in (result.why or ""):
         result.why = f"{result.outcome}: {result.why or ''}"[:300]
         result.outcome = trouble
     return result
@@ -483,10 +485,6 @@ def main(argv: list[str] | None = None) -> int:
             flush=True,
         )
         write_results(args.out, gate_file, [saved[t.name] for t in load_tasks() if t.name in saved])
-        if r.outcome == "quota":
-            print("Stopping: the provider refused for quota during that task. Run again after midnight "
-                  "Pacific to resume.")  # fmt: skip
-            break
     results = [saved.get(t.name) or SiteResult(t.name, t.site) for t in load_tasks()]
     write_results(args.out, gate_file, results)
     print("\n" + markdown(results))

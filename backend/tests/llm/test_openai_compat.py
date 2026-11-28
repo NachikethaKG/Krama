@@ -181,3 +181,14 @@ def test_groq_sees_a_smaller_page() -> None:
     assert Settings(_env_file=None, llm_provider="groq").page_budget == 14_000
     assert Settings(_env_file=None, llm_provider="gemini").page_budget == 24_000
     assert Settings(_env_file=None, llm_provider="groq", page_budget_chars=9_000).page_budget == 9_000
+
+
+async def test_a_model_out_for_the_day_is_asked_last_next_time() -> None:
+    # Groq's free tier caps tokens a day too: gpt-oss-120b ran out near 240,000 on 2026-11-28 (#482).
+    llm, sent = provider(limited(PER_DAY), reply('{"ok": true}'), reply('{"ok": true}'))
+
+    first = await ask(llm)
+    second = await ask(llm)
+
+    assert (first.model, second.model) == ("b", "b")
+    assert [s["model"] for s in sent] == ["a", "b", "b"]

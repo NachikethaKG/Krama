@@ -75,6 +75,8 @@ class OpenAICompatProvider:
         self._client = client
         self._sleep = sleep
         self._json_object_only: set[str] = set()
+        self._out_until: dict[str, float] = {}
+        """Models out of their daily quota (Groq: tokens or requests per day), tried last until then."""
 
     async def generate[M: BaseModel](
         self, *, system: str, prompt: str, schema: type[M], image: bytes | None = None
@@ -85,7 +87,7 @@ class OpenAICompatProvider:
         waits: list[float] = []
         waited = 0.0
         while True:
-            for model in self._models:
+            for model in self._order():
                 value = await self._try_model(model, system, prompt, schema, attempts, waits)
                 if value is not None:
                     return LLMResult[M](value=value, model=model, attempts=attempts)
@@ -129,6 +131,10 @@ class OpenAICompatProvider:
                 daily = bool(_PER_DAY.search(message))
                 status: AttemptStatus = "quota_exhausted" if daily else "rate_limited"
                 attempts.append(_attempt(model, status, t0, http_code=429, message=message))
+                if daily:
+                    # Groq's free tier also caps tokens a day (gpt-oss-120b stopped near 240,000 on
+                    # 2026-11-28): don't ask this model first again for an hour.
+                    self._out_until[model] = time.monotonic() + 3600
                 if not daily:
                     waits.append(_retry_after(response, message))
                 return None
@@ -161,6 +167,11 @@ class OpenAICompatProvider:
             attempts.append(_attempt(model, "ok", t0, http_code=200, **tokens))
             return value
         return None
+
+    def _order(self) -> list[str]:
+        """The models in order, with those out of their daily quota last."""
+        now = time.monotonic()
+        return sorted(self._models, key=lambda m: self._out_until.get(m, 0) > now)
 
     def _body(self, model: str, system: str, prompt: str, schema: type[BaseModel]) -> dict[str, Any]:
         json_schema = schema.model_json_schema()

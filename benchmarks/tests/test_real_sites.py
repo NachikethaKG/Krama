@@ -148,9 +148,12 @@ def test_a_run_that_verified_despite_a_503_keeps_its_verdict() -> None:
     # replay failed. That replay failure is a finding, not provider trouble.
     survived = SiteResult("t", "T", outcome="verified", replay="failed", replay_llm_calls=0)
     stopped = SiteResult("s", "S", outcome="failed", why="The LLM couldn't decide the next step")
+    wrong = SiteResult("w", "W", outcome="wrong_page", why="ended on '/crates/tokio'")
 
     assert with_trouble(survived, "llm_down").outcome == "verified"
     assert with_trouble(stopped, "llm_down").outcome == "llm_down"
+    # crates-versions on Groq, 2026-11-28: one model out for the day, another answered, the page was wrong.
+    assert with_trouble(wrong, "quota").outcome == "wrong_page"
     assert stopped.why == "failed: The LLM couldn't decide the next step"
 
 
