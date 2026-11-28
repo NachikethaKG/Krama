@@ -136,7 +136,10 @@ async def test_an_undecided_step_pauses_instead_of_asking_vision(
     svc = services(sessions, tmp_path, reply(GOOD_PLAN), verifier=LayeredVerifier(NoVision()))
     async with Api(svc) as api:
         workflow_id = await verified_workflow(api, site)
-        await change_step(sessions, workflow_id, 3, expected_state={})  # nothing the cheap checks can see
+        # Only `absent`, which never proves a step on its own: the cheap checks can't decide (#482: an empty
+        # expected state now counts as "nothing to check" and is accepted, see the test below).
+        gone = {"absent": [{"role": "heading", "name": "Nothing like this"}]}
+        await change_step(sessions, workflow_id, 3, expected_state=gone)
 
         run_id = await start(api, workflow_id)
         await wait_status(api, run_id, "paused")
@@ -145,6 +148,23 @@ async def test_an_undecided_step_pauses_instead_of_asking_vision(
 
     pause = next(e for e in stream if e["type"] == "run.paused")
     assert (pause["reason"], pause["step_seq"]) == ("verification_unclear", 3)
+
+
+async def test_a_step_recorded_with_nothing_to_check_is_accepted_once_it_ran(
+    sessions: Sessions, tmp_path: Path, site: str
+) -> None:
+    # Step mode records an empty expected state when the page showed no change (ADR 0011). The recorded run
+    # went on past it, so a replay does too, at lower confidence; the later steps still prove themselves.
+    svc = services(sessions, tmp_path, reply(GOOD_PLAN))
+    async with Api(svc) as api:
+        workflow_id = await verified_workflow(api, site)
+        await change_step(sessions, workflow_id, 3, expected_state={})
+
+        run, stream = await do_it(api, workflow_id)
+
+    types = [e["type"] for e in stream]
+    assert run.status == "verified", stream[-1]
+    assert "run.paused" not in types
 
 
 @pytest.mark.parametrize(

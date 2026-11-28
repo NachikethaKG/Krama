@@ -92,3 +92,33 @@ async def test_twin_search_boxes_take_the_first() -> None:
             "els => els.map(e => e.value)"
         )
         assert values == ["asyncio.gather", ""]
+
+
+async def test_a_replay_picks_the_same_named_link_closest_to_where_it_was() -> None:
+    # crates.io's search results showed two links named "tokio"; the recorded run clicked the second (#482).
+    from app.agent import ActionExecutor
+    from app.contracts_gen.common_schema import Action, Target
+
+    page_html = """<title>Results</title><main>
+        <p style="height:40px"><a href="#a" onclick="window.picked='a'">tokio</a></p>
+        <div style="height:300px"></div>
+        <p><a href="#b" onclick="window.picked='b'">tokio</a></p></main>"""
+
+    async def serve(route: Route) -> None:
+        await route.fulfill(status=200, content_type="text/html", body=page_html)
+
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        await session.context.route(f"{FAKE_SITE}/**", serve)
+        await session.page.goto("/")
+        executor = ActionExecutor(session.page)
+        second = await session.page.get_by_role("link", name="tokio").nth(1).bounding_box()
+        assert second is not None
+        link = Target(role="link", name="tokio")
+
+        unsure = await executor.execute(Action(type="click"), link)
+        executor.near = (second["x"] + 3, second["y"] + 2, second["width"], second["height"])
+        picked = await executor.execute(Action(type="click"), link)
+
+        assert unsure.error is not None and unsure.error.code == "ambiguous_target"
+        assert picked.ok, picked.error
+        assert await session.page.evaluate("window.picked") == "b"
