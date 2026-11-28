@@ -100,6 +100,10 @@ class ActionExecutor:
         self._settle_ms = settle_ms
         """Wait after a navigate: on GitHub a button clicked before the page's scripts have loaded does
         nothing ("New label" opened no dialog, #89)."""
+        self.near: tuple[float, float, float, float] | None = None
+        """Where a replayed step's element was when the workflow was recorded (x, y, width, height in page
+        pixels). Among several same-named elements, a replay then picks the closest (#482: crates.io lists
+        two "tokio" links). The caller sets it per step, never for a high-risk step."""
         self._last_filled: Locator | None = None
         self._filled: list[tuple[Locator, str, str]] = []
         """(field, value, description) of every fill since the last navigate, for the check before a click.
@@ -269,12 +273,40 @@ class ActionExecutor:
         twin = await self._pick_twin_search(target)
         if twin is not None:
             return twin, "role"
+        closest = await self._pick_closest(target, several)
+        if closest is not None:
+            return closest, "role"
         picked = await self._pick_with_vision(target, instruction, several, attempts)
         if picked is None:
             raise _UnresolvedTargetError(
                 "ambiguous_target", f"several elements match {_describe(target)} and none could be picked"
             )
         return picked, "vision"
+
+    async def _pick_closest(self, target: Target, several: list[Locator]) -> Locator | None:
+        """With `near` set (a replay): the same-named element whose centre is closest to where the recorded
+        one was. Exactly-named ones first, else the role matches. Deterministic and free, so before vision."""
+        if self.near is None:
+            return None
+        group = several[0]
+        if target.role and target.name:
+            exact = self._page.get_by_role(target.role, name=target.name, exact=True).filter(visible=True)  # type: ignore[arg-type]
+            if await exact.count() > 1:
+                group = exact
+        x, y, w, h = self.near
+        cx, cy = x + w / 2, y + h / 2
+        scroll = await self._scroll()  # bounding_box() is in the viewport; `near` is in page pixels
+        best: tuple[float, int] | None = None
+        for i in range(min(await group.count(), 20)):
+            box = await group.nth(i).bounding_box()
+            if box is None:
+                continue
+            bx = box["x"] + scroll.x + box["width"] / 2
+            by = box["y"] + scroll.y + box["height"] / 2
+            d = (bx - cx) ** 2 + (by - cy) ** 2
+            if best is None or d < best[0]:
+                best = (d, i)
+        return group.nth(best[1]) if best is not None else None
 
     async def _pick_twin_search(self, target: Target) -> Locator | None:
         """The first of several visible search boxes with exactly the same name. They do the same thing: the
