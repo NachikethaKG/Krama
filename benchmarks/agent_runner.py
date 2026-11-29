@@ -70,7 +70,7 @@ class AgentRunner:
 
     def __init__(
         self,
-        target_url: str = "http://localhost:3001",
+        target_url: str = "http://127.0.0.1:3001",
         site: str | None = "gitea",
         login: bool = True,
         auto_approve: bool = True,
@@ -131,6 +131,10 @@ class AgentRunner:
                 cwd=self.repo_root,
                 capture_output=True,
                 text=True,
+                # The CLI prints UTF-8 (curly quotes in step text); Windows' default (cp1252) can't decode
+                # it, the output came back None and the run crashed (#482).
+                encoding="utf-8",
+                errors="replace",
                 timeout=self.timeout,
                 env=env,
                 check=False,
