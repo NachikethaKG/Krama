@@ -128,5 +128,12 @@ def _appeared(old: list[AriaNode], new: list[AriaNode]) -> list[ElementRef]:
 
 def _gone(old: list[AriaNode], new: list[AriaNode]) -> list[ElementRef]:
     before, after = _named(old), _named(new)
-    lost = _ranked(k for k in before if k not in after)
+    # An `absent` check matches names as case-insensitive substrings, like Playwright's locators. So a name
+    # that is part of a same-role name still on the page can't be recorded as gone: on Codeberg the heading
+    # "New repository" went away, but "Creating a new repository on the command line" stayed, and the run
+    # failed a step that had worked (#482).
+    still = {(r, n.lower()) for r, n in after}
+    lost = _ranked(
+        k for k in before if k not in after and not any(r == k[0] and k[1].lower() in n for r, n in still)
+    )
     return [ElementRef(role=r, name=n) for r, n in lost[:MAX_ABSENT]]
