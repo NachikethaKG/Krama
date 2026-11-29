@@ -145,3 +145,38 @@ async def test_terms_must_be_confirmed(sessions: Sessions, tmp_path: Path, site:
         response = await api.client.post("/sites/sign-in", json={"url": f"{site}/signin", "terms_ok": False})
 
     assert response.status_code == 422
+
+
+class CountingStore(ProfileStore):
+    """A profile store that counts the sites runs asked it for."""
+
+    def __init__(self, *args: Any) -> None:
+        super().__init__(*args)
+        self.asked: list[str] = []
+
+    async def load(self, user_id: Any, site: str) -> Any:
+        self.asked.append(site)
+        return await super().load(user_id, site)
+
+
+async def test_a_reverify_on_any_site_uses_the_owners_sign_in(
+    sessions: Sessions, tmp_path: Path, site: str
+) -> None:
+    # #482: trello-list's reverify opened Trello signed out (its homepage) and couldn't find the board.
+    from tests.api.test_flow import reply
+    from tests.api.test_reverify import reverify, verified_workflow
+    from tests.runs.test_runner import GOOD_PLAN
+
+    store = CountingStore(sessions, Fernet.generate_key().decode())
+    svc = services(sessions, tmp_path, reply(GOOD_PLAN), profiles=store)
+    svc.profiles = store
+    svc.target = lambda url: target_setup(url, SETTINGS)
+    svc.executor._env.target = lambda job: target_setup(job.target_url, SETTINGS)  # type: ignore[union-attr]
+    async with Api(svc) as api:
+        workflow_id = await verified_workflow(api, site)
+        before = len(store.asked)
+
+        run, _ = await reverify(api, workflow_id)
+
+    assert run.status == "verified"
+    assert store.asked[before:] == [site]

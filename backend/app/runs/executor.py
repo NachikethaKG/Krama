@@ -376,7 +376,9 @@ class InProcessExecutor:
             await self._sign_in(job, target)
             return
         profile = None
-        own_account = job.kind == "do_it" or (job.kind == "task" and target.anonymous_ok)
+        # A reverify on any other site replays a workflow the owner recorded signed in: it needs their
+        # session too, or it checks the steps on the signed-out page (#482: trello-list saw the homepage).
+        own_account = job.kind == "do_it" or (job.kind in ("task", "reverify") and target.anonymous_ok)
         if own_account and target.login_path is not None and env.profiles is not None:
             # The user's own account (ADR 0007): their session, never the shared test account's. On any other
             # site (ADR 0012) a run without a stored session runs signed out: most pages are public.
