@@ -38,8 +38,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--target",
-        default="http://localhost:3001",
-        help="Target site URL (default: http://localhost:3001)",
+        # 127.0.0.1, not localhost: on Windows localhost tries IPv6 first and a navigate stalled (#482).
+        default="http://127.0.0.1:3001",
+        help="Target site URL (default: http://127.0.0.1:3001)",
     )
     parser.add_argument(
         "--site",

@@ -29,7 +29,7 @@ DEMO_EMAIL = "demo@krama.dev"
 class ApiAgentRunner:
     def __init__(
         self,
-        target_url: str = "http://localhost:3001",
+        target_url: str = "http://127.0.0.1:3001",
         api_url: str = "http://127.0.0.1:8000/api/v1",
         timeout: float = 300.0,
         poll_s: float = 1.0,
