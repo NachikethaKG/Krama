@@ -172,3 +172,20 @@ def test_a_dialog_with_a_new_field_is_a_change() -> None:
         ("combobox", "Search"),
         ("listbox", "Search results"),
     }
+
+
+def test_a_name_still_inside_another_on_the_page_is_not_recorded_as_gone() -> None:
+    # Codeberg, 2026-11-29: "Create repository" led to the new repo, whose page has the heading "Creating a
+    # new repository on the command line". "New repository" can't be checked as absent there (substrings).
+    before = state("/repo/create", '- heading "New repository" [level=1]\n- link "Migrate repository"')
+    after = state(
+        "/Vishwas/notes-demo",
+        '- heading "Quick guide"\n- heading "Creating a new repository on the command line"',
+    )
+    create = Target(role="button", name="Create repository")
+
+    change = observed_change(before, after, Action(type="click"), create)
+
+    assert change is not None and change.absent is not None
+    assert [(a.role, a.name) for a in change.absent] == [("link", "Migrate repository")]
+    assert RuleVerifier().verify(change, after).verified
