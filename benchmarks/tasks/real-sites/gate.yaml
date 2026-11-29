@@ -8,16 +8,19 @@
 
 tasks:
   # --- no account ---------------------------------------------------------------------------------------------
-  - name: gutenberg-search
-    site: Project Gutenberg
-    target: https://www.gutenberg.org
-    prompt: Search Project Gutenberg for Pride and Prejudice and open the book's page
-    success: { url_matches: "^/ebooks/\\d+" }
-  - name: gutenberg-top
-    site: Project Gutenberg
-    target: https://www.gutenberg.org
-    prompt: Open the list of the most downloaded books
-    success: { url_matches: "^/browse/scores/top" }
+  # Open Library replaced Project Gutenberg (2026-11-29, #482): Gutenberg showed "Temporarily Down for
+  # Maintenance" for more than two days, so its tasks could not run. Open Library was checked with Krama's
+  # headless browser and the policy's barrier check first.
+  - name: openlibrary-search
+    site: Open Library
+    target: https://openlibrary.org
+    prompt: Search Open Library for Pride and Prejudice and open the book's page
+    success: { url_matches: "^/(works|books)/OL\\d+[WM]" }
+  - name: openlibrary-trending
+    site: Open Library
+    target: https://openlibrary.org
+    prompt: Open the list of books trending today
+    success: { url_matches: "^/trending/daily" }
 
   # RubyGems, crates.io and MusicBrainz replaced PyPI, npm and timeanddate.com (2026-11-28, #482): those three
   # show every headless browser a CAPTCHA (Fastly's "Client Challenge" on PyPI), so no model could do their
