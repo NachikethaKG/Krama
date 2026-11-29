@@ -19,7 +19,7 @@ from app.llm import LLMAttempt
 type ActionErrorCode = Literal[
     "invalid_action", "target_not_found", "ambiguous_target", "timeout", "action_failed"
 ]
-type LocatorStrategy = Literal["role", "label", "text", "selector", "form", "vision"]
+type LocatorStrategy = Literal["role", "label", "text", "selector", "form", "vision", "near"]
 """How the target was found: ARIA role + name, aria-label/<label>, visible text, CSS selector, or among
 several role/text matches: the one in the form the previous step filled in, or a vision pick."""
 
@@ -104,6 +104,8 @@ class ActionExecutor:
         """Where a replayed step's element was when the workflow was recorded (x, y, width, height in page
         pixels). Among several same-named elements, a replay then picks the closest (#482: crates.io lists
         two "tokio" links). The caller sets it per step, never for a high-risk step."""
+        self._option: str | None = None
+        """The option a select action chooses, while its target is being found."""
         self._last_filled: Locator | None = None
         self._filled: list[tuple[Locator, str, str]] = []
         """(field, value, description) of every fill since the last navigate, for the check before a click.
@@ -139,6 +141,8 @@ class ActionExecutor:
         try:
             _validate(action, target)
             if target is not None and (target.role or target.selector):
+                # A select's option names the dropdown when nothing else does (MusicBrainz, #482).
+                self._option = action.value if action.type == "select" else None
                 locator, strategy = await self._resolve(target, instruction, attempts)
                 context = await element_context(locator)
                 bbox, scroll = await self._page_bbox(locator)
@@ -244,6 +248,12 @@ class ActionExecutor:
         anything = strategies[0][1]
         for _, loc in strategies[1:]:
             anything = anything.or_(loc)
+        if self._option and target.role in ("combobox", "listbox"):
+            # A closed select's options aren't visible: wait for the dropdown that offers the option too.
+            offering = self._page.locator("select").filter(
+                has=self._page.locator("option", has_text=self._option)
+            )
+            anything = anything.or_(offering)
         try:
             await anything.filter(visible=True).first.wait_for(state="visible")
         except PlaywrightTimeoutError:
@@ -251,8 +261,14 @@ class ActionExecutor:
             code: ActionErrorCode = "timeout" if hidden else "target_not_found"
             raise _UnresolvedTargetError(code, f"no visible element for {_describe(target)}") from None
 
+        control = target.role in _CONTROL_ROLES
         several: list[Locator] = []
         for strategy, loc in strategies:
+            if control and strategy == "text":
+                # A control named by the text beside it (an unnamed checkbox in a to-do row): clicking that
+                # text is not clicking the control (on Habitica it opened the edit dialog, #482). The control
+                # nearest to the text is picked below instead.
+                continue
             visible = loc.filter(visible=True)
             count = await visible.count()
             if count == 1:
@@ -265,6 +281,10 @@ class ActionExecutor:
                     return exact, "role"
             if count > 1 and strategy in ("role", "text"):
                 several.append(visible)
+        if control and not several:
+            near = await self._pick_near_text(target) or await self._pick_select_offering(target)
+            if near is not None:
+                return near, "near"
         if not several:
             raise _UnresolvedTargetError("target_not_found", f"no visible element for {_describe(target)}")
         in_form = await self._pick_in_filled_form(several)
@@ -307,6 +327,44 @@ class ActionExecutor:
             if best is None or d < best[0]:
                 best = (d, i)
         return group.nth(best[1]) if best is not None else None
+
+    async def _pick_near_text(self, target: Target) -> Locator | None:
+        """A control without that name, nearest to the visible text `target.name` (#482): unnamed checkboxes
+        on Habitica and the-internet, MusicBrainz's unnamed search-type select. Same row first: vertical
+        distance counts three times the horizontal gap. None when no text matches, no control is close
+        (`_NEAR_PX`), or two are equally close: the step then fails as before instead of guessing."""
+        if not target.role or not target.name:
+            return None
+        texts: list[list[float]] = await self._page.evaluate(_TEXT_BOXES, target.name)
+        if not texts:
+            return None
+        controls = self._page.get_by_role(target.role).filter(visible=True)  # type: ignore[arg-type]
+        scroll = await self._scroll()
+        scored: list[tuple[float, int]] = []
+        for i in range(min(await controls.count(), 50)):
+            box = await controls.nth(i).bounding_box()
+            if box is None:
+                continue
+            cx, cy = box["x"] + scroll.x + box["width"] / 2, box["y"] + scroll.y + box["height"] / 2
+            best = min(_near_score(cx, cy, box["width"], t) for t in texts)
+            scored.append((best, i))
+        scored.sort()
+        if not scored or scored[0][0] > _NEAR_PX:
+            return None
+        if len(scored) > 1 and scored[1][0] - scored[0][0] < 4:
+            return None  # two controls equally close: don't guess
+        return controls.nth(scored[0][1])
+
+    async def _pick_select_offering(self, target: Target) -> Locator | None:
+        """For a select action: the one visible dropdown that offers the option being chosen, when no dropdown
+        has the target's name (MusicBrainz's search type has no label at all, #482). None if none or several
+        offer it."""
+        if target.role not in ("combobox", "listbox") or not self._option:
+            return None
+        offering = self._page.locator("select").filter(
+            has=self._page.locator("option", has_text=self._option), visible=True
+        )
+        return offering if await offering.count() == 1 else None
 
     async def _pick_twin_search(self, target: Target) -> Locator | None:
         """The first of several visible search boxes with exactly the same name. They do the same thing: the
@@ -450,3 +508,37 @@ def _describe(target: Target) -> str:
 
 def _first_line(e: Exception) -> str:
     return str(e).strip().splitlines()[0][:300] if str(e).strip() else type(e).__name__
+
+
+_CONTROL_ROLES = frozenset(
+    {"checkbox", "radio", "switch", "combobox", "listbox", "textbox", "searchbox", "spinbutton", "slider"}
+)
+"""Roles a step may name by the text beside them when they have no name of their own."""
+
+_NEAR_PX = 300.0
+"""How far (weighted, page pixels) a control may be from its text to count as the one meant."""
+
+# Boxes (page pixels) of the visible text nodes that say the name: exactly first, else containing it.
+_TEXT_BOXES = """(name) => {
+  const want = name.trim().toLowerCase(), exact = [], partial = [];
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walk.nextNode(); node && exact.length + partial.length < 40; node = walk.nextNode()) {
+    const text = (node.textContent || "").trim().toLowerCase();
+    if (!text || !text.includes(want)) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const r = range.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    (text === want ? exact : partial).push([r.x + scrollX, r.y + scrollY, r.width, r.height]);
+  }
+  return exact.length ? exact : partial;
+}"""
+
+
+def _near_score(cx: float, cy: float, width: float, text: list[float]) -> float:
+    """Distance from a control's centre to a text box: the vertical gap weighs three times the horizontal one,
+    so the control in the same row wins over one straight above or below."""
+    x, y, w, h = text
+    dy = abs(cy - (y + h / 2))
+    gap = max(x - (cx + width / 2), cx - width / 2 - (x + w), 0.0)
+    return dy * 3 + gap

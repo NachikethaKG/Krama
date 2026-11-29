@@ -195,3 +195,9 @@ def test_the_decider_never_touches_a_captcha() -> None:
     # #482: a model on PyPI's image CAPTCHA "filled" it, played its audio and clicked Submit. The policy now
     # stops there first; this rule is the second line.
     assert "CAPTCHA" in DECIDE_SYSTEM and "never touch it" in DECIDE_SYSTEM
+
+
+def test_the_decider_names_an_unnamed_control_by_the_text_beside_it() -> None:
+    # #482: Habitica's to-do checkboxes and MusicBrainz's search-type select have no names.
+    assert "a bare `- checkbox`" in DECIDE_SYSTEM
+    assert "the option you choose as the name" in DECIDE_SYSTEM

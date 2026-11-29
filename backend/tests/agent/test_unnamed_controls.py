@@ -1,0 +1,114 @@
+"""Controls without a name of their own, named by the text beside them (#482). Without vision: on the
+free tier the Gemini vision quota is often spent, and Habitica, the-internet and MusicBrainz all have them."""
+
+import pytest
+from playwright.async_api import Page, Route
+
+from app.agent import ActionExecutor, PlaywrightSession, SessionConfig
+from app.contracts_gen.common_schema import Action, Target
+from tests.agent.conftest import FAKE_SITE
+
+pytestmark = pytest.mark.anyio
+
+
+async def opened(session: PlaywrightSession, body: str) -> Page:
+    html = f"<title>Page</title><main>{body}</main>"
+
+    async def serve(route: Route) -> None:
+        await route.fulfill(status=200, content_type="text/html", body=html)
+
+    await session.context.route(f"{FAKE_SITE}/**", serve)
+    await session.page.goto("/")
+    return session.page
+
+
+async def checked(page: Page) -> list[bool]:
+    result: list[bool] = await page.locator("input[type=checkbox]").evaluate_all(
+        "els => els.map(e => e.checked)"
+    )
+    return result
+
+
+async def test_an_unnamed_checkbox_is_the_one_in_the_row_of_its_text() -> None:
+    # Habitica: the to-do's text opens its edit dialog; its checkbox has no name.
+    rows = """<ul>
+      <li><input type="checkbox"> <span onclick="window.opened='milk'">Buy milk</span></li>
+      <li><input type="checkbox"> <span onclick="window.opened='plants'">Water the plants</span></li>
+    </ul>"""
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        page = await opened(session, rows)
+
+        result = await ActionExecutor(page).execute(
+            Action(type="click"), Target(role="checkbox", name="Water the plants")
+        )
+
+        assert result.ok, result.error
+        assert result.strategy == "near"
+        assert await checked(page) == [False, True]
+        assert await page.evaluate("window.opened") is None  # the text itself was not clicked
+
+
+async def test_text_beside_the_checkbox_in_the_same_form() -> None:
+    # the-internet's Checkboxes example: two checkboxes, each followed by a bare text node.
+    form = (
+        '<form id="checkboxes"><input type="checkbox"> checkbox 1<br>'
+        '<input type="checkbox" checked> checkbox 2</form>'
+    )
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        page = await opened(session, form)
+
+        result = await ActionExecutor(page).execute(
+            Action(type="click"), Target(role="checkbox", name="checkbox 1")
+        )
+
+        assert result.ok, result.error
+        assert await checked(page) == [True, True]
+
+
+async def test_an_unlabelled_dropdown_is_the_one_offering_the_option() -> None:
+    # MusicBrainz's search type: a select with no label at all, next to the search box.
+    header = """<input type="search" aria-label="Query">
+      <select><option>Artist</option><option>Release group</option></select>"""
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        page = await opened(session, header)
+
+        result = await ActionExecutor(page).execute(
+            Action(type="select", value="Release group"), Target(role="combobox", name="Release group")
+        )
+
+        assert result.ok, result.error
+        assert await page.locator("select").input_value() == "Release group"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        # Two checkboxes equally close to the text: no guess.
+        '<p><input type="checkbox"> Remember me <input type="checkbox"></p>',
+        # The text is far from any checkbox.
+        '<p>Remember me</p><div style="height:900px"></div><input type="checkbox">',
+    ],
+)
+async def test_no_guess_when_no_control_is_clearly_the_one(body: str) -> None:
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        page = await opened(session, body)
+
+        result = await ActionExecutor(page).execute(
+            Action(type="click"), Target(role="checkbox", name="Remember me")
+        )
+
+        assert not result.ok
+        assert not any(await checked(page))
+
+
+async def test_a_named_checkbox_still_wins() -> None:
+    body = '<label><input type="checkbox"> Water the plants</label><p><input type="checkbox"> other</p>'
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        page = await opened(session, body)
+
+        result = await ActionExecutor(page).execute(
+            Action(type="click"), Target(role="checkbox", name="Water the plants")
+        )
+
+        assert result.ok and result.strategy == "role"
+        assert await checked(page) == [True, False]
