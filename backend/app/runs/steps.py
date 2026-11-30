@@ -7,6 +7,7 @@ something that was already true before can't prove the click worked (phase-1-tog
 """
 
 import asyncio
+import re
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
@@ -16,7 +17,7 @@ from urllib.parse import urlsplit
 from playwright.async_api import Page, Request, Response
 
 from app.agent import ActionExecutor, ActionResult
-from app.contracts_gen.common_schema import ExpectedState
+from app.contracts_gen.common_schema import ElementRef, ExpectedState
 from app.contracts_gen.plan_schema import PlannedStep
 from app.ports.models import ObservedState, StepRef
 from app.ports.observer import Observer
@@ -198,8 +199,10 @@ def already_done(step: PlannedStep, out: StepOutcome) -> bool:
 
     - its element isn't on the page (not found; an ambiguous element is still there, so it doesn't count);
     - its expected state is only "these are gone" (`absent`), plus at most other dialogs that appeared
-      (closing one popup can open the next: "You have received Standard Backgrounds");
-    - each of those is gone on the page as it is: the closed popup, and the dialogs it led to.
+      (closing one popup can open the next: "You have received Standard Backgrounds") and those dialogs'
+      own parts: a heading with a dialog's name, a button that closes it ("You Reached Level 2", #482);
+    - each of those is gone on the page as it is: the closed popup, and the dialogs it led to with their
+      headings. A close button isn't checked: another one may be on the page for something else.
 
     A step expected to reach a URL, fill a field, or show anything but a dialog is never "already done"."""
     error = out.result.error
@@ -209,13 +212,18 @@ def already_done(step: PlannedStep, out: StepOutcome) -> bool:
     if expected.model_dump(exclude_none=True, exclude={"absent", "visible"}):
         return False
     chained = expected.visible or []
-    if any(ref.role not in _DIALOGS for ref in chained):
-        return False
-    gone = ExpectedState(absent=[*expected.absent, *chained])
-    return RuleVerifier().verify(gone, out.observed).verified
+    dialogs = {ref.name.casefold() for ref in chained if ref.role in _DIALOGS and ref.name}
+    gone: list[ElementRef] = []
+    for ref in chained:
+        if ref.role in _DIALOGS or (ref.role == "heading" and (ref.name or "").casefold() in dialogs):
+            gone.append(ref)
+        elif not (dialogs and ref.role == "button" and _CLOSES.fullmatch((ref.name or "").strip())):
+            return False
+    return RuleVerifier().verify(ExpectedState(absent=[*expected.absent, *gone]), out.observed).verified
 
 
 _DIALOGS = frozenset({"dialog", "alertdialog"})
+_CLOSES = re.compile(r"(?i)close|ok(ay)?|got it|dismiss|done|continue|Ã—|x")
 
 
 def step_ref(step: PlannedStep) -> StepRef:

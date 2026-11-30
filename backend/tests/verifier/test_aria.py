@@ -87,3 +87,14 @@ def test_a_placeholder_line_before_the_value_is_skipped() -> None:
 
     assert title.value == "Bug: fix login"
     assert body.value == ""
+
+
+def test_a_dropdowns_value_is_its_selected_option() -> None:
+    # A <select> (MusicBrainz's search type, #482): the choice shows only as the option marked [selected].
+    snapshot = (
+        '- combobox "Type:":\n  - option "Artist"\n  - option "Release group" [selected]\n'
+        '- combobox "Sort":\n  - option "Name"\n- option "Elsewhere" [selected]'
+    )
+    nodes = parse_aria_snapshot(snapshot)
+
+    assert [n.value for n in nodes if n.role == "combobox"] == ["Release group", ""]

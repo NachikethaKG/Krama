@@ -116,6 +116,45 @@ GONE = {"absent": [{"role": "heading", "name": "New Stuff by Bailey"}]}
             "target_not_found",
             True,
         ),
+        # Ticking the to-do levelled the owner up: the dialog came with its heading and Close button. This
+        # time the to-do is already done and no dialog shows (a Close button elsewhere doesn't matter).
+        (
+            {
+                **GONE,
+                "visible": [
+                    {"role": "dialog", "name": "You Reached Level 2"},
+                    {"role": "heading", "name": "You Reached Level 2"},
+                    {"role": "button", "name": "Close"},
+                ],
+            },
+            TASKS + '\n- button "Close"',
+            "target_not_found",
+            True,
+        ),
+        # The dialog's heading is still showing: not done.
+        (
+            {
+                **GONE,
+                "visible": [
+                    {"role": "dialog", "name": "You Reached Level 2"},
+                    {"role": "heading", "name": "You Reached Level 2"},
+                ],
+            },
+            TASKS + '\n- heading "You Reached Level 2" [level=2]',
+            "target_not_found",
+            False,
+        ),
+        # A heading or button that isn't part of a dialog is something the step had to make appear.
+        (
+            {
+                **GONE,
+                "visible": [{"role": "dialog", "name": "Level up"}, {"role": "heading", "name": "Inbox"}],
+            },
+            TASKS,
+            "target_not_found",
+            False,
+        ),
+        ({**GONE, "visible": [{"role": "button", "name": "Close"}]}, TASKS, "target_not_found", False),
         # The next popup is there: the chain did happen, so the step isn't skipped.
         (
             {**GONE, "visible": [{"role": "dialog", "name": "Tasks"}]},
