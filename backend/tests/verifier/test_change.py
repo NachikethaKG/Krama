@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from app.contracts_gen.common_schema import Action, ExpectedState, Target
+from app.contracts_gen.common_schema import Action, ExpectedState, FieldValue, Target
 from app.ports.models import ObservedState
 from app.verifier import RuleVerifier
 from app.verifier.change import observed_change
@@ -189,3 +189,20 @@ def test_a_name_still_inside_another_on_the_page_is_not_recorded_as_gone() -> No
     assert change is not None and change.absent is not None
     assert [(a.role, a.name) for a in change.absent] == [("link", "Migrate repository")]
     assert RuleVerifier().verify(change, after).verified
+
+
+def test_a_choice_in_a_dropdown_is_a_change() -> None:
+    # Before #482 the choice was invisible: the replay check and the stall count both saw nothing happen.
+    before = state(
+        "/search", '- combobox "Type:":\n  - option "Artist" [selected]\n  - option "Release group"'
+    )
+    after = state(
+        "/search", '- combobox "Type:":\n  - option "Artist"\n  - option "Release group" [selected]'
+    )
+
+    expected = observed_change(
+        before, after, Action(type="select", value="Release group"), Target(role="combobox", name="Type:")
+    )
+
+    assert expected is not None
+    assert expected.field_values == [FieldValue(role="combobox", name="Type:", value="Release group")]
