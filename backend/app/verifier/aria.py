@@ -63,6 +63,8 @@ def parse_aria_snapshot(snapshot: str) -> list[AriaNode]:
         value = _unquote((m.group("value") or "").strip())
         if role in _FIELDS and not value:
             value = _child_text(lines, i + 1, len(line) - len(line.lstrip()))
+        if role == "combobox" and not value:
+            value = _selected_option(lines, i + 1, len(line) - len(line.lstrip()))
         attrs = {k.strip(): (v or "").strip() for k, v in _ATTR.findall(m.group("attrs") or "")}
         nodes.append(AriaNode(role=role, name=name, value=value, attrs=attrs))
     return nodes
@@ -78,6 +80,19 @@ def _child_text(lines: list[str], start: int, indent: int) -> str:
             return _unquote(child["value"].strip())
         if _PROPERTY.match(line) is None:
             break
+    return ""
+
+
+def _selected_option(lines: list[str], start: int, indent: int) -> str:
+    """A `<select>`'s value: the name of its option marked `[selected]` (#482). Playwright writes no value on
+    the combobox line itself (`- combobox "Type:":` + `  - option "Release group" [selected]`), so without
+    this a choice in a dropdown looked like nothing had changed (MusicBrainz's search type)."""
+    for line in lines[start:]:
+        if len(line) - len(line.lstrip()) <= indent:
+            break
+        m = _LINE.match(line)
+        if m is not None and m.group("role") == "option" and "[selected" in (m.group("attrs") or ""):
+            return (m.group("name") or "").replace('\\"', '"')
     return ""
 
 
