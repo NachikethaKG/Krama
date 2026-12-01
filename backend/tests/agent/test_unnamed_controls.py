@@ -163,3 +163,32 @@ async def test_of_two_same_named_links_the_one_inside_this_page(path: str, opene
 
         assert result.ok is (opened is not None)
         assert await page.evaluate("window.opened") == opened
+
+
+async def test_same_named_links_to_the_same_place_are_one_choice() -> None:
+    # Gitea's dashboard (#482): the repository in the activity feed and in the repository list.
+    body = """<a href="/demo/bench-issues" onclick="window.opened='feed';return false">demo/bench-issues</a>
+      <a href="/demo/bench-issues" onclick="window.opened='list';return false">demo/bench-issues</a>"""
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        page = await opened(session, body)
+
+        result = await ActionExecutor(page).execute(
+            Action(type="click"), Target(role="link", name="demo/bench-issues")
+        )
+
+        assert result.ok, result.error
+        assert await page.evaluate("window.opened") == "feed"
+
+
+async def test_a_navigate_never_looks_for_the_target_left_on_it() -> None:
+    # The model went around an ambiguous link with a navigate, but kept the link as its target (#482).
+    body = '<a href="/demo/x">demo/x</a><a href="/other/demo/x">demo/x</a>'
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        page = await opened(session, body)
+
+        result = await ActionExecutor(page).execute(
+            Action(type="navigate", value="/demo/x"), Target(role="link", name="demo/x")
+        )
+
+        assert result.ok, result.error
+        assert page.url.endswith("/demo/x")
