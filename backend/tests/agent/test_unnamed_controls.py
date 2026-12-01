@@ -141,3 +141,25 @@ async def test_text_alone_still_works_when_no_element_has_the_role() -> None:
 
         assert result.ok and result.strategy == "text"
         assert await page.evaluate("window.opened") == 1
+
+
+@pytest.mark.parametrize(("path", "opened"), [("/demo/notes", "repo"), ("/", None)])
+async def test_of_two_same_named_links_the_one_inside_this_page(path: str, opened: str | None) -> None:
+    # Codeberg and Gitea (#482): the site's "Issues" in the top bar and the repository's "Issues" tab.
+    # On the home page every link is "inside", so nothing is picked there (vision would decide).
+    html = """<title>Page</title>
+      <nav><a href="/issues" onclick="window.opened='site';return false">Issues</a></nav>
+      <main><a href="/demo/notes/issues" onclick="window.opened='repo';return false">Issues</a></main>"""
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+
+        async def serve(route: Route) -> None:
+            await route.fulfill(status=200, content_type="text/html", body=html)
+
+        await session.context.route(f"{FAKE_SITE}/**", serve)
+        page = session.page
+        await page.goto(path)
+
+        result = await ActionExecutor(page).execute(Action(type="click"), Target(role="link", name="Issues"))
+
+        assert result.ok is (opened is not None)
+        assert await page.evaluate("window.opened") == opened
