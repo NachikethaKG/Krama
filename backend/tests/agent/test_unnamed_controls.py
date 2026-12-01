@@ -112,3 +112,32 @@ async def test_a_named_checkbox_still_wins() -> None:
 
         assert result.ok and result.strategy == "role"
         assert await checked(page) == [True, False]
+
+
+async def test_a_link_that_renders_after_text_with_its_name_is_still_the_one_clicked() -> None:
+    # crates.io (#482): "Search Results for 'tokio'" shows first, the result link "tokio" a moment later.
+    # Clicking the heading's text did nothing, so the replay failed.
+    body = """<h1>Search Results for 'tokio'</h1><div id="results"></div>
+      <script>setTimeout(() => {
+        document.getElementById('results').innerHTML = '<a href="#crate" onclick="window.opened=1">tokio</a>';
+      }, 800)</script>"""
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        page = await opened(session, body)
+
+        result = await ActionExecutor(page).execute(Action(type="click"), Target(role="link", name="tokio"))
+
+        assert result.ok, result.error
+        assert result.strategy == "role"
+        assert await page.evaluate("window.opened") == 1
+
+
+async def test_text_alone_still_works_when_no_element_has_the_role() -> None:
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+        page = await opened(session, '<span onclick="window.opened=1">Save draft</span>')
+
+        result = await ActionExecutor(page).execute(
+            Action(type="click"), Target(role="button", name="Save draft")
+        )
+
+        assert result.ok and result.strategy == "text"
+        assert await page.evaluate("window.opened") == 1
