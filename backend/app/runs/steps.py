@@ -107,14 +107,20 @@ async def act_and_verify(
         attempts = 0
         if result.ok:
             deadline = time.perf_counter() + verify_timeout_s
+            extended = False
             while True:
                 attempts += 1
                 outcome = await verifier.verify(
                     step.expected_state, _evidence(step, before, observed, network)
                 )
                 # Keep looking after a failed check too: a page may still be navigating or rendering.
-                if outcome.verified or time.perf_counter() >= deadline:
+                if outcome.verified:
                     break
+                if time.perf_counter() >= deadline:
+                    if extended or not on_expected_url(step.expected_state, observed):
+                        break
+                    extended = True
+                    deadline += LATE_RENDER_S
                 await asyncio.sleep(verify_interval_s)
                 observed = await observer.capture(page, ref)
             if vision and outcome.verification.result == "skipped":
@@ -191,6 +197,25 @@ async def act_and_record(
         network=list(network.calls),
         focus_screenshot=focus[0] if focus else None,
     )
+
+
+LATE_RENDER_S = 10.0
+"""Extra time for a page that reached the step's URL but hasn't rendered its content yet (#482)."""
+
+
+def on_expected_url(expected: ExpectedState, observed: ObservedState) -> bool:
+    """The page is at the URL the step expects, and the step expects more than that (headings, fields). A
+    single-page app changes the URL first and renders later: crates.io showed /crates/serde with its generic
+    title for more than 5 s, so the reverify stopped on a step that had worked."""
+    if expected.url_matches is None:
+        return False
+    if not expected.model_dump(exclude_none=True, exclude={"url_matches"}):
+        return False
+    shown = f"{observed.url}?{observed.query}" if observed.query else observed.url
+    try:
+        return re.search(expected.url_matches, shown) is not None
+    except re.error:
+        return False
 
 
 def already_done(step: PlannedStep, out: StepOutcome) -> bool:
