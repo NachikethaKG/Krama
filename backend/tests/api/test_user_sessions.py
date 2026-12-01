@@ -223,3 +223,23 @@ async def test_versions_remember_the_account_they_were_recorded_in(
         versions = (await api.client.get(f"/workflows/{workflow_id}/versions")).json()
 
     assert versions["items"][0]["recorded_as"] == "krama-bot"
+
+
+@pytest.mark.parametrize(
+    ("text", "account", "shown"),
+    [
+        # Codeberg at the gate (#482): a navigate step's text was the URL, with the owner's name in it.
+        ("Go to /Vishwas/notes-demo/issues/1.", "Vishwas", "Go to /<your account>/notes-demo/issues/1."),
+        ("Go to demo/repo.", "demo", "Go to <your account>/repo."),
+        # Only a path segment: a word or a name that contains the account stays.
+        ("Click “demo-repo”.", "demo", "Click “demo-repo”."),
+        ("Enter a name, for example “demo”.", "demo", "Enter a name, for example “demo”."),
+        ("Go to /Vishwas/x.", None, "Go to /Vishwas/x."),
+    ],
+)
+def test_a_tutorial_text_never_names_the_recording_account(
+    text: str, account: str | None, shown: str
+) -> None:
+    from app.runs.do_it import hide_account
+
+    assert hide_account(text, account) == shown
