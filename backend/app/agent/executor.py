@@ -298,12 +298,33 @@ class ActionExecutor:
         closest = await self._pick_closest(target, several)
         if closest is not None:
             return closest, "role"
+        local = await self._pick_under_this_page(several)
+        if local is not None:
+            return local, "role"
         picked = await self._pick_with_vision(target, instruction, several, attempts)
         if picked is None:
             raise _UnresolvedTargetError(
                 "ambiguous_target", f"several elements match {_describe(target)} and none could be picked"
             )
         return picked, "vision"
+
+    async def _pick_under_this_page(self, several: list[Locator]) -> Locator | None:
+        """Of several same-named links, the only one leading inside the page Krama is on (#482). On a
+        Codeberg or Gitea repository, "Issues" is both the site's own (/issues) and the repository's tab
+        (/owner/repo/issues); the step means the repository's. Not on the home page, where every link is
+        "inside"."""
+        here = urlsplit(self._page.url).path.rstrip("/")
+        if not here:
+            return None
+        group = several[0]
+        try:
+            hrefs: list[str | None] = await group.evaluate_all(
+                "els => els.map(e => { const a = e.closest('a'); return a ? a.href : null; })"
+            )
+        except PlaywrightError:
+            return None
+        inside = [i for i, href in enumerate(hrefs) if href and urlsplit(href).path.startswith(here + "/")]
+        return group.nth(inside[0]) if len(inside) == 1 else None
 
     @staticmethod
     async def _wait_for_role(strategies: list[tuple[LocatorStrategy, Locator]]) -> None:
