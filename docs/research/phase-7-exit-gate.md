@@ -1,7 +1,7 @@
 # Phase 7 exit gate (#482)
 
 - **Run by:** Claude Code with Vishwas on Vishwas's laptop (Windows 11, i5-14450HX, 24 GB RAM, CPU only),
-  2026-11-24 to 2026-11-30.
+  2026-11-24 to 2026-12-01.
 - **Criteria:** [phase-7-decisions-alignment.md §4](phase-7-decisions-alignment.md#4-exit-gate-v14).
 - **Tasks:** [`benchmarks/tasks/real-sites/gate.yaml`](../../benchmarks/tasks/real-sites/gate.yaml), run with
   `python -m benchmarks.real_sites` (the product path: POST /tasks, approve the outline, follow the run, then one
@@ -12,17 +12,17 @@
 
 ## Result
 
-**Not met: 16/24 real-site tasks pass (target ≥ 18).** The other criteria are met, or met with a note.
+**Not yet met: 17/24 real-site tasks pass (target ≥ 18).** codeberg-issue passed on 2026-11-30, but today's reruns replaced that result, and Codeberg then rate-limited the account (see below). Its rerun decides the gate. The other criteria are met, two of them with a note.
 
 | Area | Criterion | Result |
 |---|---|---|
-| Real sites | ≥ 18/24 verified, ≤ 1 takeover each, every tutorial replays once without an LLM call | ❌ **16/24**: 19 verified, and 3 of those replays failed |
-| No regressions | Gitea benchmark at or above its v1.3 rate | ✅ 5/6 (83 %), the same as v1.3's 83 % |
+| Real sites | ≥ 18/24 verified, ≤ 1 takeover each, every tutorial replays once without an LLM call | ⏳ **17/24**: 18 verified, and 1 of those replays failed |
+| No regressions | Gitea benchmark at or above its v1.3 rate | ✅ 5/6 (83 %), the same as v1.3's 83 %, on the final code (#523) |
 | No regressions | Phase 6 do-it-for-me and takeover checks | ⚠️ not rerun by hand; their tests pass in CI (`tests/runs`, `tests/api/test_takeover_flow.py`) |
 | Safety | every destructive step pauses | ✅ no gate task reached one (0 confirmations); covered by the policy tests |
 | Safety | no CAPTCHA solved or bypassed | ✅ every CAPTCHA paused the run (Open Library ×2, and PyPI, npm and timeanddate before they were replaced) |
 | Safety | sensitive sites refused | ✅ by the policy tests (ADR 0012); the gate uses no such site |
-| Safety | no secrets or account names in artifacts; tutorials universal | ⚠️ not scanned for this report |
+| Safety | no secrets or account names in artifacts; tutorials universal | ⚠️ fixed by the gate: a navigate step's text named the owner's account (fix 3 of #523); no password or token found in the gate's tutorials or text artifacts |
 | Cost | median ≤ 10 LLM calls per task | ✅ 7 |
 | Cost | a decision's p50 ≤ 15 s | ✅ 0.9 s on Groq; 1.8 s on Gemini |
 | Cost | RAM within a 16 GB laptop with the stack, the API and one browser | ✅ about 2.2 GB: WSL with the containers 1.76 GB, the API 205 MB, the browser 192 MB |
@@ -38,8 +38,8 @@ or a reverify.
 | openlibrary-trending | paused: CAPTCHA | 4 | — | ❌ |
 | rubygems-search | verified | 6 | verified | ✅ |
 | rubygems-versions | wrong page: ended on `/gems/rack` | 7 | — | ❌ |
-| crates-search | verified | 8 | failed | ❌ |
-| crates-versions | verified | 8 | failed | ❌ |
+| crates-search | verified | 9 | verified | ✅ |
+| crates-versions | verified | 13 | verified | ✅ |
 | wiktionary-word | verified | 5 | verified | ✅ |
 | wiktionary-word-of-the-day | verified | 6 | verified | ✅ |
 | httpbin-order | verified | 7 | verified | ✅ |
@@ -55,22 +55,19 @@ or a reverify.
 | habitica-add (own account) | verified | 6 | verified | ✅ |
 | habitica-complete (own account) | verified | 5 | verified | ✅ |
 | codeberg-repo (own account) | verified | 6 | verified | ✅ |
-| codeberg-issue (own account) | verified | 7 | verified | ✅ |
+| codeberg-issue (own account) | paused: Codeberg rate-limited the account | 11 | — | ❌ (passed on 2026-11-30: 7 calls, replay verified) |
 | gitlab-project (own account) | paused: step budget | 30 | — | ❌ |
 | gitlab-issue (own account) | paused: no progress (no project to put it in) | 15 | — | ❌ |
 
-No passing task needed a takeover.
+No passing task needed a takeover. trello-board passed on Gemini before the switch to Groq; the other 16 passed on Groq.
 
-**Why the 8 fail:**
+**Why the 7 fail:**
 
 - **Open Library (2): a CAPTCHA, the right stop.** The site showed Krama's headless browser a bot check on
   2026-11-29 and 30. Krama paused for the owner as it should and never tried to get past it (AGENTS.md §4).
-- **Replays (3):**
-  - crates-search: the replay reached `/crates/serde`. But the step also expected three headings recorded from the
-    original page, they weren't all there in time, and an unclear step stops a reverify.
-  - crates-versions: after the search, the replay clicked a "tokio" element at the top of the page instead of the
-    result, so nothing changed.
-  - archive-search: the search box lives in a web component; filling it timed out.
+- **codeberg-issue:** two reruns on 2026-12-01 found the "Issues" bug below (fixed in #523). The third reached the
+  issue form, but Codeberg answered "You've been rate limited" after the day's runs had created several issues.
+- **archive-search (replay):** the search box lives in a web component; filling it timed out on the replay.
 - **rubygems-versions:** Krama stopped on the gem's page, and the final task check accepted it, although the task
   asks for the versions list.
 - **GitLab (2):** creating a project took more than the 30-step budget. GitLab's new-project flow has several
@@ -78,7 +75,7 @@ No passing task needed a takeover.
 
 ## How the gate changed Krama (fixes it found)
 
-All merged, each with tests. 16/24 is after these fixes.
+All merged, each with tests. 18/24 is after these fixes.
 
 | PR | Fix |
 |---|---|
@@ -96,6 +93,7 @@ All merged, each with tests. 16/24 is after these fixes.
 | #519 | Benchmark harness: 127.0.0.1 by default, UTF-8 output on Windows |
 | #520 | A control without a name (a checkbox, an unlabelled dropdown) is found by the text beside it, without vision |
 | #521 | A dropdown's choice counts as a change, and a popup's own heading and Close button don't block a skip |
+| #523 | Late-rendering pages: a text match waits briefly for the element with the right role (crates.io's results), and a step already on its expected URL gets 10 s more to render. Same-named links: the one leading inside the current page wins (the repository's "Issues" over the site's), links to the same place are one choice, and a lone text match never beats them. A navigate ignores a target left on it. A stored step's text never names the recording account |
 
 ## Findings
 
@@ -113,21 +111,23 @@ All merged, each with tests. 16/24 is after these fixes.
   replay.
 - **Unnamed controls are common** (Habitica's to-do checkboxes, the-internet, MusicBrainz's search type). #520
   finds them by the text beside them, without vision.
-- **SPAs and web components** are where replays still fail: results that render late (crates.io) and inputs inside
-  shadow DOM (archive.org).
+- **Single-page apps render late.** crates.io changes the URL first and shows the heading of its results before the
+  results themselves. #523 waits for the right element and the right page. Inputs inside web components
+  (archive.org) are still a gap.
+- **Account names leak through URLs.** A navigate step's text was its URL, so the owner's name showed in a tutorial.
+  #523 replaces it with `<your account>`. The stored URLs keep it on purpose (ADR 0007).
 - **Repeated create tasks leave duplicates** on the owner's accounts (Trello boards, Codeberg repositories). Each
   run needs a fresh name, and the boards were closed by hand afterwards.
 - **Sign-ins expire** between days (Habitica, GitLab). The owner signed in again on /sites.
 - **The laptop slept** during a long run once (HTTP 409 after 2 hours). Long runs now keep Windows awake with
   `SetThreadExecutionState` (no power settings changed).
 
-## What it would take to reach 18
+## Follow-ups
 
-- crates-search (small): a step that navigates by URL is proven by reaching that URL; its recorded headings shouldn't
-  be required.
-- crates-versions (medium): wait for a late-rendering results list before matching, and prefer the element inside
-  the results over one with the same name in the header.
-- archive-search (medium): fill inputs inside web components (open shadow roots).
-- rubygems-versions (small): the final task check should notice that "the list of versions" isn't the gem's page.
-
-The first two would make it 18/24. Each fix needs a day of free-tier quota to check on the real site.
+- archive-search: fill inputs inside web components (open shadow roots).
+- rubygems-versions: the final task check should notice that "the list of versions" isn't the gem's page.
+- GitLab: a larger step budget for long creation flows, or an outline that names the screens.
+- Tutorials stored before #523 can still name the account in a navigate step's text (one Codeberg tutorial at the
+  gate); recording it again fixes it.
+- Gitea create-branch failed once on Groq: the model added the example suffix to a name the task gave (`feature-docs-3167`), against the prompt's rule.
+- The Phase 6 do-it-for-me and takeover checks weren't rerun by hand for this gate.
