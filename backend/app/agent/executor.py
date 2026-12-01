@@ -273,6 +273,10 @@ class ActionExecutor:
                 # text is not clicking the control (on Habitica it opened the edit dialog, #482). The control
                 # nearest to the text is picked below instead.
                 continue
+            if several and strategy in ("label", "text"):
+                # The role already matched several elements: the one meant is among them, not a lone text
+                # match elsewhere. On Gitea a text "Issues" matched the whole repository header (#482).
+                continue
             visible = loc.filter(visible=True)
             count = await visible.count()
             if count == 1:
