@@ -192,3 +192,24 @@ async def test_a_navigate_never_looks_for_the_target_left_on_it() -> None:
 
         assert result.ok, result.error
         assert page.url.endswith("/demo/x")
+
+
+async def test_a_lone_text_match_never_beats_several_links_with_the_name() -> None:
+    # Gitea (#482): two links named "Issues", and one element whose text is just "Issues" elsewhere. The text
+    # match won, so the click landed on the repository header and nothing happened.
+    html = """<title>Page</title><nav><a href="/issues">Issues</a></nav>
+      <div onclick="window.opened='header'"><span>Issues</span></div>
+      <main><a href="/demo/repo/issues" onclick="window.opened='repo';return false">Issues</a></main>"""
+    async with PlaywrightSession(SessionConfig(base_url=FAKE_SITE)) as session:
+
+        async def serve(route: Route) -> None:
+            await route.fulfill(status=200, content_type="text/html", body=html)
+
+        await session.context.route(f"{FAKE_SITE}/**", serve)
+        page = session.page
+        await page.goto("/demo/repo")
+
+        result = await ActionExecutor(page).execute(Action(type="click"), Target(role="link", name="Issues"))
+
+        assert result.ok, result.error
+        assert await page.evaluate("window.opened") == "repo"
