@@ -140,7 +140,9 @@ class ActionExecutor:
         error: ActionError | None = None
         try:
             _validate(action, target)
-            if target is not None and (target.role or target.selector):
+            # A navigate goes to its URL: a target the model left on it (the link it meant to follow) is never
+            # looked for. On Gitea that link was ambiguous, so the way around it failed the same way (#482).
+            if action.type != "navigate" and target is not None and (target.role or target.selector):
                 # A select's option names the dropdown when nothing else does (MusicBrainz, #482).
                 self._option = action.value if action.type == "select" else None
                 locator, strategy = await self._resolve(target, instruction, attempts)
@@ -298,7 +300,7 @@ class ActionExecutor:
         closest = await self._pick_closest(target, several)
         if closest is not None:
             return closest, "role"
-        local = await self._pick_under_this_page(several)
+        local = await self._pick_same_destination(several) or await self._pick_under_this_page(several)
         if local is not None:
             return local, "role"
         picked = await self._pick_with_vision(target, instruction, several, attempts)
@@ -307,6 +309,33 @@ class ActionExecutor:
                 "ambiguous_target", f"several elements match {_describe(target)} and none could be picked"
             )
         return picked, "vision"
+
+    @staticmethod
+    async def _link_paths(group: Locator) -> list[str | None]:
+        """Each element's link target (its own or its enclosing `<a>`'s), host to fragment; None if none."""
+        try:
+            hrefs: list[str | None] = await group.evaluate_all(
+                "els => els.map(e => { const a = e.closest('a'); return a ? a.href : null; })"
+            )
+        except PlaywrightError:
+            return []
+        paths: list[str | None] = []
+        for href in hrefs:
+            if href is None:
+                paths.append(None)
+                continue
+            parts = urlsplit(href)
+            paths.append(f"{parts.netloc}{parts.path}?{parts.query}#{parts.fragment}")
+        return paths
+
+    async def _pick_same_destination(self, several: list[Locator]) -> Locator | None:
+        """Same-named links that all go to the same place are one choice (#482): Gitea's dashboard lists
+        "demo/bench-issues" in the feed and in the repository list. Following either is the step."""
+        group = several[0]
+        paths = await self._link_paths(group)
+        if len(paths) > 1 and paths[0] is not None and all(p == paths[0] for p in paths):
+            return group.first
+        return None
 
     async def _pick_under_this_page(self, several: list[Locator]) -> Locator | None:
         """Of several same-named links, the only one leading inside the page Krama is on (#482). On a
