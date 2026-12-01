@@ -52,6 +52,7 @@ from app.ports.models import (
 )
 from app.ports.observer import Observer
 from app.ports.policy import Policy
+from app.runs.do_it import hide_account
 from app.runs.profiles import ProfileStore
 from app.runs.reverify import failure_details
 from app.runs.sign_in import cookie_names, generic_account_of
@@ -1298,7 +1299,8 @@ class InProcessExecutor:
 
     @staticmethod
     def _step_text(job: RunJob, step: PlannedStep, out: StepOutcome, *, sensitive: bool) -> str:
-        """The tutorial text: rewritten from what ran, unless a human edited the plan (their words win)."""
+        """The tutorial text: rewritten from what ran, unless a human edited the plan (their words win). Never
+        with the recording account's name in a path (#482)."""
         if job.plan_revision > 1:
             return step.instruction_text
         rewritten = tutorial_text(
@@ -1308,7 +1310,7 @@ class InProcessExecutor:
             page_title=out.before.title if out.before else None,
             sensitive=sensitive,
         )
-        return rewritten or step.instruction_text
+        return hide_account(rewritten or step.instruction_text, job.recorded_as)
 
     async def _focus_shot(self, job: RunJob, seq: int, page: Page) -> str | None:
         """The page right before the action, target scrolled into view, sensitive fields masked (#388). The
