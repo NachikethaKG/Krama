@@ -260,6 +260,8 @@ class ActionExecutor:
             hidden = any([await loc.count() > 0 for _, loc in strategies])
             code: ActionErrorCode = "timeout" if hidden else "target_not_found"
             raise _UnresolvedTargetError(code, f"no visible element for {_describe(target)}") from None
+        if target.role not in _CONTROL_ROLES:  # an unnamed control is found by its text, below
+            await self._wait_for_role(strategies)
 
         control = target.role in _CONTROL_ROLES
         several: list[Locator] = []
@@ -302,6 +304,26 @@ class ActionExecutor:
                 "ambiguous_target", f"several elements match {_describe(target)} and none could be picked"
             )
         return picked, "vision"
+
+    @staticmethod
+    async def _wait_for_role(strategies: list[tuple[LocatorStrategy, Locator]]) -> None:
+        """Something matched, but only by label or text: give the element with the right role a moment
+        (#482). On crates.io the heading "Search Results for 'tokio'" renders before the result links, so a
+        replay clicked the heading's text instead of the link "tokio", and nothing happened. An element that
+        really lost its role costs `_ROLE_GRACE_MS` once."""
+        by_role = [loc for strategy, loc in strategies if strategy == "role"]
+        if not by_role or len(by_role) == len(strategies):
+            return
+        role = by_role[0]
+        for loc in by_role[1:]:
+            role = role.or_(loc)
+        role = role.filter(visible=True)
+        if await role.count() > 0:
+            return
+        try:
+            await role.first.wait_for(state="visible", timeout=_ROLE_GRACE_MS)
+        except PlaywrightTimeoutError:
+            return
 
     async def _pick_closest(self, target: Target, several: list[Locator]) -> Locator | None:
         """With `near` set (a replay): the same-named element whose centre is closest to where the recorded
@@ -516,6 +538,8 @@ _CONTROL_ROLES = frozenset(
 """Roles a step may name by the text beside them when they have no name of their own."""
 
 _NEAR_PX = 300.0
+_ROLE_GRACE_MS = 3_000
+"""How long a label or text match waits for an element with the target's role to render (#482)."""
 """How far (weighted, page pixels) a control may be from its text to count as the one meant."""
 
 # Boxes (page pixels) of the visible text nodes that say the name: exactly first, else containing it.
