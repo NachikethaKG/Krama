@@ -15,7 +15,8 @@ import sys
 from html import escape
 from typing import Any
 
-from common import HERE, load
+from common import HERE, load, save
+from repair import links, repair
 
 SCREENS = HERE / "screens"
 FRAMES = {"tv": "tv", "android": "phone", "windows": "desktop", "trello": "browser"}
@@ -61,6 +62,12 @@ h1 { margin: 0 0 18px; font-size: 30px; font-weight: 700; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 4px; width: 17px; height: 17px;
   border-radius: 50%; background: #2b2b2b; }
 .switch.on { background: #d7e6ff; } .switch.on::after { left: 27px; }
+form { display: contents; }
+.toggle { appearance: none; margin-left: auto; width: 54px; height: 28px; border: 2.5px solid #2b2b2b;
+  border-radius: 16px; position: relative; cursor: pointer; flex: none; }
+.toggle::after { content: ""; position: absolute; top: 3px; left: 4px; width: 17px; height: 17px;
+  border-radius: 50%; background: #2b2b2b; }
+.toggle:checked { background: #d7e6ff; } .toggle:checked::after { left: 27px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
 .field input { font: inherit; font-size: 20px; padding: 10px 14px; background: #fff; }
 .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
@@ -109,7 +116,7 @@ def icon(word: str) -> str:
     )
 
 
-def item_html(item: dict[str, Any]) -> str:
+def _item_html(item: dict[str, Any], goes_to: str | None = None) -> str:
     label, kind = escape(item["label"]), item["kind"]
     detail = item.get("detail", "")
     sub = (
@@ -119,22 +126,33 @@ def item_html(item: dict[str, Any]) -> str:
     )
     text = f"<span>{label}{sub}</span>"
     if kind == "toggle":
-        on = "true" if item.get("on") else "false"
-        state = " on" if item.get("on") else ""
+        # A native checkbox with role=switch: a click changes its checked state without any script.
+        checked = " checked" if item.get("on") else ""
         return (
-            f'<button class="item wobble" role="switch" aria-checked="{on}" aria-label="{label}" '
-            f'onclick="">{icon(item.get("icon", ""))}{text}<span class="switch{state}"></span></button>'
-        ).replace(' onclick=""', "")
+            f'<label class="item wobble">{icon(item.get("icon", ""))}{text}'
+            f'<input type="checkbox" role="switch" class="toggle" aria-label="{label}"{checked}></label>'
+        )
     if kind == "text_field":
         return f'<label class="field">{label}<input class="wobble" aria-label="{label}" value=""></label>'
     if kind == "text":
         return f'<div class="item wobble text">{text}</div>'
     if kind == "tab":
         return f'<button class="tab wobble" role="tab">{label}</button>'
-    return f'<button class="item wobble">{icon(item.get("icon", ""))}{text}</button>'
+    button = f'<button class="item wobble">{icon(item.get("icon", ""))}{text}</button>'
+    if goes_to:
+        # The step's target opens the next sketch screen: a form, so the page needs no script.
+        return f'<form action="{escape(goes_to)}" method="get">{button}</form>'
+    return button
 
 
-def screen_html(frame: str, screen: dict[str, Any], site: str) -> str:
+def screen_html(
+    frame: str, screen: dict[str, Any], site: str, links: dict[str, str] | None = None
+) -> str:
+    links = links or {}
+
+    def item_html(i: dict[str, Any]) -> str:
+        return _item_html(i, links.get(i["label"]))
+
     tabs = [i for i in screen["items"] if i["kind"] == "tab"]
     rest = [i for i in screen["items"] if i["kind"] != "tab"]
     tab_row = (
@@ -147,7 +165,8 @@ def screen_html(frame: str, screen: dict[str, Any], site: str) -> str:
     layout = screen["layout"]
     if layout == "sidebar" and screen.get("sidebar"):
         side = "".join(
-            f'<button class="item">{escape(s)}</button>' for s in screen["sidebar"]
+            item_html({"label": s, "kind": "menu_item", "icon": "", "detail": ""})
+            for s in screen["sidebar"]
         )
         body = f'{title}<div class="sidebar-layout"><nav class="side">{side}</nav><div class="main">{tab_row}{items}</div></div>'
     elif layout == "dialog":
@@ -182,6 +201,9 @@ async def main(tasks: list[str]) -> None:
             draft = data["draft"]
             # The device type comes from the user's request, never from the LLM (qwen drew a TV as a window).
             draft["frame"] = FRAMES[task.split("-")[0]]
+            draft, problems = repair(draft)
+            save(f"drawn-{task}.json", {"problems": problems, "draft": draft})
+            print(task, "moved", draft["repaired_moves"], "problems", problems)
             site = data["url"].split("/")[2] if draft["frame"] == "browser" else ""
             out = SCREENS / task
             out.mkdir(parents=True, exist_ok=True)
@@ -190,6 +212,7 @@ async def main(tasks: list[str]) -> None:
                     draft["frame"],
                     screen,
                     site.replace("support.atlassian.com", "trello.com"),
+                    links(task, draft).get(screen["id"]),
                 )
                 (out / f"{screen['id']}.html").write_text(html, encoding="utf-8")
                 await page.set_content(html)

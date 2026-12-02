@@ -1,0 +1,245 @@
+{
+  "id": "b7a2b69d-10eb-4678-ab48-0c427fda4a26",
+  "title": "Connect a Samsung smart TV to Wi‑Fi",
+  "task": "Connect a Samsung smart TV to Wi‑Fi",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1.0
+  },
+  "steps": [
+    {
+      "id": "42f3d8b3-c8a4-494c-8a82-6f46925be469",
+      "seq": 1,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Settings",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          91.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Settings",
+      "start_ms": 1040,
+      "end_ms": 1325,
+      "timing": {
+        "start_ms": 1040,
+        "end_ms": 1325
+      },
+      "risk": "low"
+    },
+    {
+      "id": "e4a1409c-4f12-44d1-82d1-2341b7ef8c95",
+      "seq": 2,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "General",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          91.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select General",
+      "start_ms": 2033,
+      "end_ms": 2330,
+      "timing": {
+        "start_ms": 2033,
+        "end_ms": 2330
+      },
+      "risk": "low"
+    },
+    {
+      "id": "7c3d6a6e-bb2f-4931-bae5-ac101d755558",
+      "seq": 3,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Network",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          91.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Network",
+      "start_ms": 3037,
+      "end_ms": 3535,
+      "timing": {
+        "start_ms": 3037,
+        "end_ms": 3535
+      },
+      "risk": "low"
+    },
+    {
+      "id": "41ae98a1-6c3f-4303-ba39-d29ca587b438",
+      "seq": 4,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Open Network Settings",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          91.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Open Network Settings",
+      "start_ms": 4252,
+      "end_ms": 4489,
+      "timing": {
+        "start_ms": 4252,
+        "end_ms": 4489
+      },
+      "risk": "low"
+    },
+    {
+      "id": "a3b0e4dd-4d11-46d4-addd-52a1b11acef1",
+      "seq": 5,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "HomeNetwork_5G",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          91.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select the name of your Wi‑Fi network",
+      "start_ms": 5194,
+      "end_ms": 5504,
+      "timing": {
+        "start_ms": 5194,
+        "end_ms": 5504
+      },
+      "risk": "low"
+    },
+    {
+      "id": "5e9f4d51-704e-419d-946d-51a9afa6d270",
+      "seq": 6,
+      "action": {
+        "type": "fill",
+        "value": "MySecurePass123"
+      },
+      "target": {
+        "role": "textbox",
+        "name": "Password",
+        "bbox": [
+          168.0,
+          222.0,
+          944.0,
+          59.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Enter the network password",
+      "start_ms": 6211,
+      "end_ms": 6399,
+      "timing": {
+        "start_ms": 6211,
+        "end_ms": 6399
+      },
+      "risk": "low"
+    },
+    {
+      "id": "42d61b6b-ba30-4d63-98a3-c5d246a5606d",
+      "seq": 7,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Done",
+        "bbox": [
+          168.0,
+          291.0,
+          944.0,
+          91.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Done",
+      "start_ms": 7113,
+      "end_ms": 7648,
+      "timing": {
+        "start_ms": 7113,
+        "end_ms": 7648
+      },
+      "risk": "low"
+    },
+    {
+      "id": "ec10adac-3e57-4c6c-8e28-dd6064f58aa5",
+      "seq": 8,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "OK",
+        "bbox": [
+          447.5753173828125,
+          307.1611022949219,
+          384.6259765625,
+          93.6785888671875
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select OK",
+      "start_ms": 8355,
+      "end_ms": 8901,
+      "timing": {
+        "start_ms": 8355,
+        "end_ms": 8901
+      },
+      "risk": "low"
+    }
+  ]
+}

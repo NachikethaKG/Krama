@@ -1,8 +1,13 @@
 {
   "task": "tv",
   "url": "https://www.samsung.com/us/support/answer/ANS10005241/",
-  "model": "qwen/qwen3.8-27b",
-  "seconds": 3.4,
+  "model": "openai/gpt-oss-20b",
+  "seconds": 5.9,
+  "calls": 2,
+  "first_problems": [
+    "step 2: 'General' is on no screen"
+  ],
+  "problems_after": [],
   "attempts": [
     {
       "model": "qwen/qwen3.8-27b",
@@ -11,6 +16,24 @@
       "latency_ms": 3369,
       "tokens_in": 1430,
       "tokens_out": 1402,
+      "message": null
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 381,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Request too large for model `qwen/qwen3.8-27b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1135. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 2118,
+      "tokens_in": 3643,
+      "tokens_out": 1214,
       "message": null
     }
   ],
@@ -27,13 +50,13 @@
       {
         "seq": 2,
         "grounded": true,
-        "target_on_screen": false,
+        "target_on_screen": true,
         "target_in_guide": true
       },
       {
         "seq": 3,
         "grounded": true,
-        "target_on_screen": false,
+        "target_on_screen": true,
         "target_in_guide": true
       },
       {
@@ -68,11 +91,11 @@
       }
     ],
     "grounded": 8,
-    "targets_ok": 6,
+    "targets_ok": 8,
     "targets_in_guide": 7
   },
   "draft": {
-    "title": "Connect a Samsung smart TV to Wi-Fi",
+    "title": "Connect a Samsung smart TV to Wi‑Fi",
     "frame": "desktop",
     "model_quote": "2022 model",
     "screens": [
@@ -114,6 +137,42 @@
       },
       {
         "id": "s2",
+        "title": "Settings",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "General",
+            "kind": "menu_item",
+            "icon": "gear",
+            "detail": "Basic TV settings",
+            "on": false
+          },
+          {
+            "label": "Picture",
+            "kind": "menu_item",
+            "icon": "tv",
+            "detail": "Adjust picture quality and sound",
+            "on": false
+          },
+          {
+            "label": "Sound",
+            "kind": "menu_item",
+            "icon": "speaker",
+            "detail": "Adjust audio settings",
+            "on": false
+          },
+          {
+            "label": "Network",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Manage network and internet settings",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
         "title": "General",
         "layout": "list",
         "sidebar": [],
@@ -133,10 +192,10 @@
             "on": false
           },
           {
-            "label": "Connections",
+            "label": "Sound",
             "kind": "menu_item",
-            "icon": "plug",
-            "detail": "Manage connected devices",
+            "icon": "speaker",
+            "detail": "Adjust audio settings",
             "on": false
           },
           {
@@ -149,7 +208,7 @@
         ]
       },
       {
-        "id": "s3",
+        "id": "s4",
         "title": "Network",
         "layout": "list",
         "sidebar": [],
@@ -158,7 +217,7 @@
             "label": "Open Network Settings",
             "kind": "menu_item",
             "icon": "wifi",
-            "detail": "Manage Wi-Fi and Ethernet connections",
+            "detail": "Manage Wi‑Fi and Ethernet connections",
             "on": false
           },
           {
@@ -185,8 +244,8 @@
         ]
       },
       {
-        "id": "s4",
-        "title": "Wi-Fi Networks",
+        "id": "s5",
+        "title": "Wi‑Fi Networks",
         "layout": "list",
         "sidebar": [],
         "items": [
@@ -221,7 +280,7 @@
         ]
       },
       {
-        "id": "s5",
+        "id": "s6",
         "title": "Enter Password",
         "layout": "form",
         "sidebar": [],
@@ -250,7 +309,7 @@
         ]
       },
       {
-        "id": "s6",
+        "id": "s7",
         "title": "Connection Successful",
         "layout": "dialog",
         "sidebar": [],
@@ -301,25 +360,25 @@
         "risky": false
       },
       {
-        "screen_id": "s3",
+        "screen_id": "s4",
         "target": "Open Network Settings",
         "action": "select",
         "value": "",
         "instruction": "Select Open Network Settings",
-        "source_quote": "Select Open Network Settings, and select the name of your Wi-Fi network.",
-        "risky": false
-      },
-      {
-        "screen_id": "s4",
-        "target": "HomeNetwork_5G",
-        "action": "select",
-        "value": "",
-        "instruction": "Select the name of your Wi-Fi network",
-        "source_quote": "Select Open Network Settings, and select the name of your Wi-Fi network.",
+        "source_quote": "Select Open Network Settings, and select the name of your Wi‑Fi network.",
         "risky": false
       },
       {
         "screen_id": "s5",
+        "target": "HomeNetwork_5G",
+        "action": "select",
+        "value": "",
+        "instruction": "Select the name of your Wi‑Fi network",
+        "source_quote": "Select Open Network Settings, and select the name of your Wi‑Fi network.",
+        "risky": false
+      },
+      {
+        "screen_id": "s6",
         "target": "Password",
         "action": "type",
         "value": "MySecurePass123",
@@ -328,7 +387,7 @@
         "risky": false
       },
       {
-        "screen_id": "s5",
+        "screen_id": "s6",
         "target": "Done",
         "action": "select",
         "value": "",
@@ -337,7 +396,7 @@
         "risky": false
       },
       {
-        "screen_id": "s6",
+        "screen_id": "s7",
         "target": "OK",
         "action": "select",
         "value": "",

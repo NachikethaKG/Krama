@@ -1,0 +1,129 @@
+{
+  "id": "c9ec847e-c17d-45a7-a874-6afa08eeced9",
+  "title": "Create a New Board in Trello",
+  "task": "Create a New Board in Trello",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1.0
+  },
+  "steps": [
+    {
+      "id": "2f89b482-f697-4d65-ba7e-787a13ce14f7",
+      "seq": 1,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Create",
+        "bbox": [
+          396.0,
+          193.0,
+          784.0,
+          76.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Tap the Create button in the header.",
+      "start_ms": 967,
+      "end_ms": 1218,
+      "timing": {
+        "start_ms": 967,
+        "end_ms": 1218
+      },
+      "risk": "low"
+    },
+    {
+      "id": "6b545fee-5924-47ab-b0d1-622c8a1f70ba",
+      "seq": 2,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Create Board",
+        "bbox": [
+          446.688720703125,
+          234.1641845703125,
+          384.52117919921875,
+          78.678955078125
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Tap Create Board in the dialog.",
+      "start_ms": 1925,
+      "end_ms": 2171,
+      "timing": {
+        "start_ms": 1925,
+        "end_ms": 2171
+      },
+      "risk": "low"
+    },
+    {
+      "id": "383de46d-95e2-4917-ab83-f8db5ec9fb6f",
+      "seq": 3,
+      "action": {
+        "type": "fill",
+        "value": "Project Alpha"
+      },
+      "target": {
+        "role": "textbox",
+        "name": "Title",
+        "bbox": [
+          447.5613708496094,
+          359.1611328125,
+          384.4025573730469,
+          61.67938232421875
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Enter a title for your board.",
+      "start_ms": 2880,
+      "end_ms": 3230,
+      "timing": {
+        "start_ms": 2880,
+        "end_ms": 3230
+      },
+      "risk": "low"
+    },
+    {
+      "id": "d1680104-dfd1-495e-b67f-431ed9f8a607",
+      "seq": 4,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Workspace",
+        "bbox": [
+          448.0570373535156,
+          430.159423828125,
+          384.5212097167969,
+          78.678955078125
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select the Workspace you want to create the board in.",
+      "start_ms": 3951,
+      "end_ms": 4503,
+      "timing": {
+        "start_ms": 3951,
+        "end_ms": 4503
+      },
+      "risk": "low"
+    }
+  ]
+}

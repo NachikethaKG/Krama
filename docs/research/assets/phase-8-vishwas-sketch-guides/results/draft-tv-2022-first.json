@@ -1,0 +1,424 @@
+{
+  "task": "tv-2022",
+  "url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/",
+  "model": "openai/gpt-oss-20b",
+  "seconds": 8.2,
+  "attempts": [
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "invalid_response",
+      "http_code": 200,
+      "latency_ms": 5256,
+      "tokens_in": 1746,
+      "tokens_out": 2048,
+      "message": "1 validation error for GuideDraft"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 362,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Request too large for model `qwen/qwen3.8-27b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1053. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 2551,
+      "tokens_in": 2452,
+      "tokens_out": 1125,
+      "message": null
+    }
+  ],
+  "checks": {
+    "confidence": "medium",
+    "model_quote_checked": false,
+    "steps": [
+      {
+        "seq": 1,
+        "grounded": true,
+        "target_on_screen": false,
+        "target_in_guide": true
+      },
+      {
+        "seq": 2,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 3,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 4,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 5,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": false
+      },
+      {
+        "seq": 6,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 7,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      }
+    ],
+    "grounded": 7,
+    "targets_ok": 6,
+    "targets_in_guide": 6
+  },
+  "draft": {
+    "title": "Connect a Samsung Smart TV to Wi-Fi",
+    "frame": "tv",
+    "model_quote": "",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Settings",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "General",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Network",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Sound",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Picture",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Apps",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "General",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Network",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Date & Time",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Language",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Reset",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "About",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Network",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Open Network Settings",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Network Status",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Network Settings",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Wi‑Fi",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Ethernet",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "Open Network Settings",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Wireless",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Ethernet",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Advanced",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Network Status",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Back",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "title": "Wireless",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "HomeWiFi",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "GuestNetwork",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "OfficeWiFi",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Back",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Refresh",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "title": "Password Entry",
+        "layout": "form",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Password",
+            "kind": "text_field",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Done",
+            "kind": "button",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Back",
+            "kind": "button",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "title": "Connection Test",
+        "layout": "dialog",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Your TV is now connected to the Internet.",
+            "kind": "text",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "OK",
+            "kind": "button",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Settings",
+        "action": "select",
+        "value": "",
+        "instruction": "Press the Menu button on your Samsung remote and select Settings",
+        "source_quote": "Press the Menu button on your Samsung remote and Open Settings",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Network",
+        "action": "select",
+        "value": "",
+        "instruction": "Select General and then Network",
+        "source_quote": "Go To General and Select Network",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Open Network Settings",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Open Network Settings",
+        "source_quote": "Select Open Network Settings",
+        "risky": false
+      },
+      {
+        "screen_id": "s4",
+        "target": "Wireless",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Wireless from the Network types",
+        "source_quote": "Select Wireless from the Network types",
+        "risky": false
+      },
+      {
+        "screen_id": "s5",
+        "target": "HomeWiFi",
+        "action": "select",
+        "value": "",
+        "instruction": "Select your Wi‑Fi network",
+        "source_quote": "Select your Wi‑Fi network",
+        "risky": false
+      },
+      {
+        "screen_id": "s6",
+        "target": "Password",
+        "action": "type",
+        "value": "password123",
+        "instruction": "Enter the password for your Wi‑Fi network and select Done",
+        "source_quote": "Enter the password for your Wi‑fi network and Select Done",
+        "risky": false
+      },
+      {
+        "screen_id": "s7",
+        "target": "OK",
+        "action": "select",
+        "value": "",
+        "instruction": "Select OK to finish",
+        "source_quote": "Select OK",
+        "risky": false
+      }
+    ]
+  }
+}

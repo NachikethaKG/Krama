@@ -1,0 +1,140 @@
+{
+  "problems": [],
+  "draft": {
+    "title": "Create a New Board in Trello",
+    "frame": "browser",
+    "model_quote": "",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Trello Home",
+        "layout": "sidebar",
+        "sidebar": [
+          "Boards",
+          "Workspaces",
+          "Templates"
+        ],
+        "items": [
+          {
+            "label": "Create",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "Create Board",
+        "layout": "dialog",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Create Board",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Title",
+            "kind": "text_field",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Workspace",
+            "kind": "menu_item",
+            "icon": "folder",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Visibility",
+            "kind": "menu_item",
+            "icon": "lock",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Create",
+            "kind": "button",
+            "icon": "check",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Board View",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Add another list",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "List 1",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "List 2",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Create",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap the Create button in the header.",
+        "source_quote": "Select Create in the header",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Create Board",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Create Board in the dialog.",
+        "source_quote": "Select Create Board",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Title",
+        "action": "type",
+        "value": "Project Alpha",
+        "instruction": "Enter a title for your board.",
+        "source_quote": "Enter a title for your board",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Workspace",
+        "action": "select",
+        "value": "",
+        "instruction": "Select the Workspace you want to create the board in.",
+        "source_quote": "Select the Workspace you want to create the board in",
+        "risky": false
+      }
+    ],
+    "repaired_moves": 0
+  }
+}

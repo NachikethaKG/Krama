@@ -1,8 +1,13 @@
 {
   "task": "windows",
   "url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows",
-  "model": "openai/gpt-oss-20b",
-  "seconds": 14.2,
+  "model": "qwen/qwen3.8-27b",
+  "seconds": 17.7,
+  "calls": 2,
+  "first_problems": [
+    "step 5: 'Set as default' is on no screen"
+  ],
+  "problems_after": [],
   "attempts": [
     {
       "model": "openai/gpt-oss-120b",
@@ -30,11 +35,29 @@
       "tokens_in": 1746,
       "tokens_out": 802,
       "message": null
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "status": "quota_exhausted",
+      "http_code": 429,
+      "latency_ms": 455,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197882, Requested 3341. Please try again in 8m48.336s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 3017,
+      "tokens_in": 1986,
+      "tokens_out": 1135,
+      "message": null
     }
   ],
   "checks": {
-    "confidence": "medium",
-    "model_quote_checked": false,
+    "confidence": "high",
+    "model_quote_checked": true,
     "steps": [
       {
         "seq": 1,
@@ -63,18 +86,18 @@
       {
         "seq": 5,
         "grounded": true,
-        "target_on_screen": false,
+        "target_on_screen": true,
         "target_in_guide": true
       }
     ],
     "grounded": 5,
-    "targets_ok": 4,
+    "targets_ok": 5,
     "targets_in_guide": 4
   },
   "draft": {
     "title": "Change the default printer",
     "frame": "desktop",
-    "model_quote": "",
+    "model_quote": "Windows 11",
     "screens": [
       {
         "id": "s1",
@@ -82,20 +105,16 @@
         "layout": "sidebar",
         "sidebar": [
           "Bluetooth & devices",
-          "Printers & scanners"
+          "Network & internet",
+          "System",
+          "Accounts",
+          "Personalization"
         ],
         "items": [
           {
             "label": "Bluetooth & devices",
             "kind": "menu_item",
             "icon": "gear",
-            "detail": "",
-            "on": false
-          },
-          {
-            "label": "Printers & scanners",
-            "kind": "menu_item",
-            "icon": "printer",
             "detail": "",
             "on": false
           },
@@ -114,9 +133,16 @@
             "on": false
           },
           {
-            "label": "Devices",
+            "label": "Accounts",
             "kind": "menu_item",
-            "icon": "printer",
+            "icon": "user",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Personalization",
+            "kind": "menu_item",
+            "icon": "palette",
             "detail": "",
             "on": false
           }
@@ -143,13 +169,6 @@
             "on": false
           },
           {
-            "label": "Devices",
-            "kind": "menu_item",
-            "icon": "printer",
-            "detail": "",
-            "on": false
-          },
-          {
             "label": "Audio",
             "kind": "menu_item",
             "icon": "speaker",
@@ -160,6 +179,13 @@
             "label": "Power & battery",
             "kind": "menu_item",
             "icon": "battery",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Touchpad",
+            "kind": "menu_item",
+            "icon": "mouse",
             "detail": "",
             "on": false
           }
@@ -182,7 +208,50 @@
             "label": "Office printer",
             "kind": "list_item",
             "icon": "printer",
-            "detail": "Printer status: Default",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "HP LaserJet 4000",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "Brother HL-L2350DW",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "Add a printer or scanner",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "Printers & scanners",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Set as default",
+            "kind": "button",
+            "icon": "check",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Office printer",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
             "on": false
           },
           {
@@ -216,7 +285,7 @@
         "action": "select",
         "value": "",
         "instruction": "Select Bluetooth & devices in Settings.",
-        "source_quote": "Select Start > Settings > Bluetooth & devices > Printers & scanners .",
+        "source_quote": "Select Start > Settings > Bluetooth & devices > Printers & scanners .",
         "risky": false
       },
       {
@@ -225,7 +294,7 @@
         "action": "select",
         "value": "",
         "instruction": "Select Printers & scanners.",
-        "source_quote": "Select Start > Settings > Bluetooth & devices > Printers & scanners .",
+        "source_quote": "Select Start > Settings > Bluetooth & devices > Printers & scanners .",
         "risky": false
       },
       {
@@ -234,7 +303,7 @@
         "action": "toggle",
         "value": "",
         "instruction": "Turn Let Windows manage my default printer off.",
-        "source_quote": "Under Printer preferences, make sure Let Windows manage my default printer is turned Off.",
+        "source_quote": "Under Printer preferences, make sure Let Windows manage my default printer is turned Off.",
         "risky": false
       },
       {
@@ -247,11 +316,11 @@
         "risky": false
       },
       {
-        "screen_id": "s3",
+        "screen_id": "s4",
         "target": "Set as default",
         "action": "select",
         "value": "",
-        "instruction": "Click Set as default next to Office printer.",
+        "instruction": "Select Set as default next to Office printer.",
         "source_quote": "Next to the printer's name, select the Set as default button.",
         "risky": false
       }

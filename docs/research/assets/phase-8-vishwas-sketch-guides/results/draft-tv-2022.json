@@ -2,7 +2,12 @@
   "task": "tv-2022",
   "url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/",
   "model": "openai/gpt-oss-20b",
-  "seconds": 8.2,
+  "seconds": 15.1,
+  "calls": 2,
+  "first_problems": [
+    "step 1: 'Settings' is on no screen"
+  ],
+  "problems_after": [],
   "attempts": [
     {
       "model": "qwen/qwen3.8-27b",
@@ -30,6 +35,33 @@
       "tokens_in": 2452,
       "tokens_out": 1125,
       "message": null
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "invalid_response",
+      "http_code": 200,
+      "latency_ms": 4149,
+      "tokens_in": 3243,
+      "tokens_out": 1650,
+      "message": "1 validation error for GuideDraft"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 350,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 994, Requested 164. Please try again in 9.48s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settin"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 2411,
+      "tokens_in": 3944,
+      "tokens_out": 1370,
+      "message": null
     }
   ],
   "checks": {
@@ -39,7 +71,7 @@
       {
         "seq": 1,
         "grounded": true,
-        "target_on_screen": false,
+        "target_on_screen": true,
         "target_in_guide": true
       },
       {
@@ -64,30 +96,85 @@
         "seq": 5,
         "grounded": true,
         "target_on_screen": true,
-        "target_in_guide": false
+        "target_in_guide": true
       },
       {
         "seq": 6,
         "grounded": true,
         "target_on_screen": true,
-        "target_in_guide": true
+        "target_in_guide": false
       },
       {
         "seq": 7,
         "grounded": true,
         "target_on_screen": true,
         "target_in_guide": true
+      },
+      {
+        "seq": 8,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 9,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
       }
     ],
-    "grounded": 7,
-    "targets_ok": 6,
-    "targets_in_guide": 6
+    "grounded": 9,
+    "targets_ok": 9,
+    "targets_in_guide": 8
   },
   "draft": {
-    "title": "Connect a Samsung Smart TV to Wi-Fi",
+    "title": "Connect a Samsung Smart TV to Wi‑Fi",
     "frame": "tv",
     "model_quote": "",
     "screens": [
+      {
+        "id": "s0",
+        "title": "Home",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Home",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Apps",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Settings",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Guide",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Info",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
       {
         "id": "s1",
         "title": "Settings",
@@ -357,7 +444,7 @@
     ],
     "steps": [
       {
-        "screen_id": "s1",
+        "screen_id": "s0",
         "target": "Settings",
         "action": "select",
         "value": "",
@@ -366,11 +453,20 @@
         "risky": false
       },
       {
+        "screen_id": "s1",
+        "target": "General",
+        "action": "select",
+        "value": "",
+        "instruction": "Select General",
+        "source_quote": "Go To General and Select Network",
+        "risky": false
+      },
+      {
         "screen_id": "s2",
         "target": "Network",
         "action": "select",
         "value": "",
-        "instruction": "Select General and then Network",
+        "instruction": "Select Network",
         "source_quote": "Go To General and Select Network",
         "risky": false
       },
@@ -407,6 +503,15 @@
         "action": "type",
         "value": "password123",
         "instruction": "Enter the password for your Wi‑Fi network and select Done",
+        "source_quote": "Enter the password for your Wi‑fi network and Select Done",
+        "risky": false
+      },
+      {
+        "screen_id": "s6",
+        "target": "Done",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Done to finish entering the password",
         "source_quote": "Enter the password for your Wi‑fi network and Select Done",
         "risky": false
       },

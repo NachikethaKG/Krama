@@ -37,6 +37,12 @@ h1 { margin: 0 0 18px; font-size: 30px; font-weight: 700; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 4px; width: 17px; height: 17px;
   border-radius: 50%; background: #2b2b2b; }
 .switch.on { background: #d7e6ff; } .switch.on::after { left: 27px; }
+form { display: contents; }
+.toggle { appearance: none; margin-left: auto; width: 54px; height: 28px; border: 2.5px solid #2b2b2b;
+  border-radius: 16px; position: relative; cursor: pointer; flex: none; }
+.toggle::after { content: ""; position: absolute; top: 3px; left: 4px; width: 17px; height: 17px;
+  border-radius: 50%; background: #2b2b2b; }
+.toggle:checked { background: #d7e6ff; } .toggle:checked::after { left: 27px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
 .field input { font: inherit; font-size: 20px; padding: 10px 14px; background: #fff; }
 .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
@@ -51,4 +57,4 @@ h1 { margin: 0 0 18px; font-size: 30px; font-weight: 700; }
 .dialog { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-.4deg);
   min-width: 440px; max-width: 70%; padding: 22px 26px; background: #fff; }
 .dialog .items { gap: 12px; }
-</style></head><body><div class="note" aria-hidden="true">Sketch · your screen should look roughly like this</div><main class="frame wobble tv"><div class="content"><div class="form"><h1>Password Entry</h1><div class="items"><label class="field">Password<input class="wobble" aria-label="Password" value=""></label><button class="item wobble"><span>Done</span></button><button class="item wobble"><span>Back</span></button></div></div></div></main><div class="tv-stand wobble"></div></body></html>
+</style></head><body><div class="note" aria-hidden="true">Sketch · your screen should look roughly like this</div><main class="frame wobble tv"><div class="content"><div class="form"><h1>Password Entry</h1><div class="items"><label class="field">Password<input class="wobble" aria-label="Password" value=""></label><form action="/tv-2022/s7" method="get"><button class="item wobble"><span>Done</span></button></form><button class="item wobble"><span>Back</span></button></div></div></div></main><div class="tv-stand wobble"></div></body></html>

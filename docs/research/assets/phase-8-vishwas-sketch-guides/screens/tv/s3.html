@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Network (sketch)</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>General (sketch)</title><style>
 * { box-sizing: border-box; }
 body { margin: 0; width: 1280px; height: 800px; background: #fdfdfb; color: #222;
   font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", "Patrick Hand", cursive; overflow: hidden; }
@@ -37,6 +37,12 @@ h1 { margin: 0 0 18px; font-size: 30px; font-weight: 700; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 4px; width: 17px; height: 17px;
   border-radius: 50%; background: #2b2b2b; }
 .switch.on { background: #d7e6ff; } .switch.on::after { left: 27px; }
+form { display: contents; }
+.toggle { appearance: none; margin-left: auto; width: 54px; height: 28px; border: 2.5px solid #2b2b2b;
+  border-radius: 16px; position: relative; cursor: pointer; flex: none; }
+.toggle::after { content: ""; position: absolute; top: 3px; left: 4px; width: 17px; height: 17px;
+  border-radius: 50%; background: #2b2b2b; }
+.toggle:checked { background: #d7e6ff; } .toggle:checked::after { left: 27px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
 .field input { font: inherit; font-size: 20px; padding: 10px 14px; background: #fff; }
 .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
@@ -51,4 +57,4 @@ h1 { margin: 0 0 18px; font-size: 30px; font-weight: 700; }
 .dialog { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-.4deg);
   min-width: 440px; max-width: 70%; padding: 22px 26px; background: #fff; }
 .dialog .items { gap: 12px; }
-</style></head><body><div class="note" aria-hidden="true">Sketch · your screen should look roughly like this</div><main class="frame wobble tv"><div class="content"><div class="list"><h1>Network</h1><div class="items"><button class="item wobble"><svg class="icon" viewBox="0 0 34 34" fill="none" stroke="#2b2b2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a14 14 0 0 1 26 0M8 18a9 9 0 0 1 18 0M12.5 23a4 4 0 0 1 9 0"/><circle cx="17" cy="28" r="2"/></svg><span>Open Network Settings<span class="sub">Manage Wi-Fi and Ethernet connections</span></span></button><button class="item wobble"><span>Network Status<span class="sub">View network status</span></span></button><button class="item wobble"><span>IP Settings<span class="sub">Manage IP settings</span></span></button><button class="item wobble"><span>DNS Settings<span class="sub">Manage DNS settings</span></span></button></div></div></div></main><div class="tv-stand wobble"></div></body></html>
+</style></head><body><div class="note" aria-hidden="true">Sketch · your screen should look roughly like this</div><main class="frame wobble tv"><div class="content"><div class="list"><h1>General</h1><div class="items"><form action="/tv/s4" method="get"><button class="item wobble"><svg class="icon" viewBox="0 0 34 34" fill="none" stroke="#2b2b2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a14 14 0 0 1 26 0M8 18a9 9 0 0 1 18 0M12.5 23a4 4 0 0 1 9 0"/><circle cx="17" cy="28" r="2"/></svg><span>Network<span class="sub">Manage network and internet settings</span></span></button></form><button class="item wobble"><span>Picture<span class="sub">Adjust picture quality and sound</span></span></button><button class="item wobble"><span>Sound<span class="sub">Adjust audio settings</span></span></button><button class="item wobble"><span>Support<span class="sub">View system information</span></span></button></div></div></div></main><div class="tv-stand wobble"></div></body></html>

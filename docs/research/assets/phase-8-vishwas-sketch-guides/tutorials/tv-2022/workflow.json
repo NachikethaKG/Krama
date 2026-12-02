@@ -1,0 +1,274 @@
+{
+  "id": "b472818b-55a3-4cd2-ba88-3bc7004c101c",
+  "title": "Connect a Samsung Smart TV to Wi‑Fi",
+  "task": "Connect a Samsung Smart TV to Wi‑Fi",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1.0
+  },
+  "steps": [
+    {
+      "id": "c488e6b2-6c99-41af-b6a9-6d9996e43f0f",
+      "seq": 1,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Settings",
+        "bbox": [
+          168.0,
+          373.0,
+          944.0,
+          84.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Press the Menu button on your Samsung remote and select Settings",
+      "start_ms": 1007,
+      "end_ms": 1271,
+      "timing": {
+        "start_ms": 1007,
+        "end_ms": 1271
+      },
+      "risk": "low"
+    },
+    {
+      "id": "4e6fcf44-3922-4173-b0ca-0656f992678a",
+      "seq": 2,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "General",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          84.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select General",
+      "start_ms": 1977,
+      "end_ms": 2211,
+      "timing": {
+        "start_ms": 1977,
+        "end_ms": 2211
+      },
+      "risk": "low"
+    },
+    {
+      "id": "35aba82f-d3b1-4344-aeac-3bbfc33d57c3",
+      "seq": 3,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Network",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          84.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Network",
+      "start_ms": 2923,
+      "end_ms": 3409,
+      "timing": {
+        "start_ms": 2923,
+        "end_ms": 3409
+      },
+      "risk": "low"
+    },
+    {
+      "id": "6362c080-d481-46e6-a657-5c443400d3ac",
+      "seq": 4,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Open Network Settings",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          84.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Open Network Settings",
+      "start_ms": 4121,
+      "end_ms": 4861,
+      "timing": {
+        "start_ms": 4121,
+        "end_ms": 4861
+      },
+      "risk": "low"
+    },
+    {
+      "id": "6792ef19-c37f-4709-bc9f-f02a2152e5fb",
+      "seq": 5,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Wireless",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          84.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Wireless from the Network types",
+      "start_ms": 5571,
+      "end_ms": 6128,
+      "timing": {
+        "start_ms": 5571,
+        "end_ms": 6128
+      },
+      "risk": "low"
+    },
+    {
+      "id": "c7be050a-2d6a-40f4-9a31-553c7cc70fe6",
+      "seq": 6,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "HomeWiFi",
+        "bbox": [
+          168.0,
+          185.0,
+          944.0,
+          84.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select your Wi‑Fi network",
+      "start_ms": 6839,
+      "end_ms": 7338,
+      "timing": {
+        "start_ms": 6839,
+        "end_ms": 7338
+      },
+      "risk": "low"
+    },
+    {
+      "id": "6272a979-cd15-4f06-98a6-74baddacf954",
+      "seq": 7,
+      "action": {
+        "type": "fill",
+        "value": "password123"
+      },
+      "target": {
+        "role": "textbox",
+        "name": "Password",
+        "bbox": [
+          168.0,
+          222.0,
+          944.0,
+          59.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Enter the password for your Wi‑Fi network and select Done",
+      "start_ms": 8057,
+      "end_ms": 8533,
+      "timing": {
+        "start_ms": 8057,
+        "end_ms": 8533
+      },
+      "risk": "low"
+    },
+    {
+      "id": "13ff1445-2963-4f28-86af-11ef39d3beaf",
+      "seq": 8,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Done",
+        "bbox": [
+          168.0,
+          291.0,
+          944.0,
+          84.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Done to finish entering the password",
+      "start_ms": 9239,
+      "end_ms": 9975,
+      "timing": {
+        "start_ms": 9239,
+        "end_ms": 9975
+      },
+      "risk": "low"
+    },
+    {
+      "id": "9d84b018-9c90-495b-aab5-e1afaa2bb38d",
+      "seq": 9,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "OK",
+        "bbox": [
+          408.3861389160156,
+          422.8790283203125,
+          464.5751037597656,
+          87.23724365234375
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select OK to finish",
+      "start_ms": 10722,
+      "end_ms": 11140,
+      "timing": {
+        "start_ms": 10722,
+        "end_ms": 11140
+      },
+      "risk": "low"
+    }
+  ]
+}
