@@ -89,6 +89,15 @@
         "title": "BoundingBox",
         "type": "array"
       },
+      "ConfidenceLevel": {
+        "description": "How sure a sketch guide is, set by code (ADR 0015). high: the maker's official page names the user's model, year or version (or a web app's own current help). medium: official, but it names none of them.",
+        "enum": [
+          "high",
+          "medium"
+        ],
+        "title": "ConfidenceLevel",
+        "type": "string"
+      },
       "CreateExportRequest": {
         "additionalProperties": false,
         "properties": {
@@ -113,6 +122,17 @@
         ],
         "title": "CreateExportRequest",
         "type": "object"
+      },
+      "DeviceKind": {
+        "description": "What the guide is for; it picks how the screens are drawn. website: the signed-in part of a web app the user won't sign in to through Krama.",
+        "enum": [
+          "tv",
+          "phone",
+          "computer",
+          "website"
+        ],
+        "title": "DeviceKind",
+        "type": "string"
       },
       "ElementRef": {
         "additionalProperties": false,
@@ -531,6 +551,93 @@
           "value"
         ],
         "title": "FieldValue",
+        "type": "object"
+      },
+      "GuideRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "brand": {
+            "description": "The maker, e.g. Samsung, Google, Microsoft, Trello.",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Brand",
+            "type": "string"
+          },
+          "device_kind": {
+            "$ref": "#/components/schemas/DeviceKind"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Language"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "en"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Model name or number and year if known, e.g. QN90B 2022, Pixel 8.",
+            "title": "Model"
+          },
+          "task": {
+            "description": "What the user wants to do, e.g. Connect to Wi-Fi.",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Task",
+            "type": "string"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Software version if known, e.g. Android 14, Windows 11.",
+            "title": "Version"
+          }
+        },
+        "required": [
+          "device_kind",
+          "brand",
+          "task"
+        ],
+        "title": "GuideRequest",
+        "type": "object"
+      },
+      "GuideSource": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "title"
+        ],
+        "title": "GuideSource",
         "type": "object"
       },
       "HandBackDone": {
@@ -1537,7 +1644,8 @@
           "task",
           "reverify",
           "do_it",
-          "sign_in"
+          "sign_in",
+          "guide"
         ],
         "title": "RunKind",
         "type": "string"
@@ -1963,6 +2071,19 @@
             "minimum": 1.0,
             "title": "Seq",
             "type": "integer"
+          },
+          "sketch": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "The step ran on a drawn sketch screen, not the real site or device (ADR 0015).",
+            "title": "Sketch"
           },
           "start_ms": {
             "anyOf": [
@@ -2741,6 +2862,17 @@
             "description": "Overall verification confidence score.",
             "title": "Confidence"
           },
+          "confidence_level": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConfidenceLevel"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Sketch and hybrid guides only, set by code from the source (ADR 0015). Null for verified workflows."
+          },
           "created_at": {
             "anyOf": [
               {
@@ -2768,6 +2900,18 @@
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "verified",
+            "description": "sketch and hybrid guides are never verified: no verified badge, no reverify, do-it, drift check or self-heal (ADR 0015)."
           },
           "preconditions": {
             "anyOf": [
@@ -2828,6 +2972,22 @@
               }
             ],
             "title": "Run Id"
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/GuideSource"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": [],
+            "description": "Sketch and hybrid guides: the official pages the steps come from. Empty for verified workflows.",
+            "title": "Sources"
           },
           "status": {
             "$ref": "#/components/schemas/WorkflowStatus"
@@ -3070,6 +3230,16 @@
         "title": "WorkflowInputList",
         "type": "object"
       },
+      "WorkflowKind": {
+        "description": "verified: Krama did the task on the real site and checked every step. sketch: drawn screens from an official guide, never verified (ADR 0015). hybrid: real steps up to a sign-in wall, then sketch screens.",
+        "enum": [
+          "verified",
+          "sketch",
+          "hybrid"
+        ],
+        "title": "WorkflowKind",
+        "type": "string"
+      },
       "WorkflowMatch": {
         "additionalProperties": false,
         "properties": {
@@ -3219,6 +3389,16 @@
             ],
             "title": "Confidence"
           },
+          "confidence_level": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConfidenceLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "created_at": {
             "anyOf": [
               {
@@ -3246,6 +3426,17 @@
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "verified"
           },
           "last_validated_at": {
             "anyOf": [
@@ -3944,6 +4135,68 @@
         "summary": "Download Export",
         "tags": [
           "exports"
+        ]
+      }
+    },
+    "/api/v1/guides": {
+      "post": {
+        "description": "Queue a sketch-guide run. It fails with reason `no_sketch` and a text answer (with the source when\none was found) if no followable sketch can be made.",
+        "operationId": "create_guide_api_v1_guides_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuideRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "A banking, payment, identity or health task"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Sketch guides are off on this server (no Groq key)"
+          }
+        },
+        "summary": "Create Guide",
+        "tags": [
+          "guides"
         ]
       }
     },
