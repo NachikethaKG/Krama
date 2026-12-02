@@ -46,6 +46,7 @@ def test_plan_steps_say_what_each_step_proves(sketch: Sketch) -> None:
 def test_a_turned_on_toggle_is_checked_and_a_typed_value_is_a_field_value() -> None:
     data = draft_json()
     data["screens"][3]["items"][0]["on"] = False
+    data["steps"][3]["instruction"] = "Turn on Let Windows manage my default printer."
     data["screens"][3]["items"].append({"label": "Printer name", "kind": "text_field"})
     data["steps"].insert(
         4,

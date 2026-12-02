@@ -97,6 +97,8 @@ SYSTEM = "\n".join(
         "- action=type targets the field's label (Password, Board title), and value is an example.",
         "- action=toggle targets a toggle item; action=select targets any other item.",
         '- Leave out optional steps ("if you want", "you can").',
+        "- Use the device's own verb in each instruction: click on a computer or website, tap on a phone,",
+        "  select with the remote on a TV.",
         "- Add 2 to 5 plausible neighbouring items per screen so it looks like a real menu.",
         "- source_quote and model_quote must be copied character for character from the guide.",
         '  model_quote is how the guide names what it covers, for example "Windows 11", "Android 14 and up",',
@@ -197,7 +199,34 @@ def repair(draft: GuideDraft) -> GuideDraft:
             continue
         step.screen_id = order[found]
         previous = found
+    _toggle_start_states(draft)
     return draft
+
+
+_VERB = r"\b(turn|switch|toggle|slide)\w* (it |this |the \w+ )?"
+_TURN_OFF = re.compile(_VERB + r"off\b|\bdisabl|\bdeactivat", re.I)
+_TURN_ON = re.compile(_VERB + r"on\b|\benabl|\bactivat", re.I)
+
+
+def _toggle_start_states(draft: GuideDraft) -> None:
+    """A toggle's state before its first step, from that step's words: "Turn off X" means X is on. The
+    LLM's `on` is a guess (the spike's Windows draft drew the switch off, so "Turn off" turned it on)."""
+    done: set[tuple[str, str]] = set()
+    for step in draft.steps:
+        key = (step.screen_id, step.target)
+        if step.action != "toggle" or key in done:
+            continue
+        done.add(key)
+        item = item_of(draft, step)
+        if item is None or item.kind != "toggle":
+            continue
+        for words in (step.instruction, step.source_quote):  # what the user reads decides, else the guide
+            if _TURN_OFF.search(words):
+                item.on = True
+                break
+            if _TURN_ON.search(words):
+                item.on = False
+                break
 
 
 def item_of(draft: GuideDraft, step: DraftStep) -> DraftItem | None:

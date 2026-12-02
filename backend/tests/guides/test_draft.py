@@ -103,3 +103,25 @@ def test_confidence_is_set_by_code(kw: dict[str, Any], quote: str, official: boo
     )
     draft = GuideDraft.model_validate(draft_json() | {"model_quote": quote})
     assert confidence(request, draft, PAGE_TEXT, official=official) == level
+
+
+@pytest.mark.parametrize(
+    ("instruction", "drawn_on", "start_on"),
+    [
+        ("Turn off Let Windows manage my default printer.", False, True),
+        ("Switch it off.", False, True),
+        ("Disable automatic management.", False, True),
+        ("Turn on Let Windows manage my default printer.", True, False),
+        ("Enable it.", True, False),
+        ("Use the switch.", True, True),  # no clue: the LLM's guess stays
+    ],
+)
+def test_a_toggles_start_state_comes_from_its_steps_words(
+    instruction: str, drawn_on: bool, start_on: bool
+) -> None:
+    data = draft_json()
+    data["screens"][3]["items"][0]["on"] = drawn_on
+    data["steps"][3]["instruction"] = instruction
+    data["steps"][3]["source_quote"] = "the option"
+    fixed = repair(GuideDraft.model_validate(data))
+    assert fixed.screens[3].items[0].on is start_on
