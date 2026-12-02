@@ -24,7 +24,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import REGCONFIG, TSVECTOR
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.contracts_gen.common_schema import Language, PerformedBy, Risk
+from app.contracts_gen.common_schema import ConfidenceLevel, Language, PerformedBy, Risk, WorkflowKind
 from app.contracts_gen.export_schema import ExportErrorCode, ExportPreset, ExportStatus
 from app.contracts_gen.plan_schema import PlanStatus
 from app.contracts_gen.run_schema import RunKind, RunStatus
@@ -48,6 +48,8 @@ WORKFLOW_VERSION_STATUSES = literal_values(WorkflowVersionStatus)
 VALIDATION_STATUSES = literal_values(ValidationStatus)
 RISKS = literal_values(Risk)
 PERFORMED_BY = literal_values(PerformedBy)
+WORKFLOW_KINDS = literal_values(WorkflowKind)
+CONFIDENCE_LEVELS = literal_values(ConfidenceLevel)
 LANGUAGES = literal_values(Language)
 TRANSLATION_STATUSES = literal_values(TranslationStatus)
 EXPORT_STATUSES = literal_values(ExportStatus)
@@ -190,6 +192,8 @@ class WorkflowRow(Timestamps, Base):
     __tablename__ = "workflows"
     __table_args__ = (
         status_check("status", WORKFLOW_STATUSES, "status"),
+        status_check("kind", WORKFLOW_KINDS, "kind"),
+        status_check("confidence_level", CONFIDENCE_LEVELS, "confidence_level"),
         Index(None, "target_app", "status"),
         Index(None, "user_id", "created_at"),
         # Search (#135, S1-S3): weighted full text, plus trigrams for typos and short titles.
@@ -219,6 +223,12 @@ class WorkflowRow(Timestamps, Base):
     target_app: Mapped[str] = mapped_column(Text)
     target_url: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(Text)
+    kind: Mapped[str] = mapped_column(Text, default="verified", server_default="verified")
+    """verified, or a sketch or hybrid guide (ADR 0015): never verified, replayed, drift-checked or healed."""
+    confidence_level: Mapped[str | None] = mapped_column(Text, default=None)
+    """Sketch and hybrid guides: high or medium, set by code from the source (ADR 0015)."""
+    sources: Mapped[list[Any]] = mapped_column(default=list, server_default=text("'[]'::jsonb"))
+    """Sketch and hybrid guides: the official pages ({url, title}) the steps come from."""
     revision: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
     """The current version's number."""
     current_version_id: Mapped[UUID | None] = mapped_column(
@@ -472,6 +482,32 @@ class WorkflowStepRow(Timestamps, Base):
     sensitive: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     performed_by: Mapped[str] = mapped_column(Text, default="krama", server_default="krama")
     """human: the run's owner did this step in a takeover (ADR 0008)."""
+    sketch: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    """The step ran on a drawn sketch screen (ADR 0015)."""
     screenshot_path: Mapped[str | None] = mapped_column(Text, default=None)
     start_ms: Mapped[int | None] = mapped_column(Integer, default=None)
     end_ms: Mapped[int | None] = mapped_column(Integer, default=None)
+
+
+class GuideRow(Timestamps, Base):
+    """A sketch-guide request (ADR 0015) and what was made for it: the source found, the draft, the screens,
+    or the text answer when no sketch could be made. One per guide run; the workflow is stored by the run."""
+
+    __tablename__ = "guides"
+    __table_args__ = (UniqueConstraint("run_id"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"), default=None)
+    run_id: Mapped[UUID] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"))
+    request: Mapped[dict[str, Any]] = mapped_column()
+    """The `GuideRequest`."""
+    source: Mapped[dict[str, Any] | None] = mapped_column(default=None)
+    """The official page used ({url, title}); None until found."""
+    confidence_level: Mapped[str | None] = mapped_column(Text, default=None)
+    draft: Mapped[dict[str, Any] | None] = mapped_column(default=None)
+    """The checked and repaired draft: screens as data and steps."""
+    screens: Mapped[dict[str, Any] | None] = mapped_column(default=None)
+    """Screen id -> the sketch page's HTML, served on the sketch origin during the run."""
+    answer: Mapped[str | None] = mapped_column(Text, default=None)
+    """No sketch: the text answer given instead, with the source if one was found."""
+    llm_calls: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
