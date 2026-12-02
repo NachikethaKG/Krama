@@ -20,6 +20,9 @@ from app.runs.steps import StepOutcome
 from app.targets import Reset, ResetError
 
 _RISK_ORDER = {"low": 0, "medium": 1, "high": 2}
+SKETCH_REFUSAL = (
+    "A sketch guide is drawn from a help page, not recorded on the real site: it can't be replayed"
+)
 
 
 class ReverifyRefusedError(Exception):
@@ -78,12 +81,14 @@ async def create_reverify_run(
     workflow creates (`reset`) so the replay starts where the recorded run did, then store the approved plan
     and the queued run. Used by POST /workflows/{id}/reverify and by scheduled validation (#110).
 
-    Raises LookupError for an unknown workflow and ReverifyRefusedError (`high_risk_step`,
+    Raises LookupError for an unknown workflow and ReverifyRefusedError (`sketch_guide`, `high_risk_step`,
     `secret_not_stored`, `reset_failed`) for one that can't be replayed."""
     async with sessions() as s:
         workflow = await s.get(WorkflowRow, workflow_id)
         if workflow is None:
             raise LookupError(str(workflow_id))
+        if workflow.kind != "verified":  # ADR 0015: its steps ran on drawn screens
+            raise ReverifyRefusedError("sketch_guide", SKETCH_REFUSAL)
         steps = list(workflow.steps)
         task_id, title = workflow.task_id, workflow.title
     check_replayable(steps)
