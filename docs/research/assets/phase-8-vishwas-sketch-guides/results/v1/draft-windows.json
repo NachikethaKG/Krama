@@ -1,0 +1,191 @@
+{
+  "task": "windows",
+  "url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows",
+  "model": "openai/gpt-oss-20b",
+  "seconds": 10.4,
+  "attempts": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "status": "quota_exhausted",
+      "http_code": 429,
+      "latency_ms": 356,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199916, Requested 2038. Please try again in 14m4.127999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.co"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 628,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6314, Requested 2366. Please try again in 5.1s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/bi"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 448,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5434, Requested 2572. Please try again in 45ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/bi"
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "status": "quota_exhausted",
+      "http_code": 429,
+      "latency_ms": 268,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199899, Requested 2038. Please try again in 13m56.783999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.c"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 1718,
+      "tokens_in": 1541,
+      "tokens_out": 438,
+      "message": null
+    }
+  ],
+  "checks": {
+    "confidence": "medium",
+    "model_quote_checked": false,
+    "steps": [
+      {
+        "seq": 1,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 2,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 3,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 4,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": false
+      },
+      {
+        "seq": 5,
+        "grounded": true,
+        "target_on_screen": false,
+        "target_in_guide": true
+      }
+    ],
+    "grounded": 5,
+    "targets_ok": 4,
+    "targets_in_guide": 4
+  },
+  "draft": {
+    "title": "Change the default printer",
+    "frame": "desktop",
+    "model_quote": "",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Settings",
+        "layout": "sidebar",
+        "sidebar": [
+          "Bluetooth & devices"
+        ],
+        "items": [
+          {
+            "label": "Bluetooth & devices",
+            "kind": "tab",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Printers & scanners",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Printer preferences",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Let Windows manage my default printer",
+            "kind": "toggle",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Printers list",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Printers & scanners",
+        "action": "select",
+        "value": "",
+        "instruction": "Open the Printers & scanners page.",
+        "source_quote": "Select Start > Settings > Bluetooth & devices > Printers & scanners .",
+        "risky": false
+      },
+      {
+        "screen_id": "s1",
+        "target": "Printer preferences",
+        "action": "select",
+        "value": "",
+        "instruction": "Open Printer preferences.",
+        "source_quote": "Under Printer preferences, make sure Let Windows manage my default printer is turned Off.",
+        "risky": false
+      },
+      {
+        "screen_id": "s1",
+        "target": "Let Windows manage my default printer",
+        "action": "toggle",
+        "value": "false",
+        "instruction": "Turn off Let Windows manage my default printer.",
+        "source_quote": "make sure Let Windows manage my default printer is turned Off.",
+        "risky": false
+      },
+      {
+        "screen_id": "s1",
+        "target": "Printers list",
+        "action": "select",
+        "value": "",
+        "instruction": "Select the desired printer from the list.",
+        "source_quote": "In the list of installed printers, select the desired printer to be set as the default.",
+        "risky": false
+      },
+      {
+        "screen_id": "s1",
+        "target": "Set as default button",
+        "action": "select",
+        "value": "",
+        "instruction": "Click the Set as default button next to the printer’s name.",
+        "source_quote": "Next to the printer's name, select the Set as default button.",
+        "risky": false
+      }
+    ]
+  }
+}
