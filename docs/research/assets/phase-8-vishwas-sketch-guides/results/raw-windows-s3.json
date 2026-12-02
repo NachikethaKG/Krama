@@ -1,0 +1,46 @@
+{
+  "html": {
+    "model": "openai/gpt-oss-120b",
+    "seconds": 1.9,
+    "attempts": [
+      [
+        "openai/gpt-oss-120b",
+        "ok",
+        409,
+        695
+      ]
+    ],
+    "chars": 1859,
+    "unsafe": [],
+    "clickable_by_role": 4
+  },
+  "svg": {
+    "model": "openai/gpt-oss-20b",
+    "seconds": 2.0,
+    "attempts": [
+      [
+        "openai/gpt-oss-120b",
+        "quota_exhausted",
+        null,
+        null
+      ],
+      [
+        "qwen/qwen3.8-27b",
+        "rate_limited",
+        null,
+        null
+      ],
+      [
+        "openai/gpt-oss-20b",
+        "ok",
+        415,
+        626
+      ]
+    ],
+    "chars": 1495,
+    "unsafe": [
+      "http://"
+    ],
+    "clickable_by_role": 0
+  }
+}
