@@ -17,12 +17,22 @@ def guide_markdown(workflow: Workflow, artifact_url: Callable[[str], str]) -> st
     """`artifact_url` turns a stored screenshot key into the absolute URL the image is served at."""
     lines = [f"# {_escape(workflow.title)}", ""]
     meta = [f"{len(workflow.steps)} steps"]
-    if workflow.target_url:
+    sketch = workflow.kind != "verified"
+    if sketch:
+        # ADR 0015 §7: never "Verified" for a sketch; say where the steps come from and that it's approximate.
+        label = "Sketch guide"
+        if workflow.sources:
+            source = workflow.sources[0]
+            label += f" · based on {_escape(source.title or str(source.url))} ({_escape(str(source.url))})"
+        meta.insert(0, label)
+    elif workflow.target_url:
         site = _escape(workflow.target_app or "the site")
         meta.insert(0, f"Verified on {site} ({_escape(str(workflow.target_url))})")
     if workflow.created_at:
         meta.append(workflow.created_at.date().isoformat())
     lines += [f"_{' · '.join(meta)}_", ""]
+    if sketch:
+        lines += ["_The screens are sketches: yours should look roughly like this._", ""]
     for number, step in enumerate(sorted(workflow.steps, key=lambda s: s.seq), start=1):
         text = _escape(step.instruction_text)
         lines += [f"{number}. {text}", ""]
