@@ -140,7 +140,9 @@ class ActionExecutor:
         error: ActionError | None = None
         try:
             _validate(action, target)
-            if target is not None and (target.role or target.selector):
+            # A navigate goes to its URL: a target the model left on it (the link it meant to follow) is never
+            # looked for. On Gitea that link was ambiguous, so the way around it failed the same way (#482).
+            if action.type != "navigate" and target is not None and (target.role or target.selector):
                 # A select's option names the dropdown when nothing else does (MusicBrainz, #482).
                 self._option = action.value if action.type == "select" else None
                 locator, strategy = await self._resolve(target, instruction, attempts)
@@ -260,6 +262,8 @@ class ActionExecutor:
             hidden = any([await loc.count() > 0 for _, loc in strategies])
             code: ActionErrorCode = "timeout" if hidden else "target_not_found"
             raise _UnresolvedTargetError(code, f"no visible element for {_describe(target)}") from None
+        if target.role not in _CONTROL_ROLES:  # an unnamed control is found by its text, below
+            await self._wait_for_role(strategies)
 
         control = target.role in _CONTROL_ROLES
         several: list[Locator] = []
@@ -268,6 +272,10 @@ class ActionExecutor:
                 # A control named by the text beside it (an unnamed checkbox in a to-do row): clicking that
                 # text is not clicking the control (on Habitica it opened the edit dialog, #482). The control
                 # nearest to the text is picked below instead.
+                continue
+            if several and strategy in ("label", "text"):
+                # The role already matched several elements: the one meant is among them, not a lone text
+                # match elsewhere. On Gitea a text "Issues" matched the whole repository header (#482).
                 continue
             visible = loc.filter(visible=True)
             count = await visible.count()
@@ -296,12 +304,80 @@ class ActionExecutor:
         closest = await self._pick_closest(target, several)
         if closest is not None:
             return closest, "role"
+        local = await self._pick_same_destination(several) or await self._pick_under_this_page(several)
+        if local is not None:
+            return local, "role"
         picked = await self._pick_with_vision(target, instruction, several, attempts)
         if picked is None:
             raise _UnresolvedTargetError(
                 "ambiguous_target", f"several elements match {_describe(target)} and none could be picked"
             )
         return picked, "vision"
+
+    @staticmethod
+    async def _link_paths(group: Locator) -> list[str | None]:
+        """Each element's link target (its own or its enclosing `<a>`'s), host to fragment; None if none."""
+        try:
+            hrefs: list[str | None] = await group.evaluate_all(
+                "els => els.map(e => { const a = e.closest('a'); return a ? a.href : null; })"
+            )
+        except PlaywrightError:
+            return []
+        paths: list[str | None] = []
+        for href in hrefs:
+            if href is None:
+                paths.append(None)
+                continue
+            parts = urlsplit(href)
+            paths.append(f"{parts.netloc}{parts.path}?{parts.query}#{parts.fragment}")
+        return paths
+
+    async def _pick_same_destination(self, several: list[Locator]) -> Locator | None:
+        """Same-named links that all go to the same place are one choice (#482): Gitea's dashboard lists
+        "demo/bench-issues" in the feed and in the repository list. Following either is the step."""
+        group = several[0]
+        paths = await self._link_paths(group)
+        if len(paths) > 1 and paths[0] is not None and all(p == paths[0] for p in paths):
+            return group.first
+        return None
+
+    async def _pick_under_this_page(self, several: list[Locator]) -> Locator | None:
+        """Of several same-named links, the only one leading inside the page Krama is on (#482). On a
+        Codeberg or Gitea repository, "Issues" is both the site's own (/issues) and the repository's tab
+        (/owner/repo/issues); the step means the repository's. Not on the home page, where every link is
+        "inside"."""
+        here = urlsplit(self._page.url).path.rstrip("/")
+        if not here:
+            return None
+        group = several[0]
+        try:
+            hrefs: list[str | None] = await group.evaluate_all(
+                "els => els.map(e => { const a = e.closest('a'); return a ? a.href : null; })"
+            )
+        except PlaywrightError:
+            return None
+        inside = [i for i, href in enumerate(hrefs) if href and urlsplit(href).path.startswith(here + "/")]
+        return group.nth(inside[0]) if len(inside) == 1 else None
+
+    @staticmethod
+    async def _wait_for_role(strategies: list[tuple[LocatorStrategy, Locator]]) -> None:
+        """Something matched, but only by label or text: give the element with the right role a moment
+        (#482). On crates.io the heading "Search Results for 'tokio'" renders before the result links, so a
+        replay clicked the heading's text instead of the link "tokio", and nothing happened. An element that
+        really lost its role costs `_ROLE_GRACE_MS` once."""
+        by_role = [loc for strategy, loc in strategies if strategy == "role"]
+        if not by_role or len(by_role) == len(strategies):
+            return
+        role = by_role[0]
+        for loc in by_role[1:]:
+            role = role.or_(loc)
+        role = role.filter(visible=True)
+        if await role.count() > 0:
+            return
+        try:
+            await role.first.wait_for(state="visible", timeout=_ROLE_GRACE_MS)
+        except PlaywrightTimeoutError:
+            return
 
     async def _pick_closest(self, target: Target, several: list[Locator]) -> Locator | None:
         """With `near` set (a replay): the same-named element whose centre is closest to where the recorded
@@ -516,6 +592,8 @@ _CONTROL_ROLES = frozenset(
 """Roles a step may name by the text beside them when they have no name of their own."""
 
 _NEAR_PX = 300.0
+_ROLE_GRACE_MS = 3_000
+"""How long a label or text match waits for an element with the target's role to render (#482)."""
 """How far (weighted, page pixels) a control may be from its text to count as the one meant."""
 
 # Boxes (page pixels) of the visible text nodes that say the name: exactly first, else containing it.

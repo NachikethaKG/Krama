@@ -68,6 +68,20 @@ def swap_account(planned: list[dict[str, Any]], recorded: str, account: str) -> 
     return [fix(step) for step in planned]
 
 
+YOUR_ACCOUNT = "<your account>"
+
+
+def hide_account(text: str, account: str | None) -> str:
+    """A tutorial's text without the recording account (#390, #482): where it is a path segment, it reads
+    "<your account>". Codeberg's "Go to /Vishwas/notes-demo/issues/1." became "Go to /<your account>/
+    notes-demo/issues/1." The stored URLs keep it: a do-it run swaps it for the user's (`swap_account`)."""
+    if not account:
+        return text
+    old = re.escape(account)
+    path = re.compile(rf"(?<![{_NAME}]){old}(?=/)|(?<=/){old}(?![{_NAME}])")
+    return path.sub(YOUR_ACCOUNT, text)
+
+
 async def create_do_it_run(
     sessions: async_sessionmaker[AsyncSession],
     workflow_id: UUID,

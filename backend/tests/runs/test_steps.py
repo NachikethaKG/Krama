@@ -170,3 +170,49 @@ def test_a_popup_that_isnt_there_is_already_done(
     from app.runs.steps import already_done
 
     assert already_done(*replayed(expected, page, error)) is done
+
+
+# --- a page on the right URL that hasn't rendered yet (#482) -----------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("expected", "url", "query", "waits"),
+    [
+        # crates.io: /crates/serde, still with the generic title; the headings come later.
+        (
+            {"url_matches": "^/crates/serde$", "visible": [{"role": "heading", "name": "Install"}]},
+            "/crates/serde",
+            None,
+            True,
+        ),
+        (
+            {"url_matches": "^/search\\?q=serde$", "visible": [{"role": "heading", "name": "x"}]},
+            "/search",
+            "q=serde",
+            True,
+        ),
+        # Another page: no reason to wait longer.
+        (
+            {"url_matches": "^/crates/serde$", "visible": [{"role": "heading", "name": "Install"}]},
+            "/search",
+            None,
+            False,
+        ),
+        # The URL is all the step expects: it either matches or it doesn't.
+        ({"url_matches": "^/crates/serde$"}, "/crates/serde", None, False),
+        ({"visible": [{"role": "heading", "name": "Install"}]}, "/crates/serde", None, False),
+    ],
+)
+def test_waits_longer_only_on_the_expected_url(
+    expected: dict[str, Any], url: str, query: str | None, waits: bool
+) -> None:
+    from datetime import UTC, datetime
+
+    from app.contracts_gen.common_schema import ExpectedState
+    from app.ports.models import ObservedState
+    from app.runs.steps import on_expected_url
+
+    observed = ObservedState(
+        url=url, query=query, title="crates.io", aria_excerpt="", captured_at=datetime.now(UTC)
+    )
+    assert on_expected_url(ExpectedState.model_validate(expected), observed) is waits
