@@ -19,16 +19,21 @@ from common import HERE, TASKS, is_official, load, save
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "backend"))
 
-from playwright.async_api import async_playwright  # noqa: E402
-
-from app.agent.consent import clear_consent  # noqa: E402
+from app.agent.consent import clear_consent
+from playwright.async_api import async_playwright
 
 PAGES = HERE / "pages"
 EXTRA = {
     # The page gpt-oss-120b chose (R1): it names 2022-and-newer TVs, which the lean search's US page doesn't.
     "tv-2022": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/",
 }
-BOT_WORDS = ("captcha", "are you a robot", "client challenge", "access denied", "verify you are human")
+BOT_WORDS = (
+    "captcha",
+    "are you a robot",
+    "client challenge",
+    "access denied",
+    "verify you are human",
+)
 
 
 def first_official(task: str) -> str:
@@ -50,10 +55,13 @@ async def expand(page: Any, region: str) -> int:
     for i in range(min(await buttons.count(), 25)):
         button = buttons.nth(i)
         try:
-            if await button.get_attribute("aria-expanded") == "false" and await button.is_visible():
+            if (
+                await button.get_attribute("aria-expanded") == "false"
+                and await button.is_visible()
+            ):
                 await button.click(timeout=2_000)
                 opened += 1
-        except Exception:  # noqa: BLE001 - a button that moved or hid is skipped
+        except Exception:  # noqa: BLE001, S112 - a button that moved or hid is skipped
             continue
     await page.wait_for_timeout(500)
     root = page.locator(region).first
@@ -79,10 +87,12 @@ async def main() -> None:
             page = await context.new_page()
             t0 = time.perf_counter()
             try:
-                response = await page.goto(url, wait_until="domcontentloaded", timeout=30_000)
+                response = await page.goto(
+                    url, wait_until="domcontentloaded", timeout=30_000
+                )
                 try:
                     await page.wait_for_load_state("networkidle", timeout=10_000)
-                except Exception:  # noqa: BLE001 - a busy page still has its text
+                except Exception:  # noqa: BLE001, S110 - a busy page still has its text
                     pass
                 consent = await clear_consent(page)
                 title = await page.title()
@@ -112,7 +122,9 @@ async def main() -> None:
                     "text_content_chars": hidden_chars,
                     "expanded": expanded,
                     "consent_clicks": consent,
-                    "bot_check": any(w in (title + text[:2000]).lower() for w in BOT_WORDS),
+                    "bot_check": any(
+                        w in (title + text[:2000]).lower() for w in BOT_WORDS
+                    ),
                     "images": images,
                     "seconds": round(time.perf_counter() - t0, 1),
                 }
@@ -120,7 +132,11 @@ async def main() -> None:
                 out[task] = {"url": url, "error": f"{type(e).__name__}: {str(e)[:300]}"}
             finally:
                 await page.close()
-            print(task, {k: v for k, v in out[task].items() if k != "images"}, len(out[task].get("images", [])))
+            print(
+                task,
+                {k: v for k, v in out[task].items() if k != "images"},
+                len(out[task].get("images", [])),
+            )
         await browser.close()
     print(save("fetch.json", out))
 
