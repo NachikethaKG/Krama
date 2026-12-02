@@ -157,11 +157,23 @@ stores a workflow, so the compiler, player, video, translation and voices all wo
 
 | Guide | Source | Confidence (by code) | Label right? | Steps against the official page | Real device |
 |---|---|---|---|---|---|
-| Windows 11 default printer | Microsoft, names "Windows 11" | High | yes | match: Settings → Bluetooth & devices → Printers & scanners → turn off "Let Windows manage…" → printer → Set as default | not checked |
+| Windows 11 default printer | Microsoft, names "Windows 11" | High | yes | match: Settings → Bluetooth & devices → Printers & scanners → turn off "Let Windows manage…" → printer → Set as default | **checked by the owner (below)**: path and labels right, two layout differences |
 | Android 14 hotspot (Pixel) | Google Pixel help, "Android 14 and up" | High | yes for a Pixel; for another brand (Samsung's One UI) it should be Medium | match | not checked |
 | Samsung TV 2022 Wi‑Fi (US page) | Samsung, no model year | Medium | yes | match | no TV |
 | Samsung TV 2022 Wi‑Fi (NZ page) | Samsung, no model year | Medium | yes | match | no TV |
 | Trello: create a board | Atlassian help, no version | Medium | should be High (a web app has one current version) | match, but stops before the final "Create" (the help doesn't list it) | — |
+
+**Windows, on the real device** (Vishwas's laptop, Windows 11, 2026-12-02; screenshots not committed because
+they show the account):
+
+- Settings → Bluetooth & devices → Printers & scanners: the printer list, then **Printer preferences** with
+  "Let Windows manage my default printer" (On). Path and labels match the guide.
+- A printer's own page (title: the printer's name) shows **no "Set as default"** while that toggle is On, which
+  is why the guide turns it off first. The order is right; the button itself wasn't seen in this check.
+- The sketch differs in layout: it draws the toggle *above* the printer list (it is below it), and it titles the
+  last screen "Printers & scanners" (it is the printer's own page). Both are "approximate" differences that the
+  note on every screen allows, and a better prompt can fix them: "keep the guide's order on a screen; a page
+  opened from a list item is titled with that item".
 
 **Cost per guide:** 2–3 LLM calls (1 search, 1 draft, sometimes 1 re-ask), about 6k–14k Groq tokens, and under a
 minute in all (search 2–4 s, page 5–19 s, draft 2–18 s, recording 7–14 s), plus 2–3 min for a video on the CPU.
@@ -195,11 +207,9 @@ follow. **6/6 steps, 206 rrweb events, 50 s, 0 LLM calls**, and nothing was type
 
 ## Limits
 
-- **No real-device check.** UI Automation from the tool's session couldn't reach the desktop (Settings never
-  opened), and there is no TV or Android phone here. Followability is judged against the official pages only.
-  The owner can check the Windows guide in a minute:
-  Settings → Bluetooth & devices → Printers & scanners. Is "Let Windows manage my default printer" there (under
-  Printer preferences)? Does choosing a printer open its page with "Set as default"?
+- **One real-device check only**: the owner checked the Windows guide (R4). UI Automation from the tool's session
+  couldn't reach the desktop, and there is no TV or Android phone here, so the others are judged against the
+  official pages only.
 - The player was not tried (needs the run path). The video was rendered for one guide.
 - Five guides, one per kind of device, English only. PDF manuals were not read. Gemini wasn't tried as the drafter
   (its free tier is about 3 tasks a day).

@@ -2,8 +2,8 @@
 
 - **Phase:** 8 (idea #499; spike #500)
 - **Document type:** Decision record + research summary (for Nachiketha to read; for both agents to build on)
-- **Status:** **proposed**, waiting for Vishwas. Nothing is built until these are decided; architecture changes
-  get an ADR (proposed: ADR 0015, sketch guides).
+- **Decided by:** Vishwas, 2026-12-02: **every recommended option**. Nachiketha is away, so Vishwas also took the
+  decisions in Nachiketha's areas. The architecture changes go into ADR 0015 (sketch guides).
 - **Written by:** Claude Code on Vishwas's laptop, 2026-12-02, from
   [`phase-8-vishwas-sketch-guides-spike.md`](phase-8-vishwas-sketch-guides-spike.md).
 - Decisions in Nachiketha's areas (`frontend/`, `packages/`, `policy/`, `observer/`, `validation/`, `export/`) are
