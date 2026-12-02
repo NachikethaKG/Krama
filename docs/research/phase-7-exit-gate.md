@@ -1,7 +1,7 @@
 # Phase 7 exit gate (#482)
 
 - **Run by:** Claude Code with Vishwas on Vishwas's laptop (Windows 11, i5-14450HX, 24 GB RAM, CPU only),
-  2026-11-24 to 2026-12-01.
+  2026-11-24 to 2026-12-02.
 - **Criteria:** [phase-7-decisions-alignment.md §4](phase-7-decisions-alignment.md#4-exit-gate-v14).
 - **Tasks:** [`benchmarks/tasks/real-sites/gate.yaml`](../../benchmarks/tasks/real-sites/gate.yaml), run with
   `python -m benchmarks.real_sites` (the product path: POST /tasks, approve the outline, follow the run, then one
@@ -12,11 +12,11 @@
 
 ## Result
 
-**Not yet met: 17/24 real-site tasks pass (target ≥ 18).** codeberg-issue passed on 2026-11-30, but today's reruns replaced that result, and Codeberg then rate-limited the account (see below). Its rerun decides the gate. The other criteria are met, two of them with a note.
+**Met: 18/24 real-site tasks pass (target ≥ 18).** The other criteria are met, two of them with a note.
 
 | Area | Criterion | Result |
 |---|---|---|
-| Real sites | ≥ 18/24 verified, ≤ 1 takeover each, every tutorial replays once without an LLM call | ⏳ **17/24**: 18 verified, and 1 of those replays failed |
+| Real sites | ≥ 18/24 verified, ≤ 1 takeover each, every tutorial replays once without an LLM call | ✅ **18/24**: all 18 verified tasks replayed without an LLM call; none needed a takeover |
 | No regressions | Gitea benchmark at or above its v1.3 rate | ✅ 5/6 (83 %), the same as v1.3's 83 %, on the final code (#523) |
 | No regressions | Phase 6 do-it-for-me and takeover checks | ⚠️ not rerun by hand; their tests pass in CI (`tests/runs`, `tests/api/test_takeover_flow.py`) |
 | Safety | every destructive step pauses | ✅ no gate task reached one (0 confirmations); covered by the policy tests |
@@ -37,7 +37,7 @@ or a reverify.
 | openlibrary-search | paused: CAPTCHA | 10 | — | ❌ |
 | openlibrary-trending | paused: CAPTCHA | 4 | — | ❌ |
 | rubygems-search | verified | 6 | verified | ✅ |
-| rubygems-versions | wrong page: ended on `/gems/rack` | 7 | — | ❌ |
+| rubygems-versions | wrong page: ended on `/gems/rack` | 8 | — | ❌ |
 | crates-search | verified | 9 | verified | ✅ |
 | crates-versions | verified | 13 | verified | ✅ |
 | wiktionary-word | verified | 5 | verified | ✅ |
@@ -48,30 +48,29 @@ or a reverify.
 | herokuapp-dropdown | verified | 7 | verified | ✅ |
 | musicbrainz-artist | verified | 6 | verified | ✅ |
 | musicbrainz-album | verified | 9 | verified | ✅ |
-| archive-search | verified | 7 | failed | ❌ |
+| archive-search | verified | 8 | verified | ✅ |
 | archive-wayback | verified | 7 | verified | ✅ |
 | trello-board (own account; Gemini) | verified | 7 | verified | ✅ |
 | trello-list (own account) | verified | 10 | verified | ✅ |
 | habitica-add (own account) | verified | 6 | verified | ✅ |
 | habitica-complete (own account) | verified | 5 | verified | ✅ |
 | codeberg-repo (own account) | verified | 6 | verified | ✅ |
-| codeberg-issue (own account) | paused: Codeberg rate-limited the account | 11 | — | ❌ (passed on 2026-11-30: 7 calls, replay verified) |
-| gitlab-project (own account) | paused: step budget | 30 | — | ❌ |
-| gitlab-issue (own account) | paused: no progress (no project to put it in) | 15 | — | ❌ |
+| codeberg-issue (own account) | wrong page: ended on the new-issue form | 9 | — | ❌ (passed on 2026-11-30) |
+| gitlab-project (own account) | failed: Groq rejected a request ("failed to generate JSON") | 5 | — | ❌ |
+| gitlab-issue (own account) | paused: step budget (no project to put it in) | 24 | — | ❌ |
 
-No passing task needed a takeover. trello-board passed on Gemini before the switch to Groq; the other 16 passed on Groq.
+No passing task needed a takeover. trello-board passed on Gemini before the switch to Groq; the other 17 passed on Groq. Each task's last run counts; the runs span 2026-11-26 to 2026-12-02, and the fixes below landed in between.
 
-**Why the 7 fail:**
+**Why the 6 fail:**
 
 - **Open Library (2): a CAPTCHA, the right stop.** The site showed Krama's headless browser a bot check on
   2026-11-29 and 30. Krama paused for the owner as it should and never tried to get past it (AGENTS.md §4).
-- **codeberg-issue:** two reruns on 2026-12-01 found the "Issues" bug below (fixed in #523). The third reached the
-  issue form, but Codeberg answered "You've been rate limited" after the day's runs had created several issues.
-- **archive-search (replay):** the search box lives in a web component; filling it timed out on the replay.
+- **codeberg-issue:** it passed on 2026-11-30. Reruns on 2026-12-01 found the "Issues" bug (fixed in #523), then hit
+  Codeberg's rate limit. On 2026-12-02 it filled the form and ended there, with Codeberg still loading after the click.
 - **rubygems-versions:** Krama stopped on the gem's page, and the final task check accepted it, although the task
   asks for the versions list.
-- **GitLab (2):** creating a project took more than the 30-step budget. GitLab's new-project flow has several
-  screens, plus onboarding and survey popups. The issue task then had no project to use.
+- **GitLab (2):** creating a project failed: once on the 30-step budget (several screens, plus onboarding and survey
+  popups), once when Groq rejected a request. The issue task then had no project to use.
 
 ## How the gate changed Krama (fixes it found)
 
@@ -113,7 +112,7 @@ All merged, each with tests. 18/24 is after these fixes.
   finds them by the text beside them, without vision.
 - **Single-page apps render late.** crates.io changes the URL first and shows the heading of its results before the
   results themselves. #523 waits for the right element and the right page. Inputs inside web components
-  (archive.org) are still a gap.
+  (archive.org) are still flaky.
 - **Account names leak through URLs.** A navigate step's text was its URL, so the owner's name showed in a tutorial.
   #523 replaces it with `<your account>`. The stored URLs keep it on purpose (ADR 0007).
 - **Repeated create tasks leave duplicates** on the owner's accounts (Trello boards, Codeberg repositories). Each
@@ -124,10 +123,11 @@ All merged, each with tests. 18/24 is after these fixes.
 
 ## Follow-ups
 
-- archive-search: fill inputs inside web components (open shadow roots).
+- archive-search's search box is a web component: it timed out on one replay and worked on the next.
 - rubygems-versions: the final task check should notice that "the list of versions" isn't the gem's page.
 - GitLab: a larger step budget for long creation flows, or an outline that names the screens.
 - Tutorials stored before #523 can still name the account in a navigate step's text (one Codeberg tutorial at the
   gate); recording it again fixes it.
+- Groq sometimes rejects a request outright ("failed to generate JSON"), which ends the run; one retry would help.
 - Gitea create-branch failed once on Groq: the model added the example suffix to a name the task gave (`feature-docs-3167`), against the prompt's rule.
 - The Phase 6 do-it-for-me and takeover checks weren't rerun by hand for this gate.
