@@ -13,7 +13,6 @@ import json
 import sys
 import time
 
-from app.llm.openai_compat import GROQ_MODELS, GROQ_URL, OpenAICompatProvider
 from common import HERE, TASKS, env, load, save
 from draft import SYSTEM, GuideDraft, check, prompt
 from repair import repair
@@ -26,6 +25,12 @@ FIX = (
 
 
 async def main(tasks: list[str]) -> None:
+    from app.llm.openai_compat import (
+        GROQ_MODELS,
+        GROQ_URL,
+        OpenAICompatProvider,
+    )  # path set by draft.py
+
     llm = OpenAICompatProvider(GROQ_URL, env("GROQ_API_KEY"), list(GROQ_MODELS))
     fetched = load("fetch.json")
     for task in tasks:

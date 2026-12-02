@@ -10,6 +10,7 @@ a screen's sidebar and its list, or names a target that is on no screen. Rules, 
    once more with the problems listed, then refuses.
 """
 
+from itertools import pairwise
 from typing import Any
 
 
@@ -50,7 +51,7 @@ def links(task: str, draft: dict[str, Any]) -> dict[str, dict[str, str]]:
     its screen (type a password, then Done) leads nowhere, and neither does the last step."""
     out: dict[str, dict[str, str]] = {}
     steps = draft["steps"]
-    for step, after in zip(steps, steps[1:], strict=False):
+    for step, after in pairwise(steps):
         if step["action"] == "select" and after["screen_id"] != step["screen_id"]:
             out.setdefault(step["screen_id"], {})[step["target"]] = (
                 f"/{task}/{after['screen_id']}"
