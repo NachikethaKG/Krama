@@ -85,9 +85,7 @@ async def main(task: str, screen_id: str) -> None:
                     for a in result.attempts
                 ],
                 "chars": len(markup),
-                "unsafe": sorted(
-                    set(m.lower().strip() for m in UNSAFE.findall(markup))
-                ),
+                "unsafe": sorted({m.lower().strip() for m in UNSAFE.findall(markup)}),
                 "clickable_by_role": buttons,
             }
             print(kind, results[kind])
