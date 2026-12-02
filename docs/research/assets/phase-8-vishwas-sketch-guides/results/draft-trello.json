@@ -1,0 +1,216 @@
+{
+  "task": "trello",
+  "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/",
+  "model": "openai/gpt-oss-20b",
+  "seconds": 1.9,
+  "attempts": [
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 365,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Request too large for model `qwen/qwen3.8-27b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 1521,
+      "tokens_in": 1638,
+      "tokens_out": 612,
+      "message": null
+    }
+  ],
+  "checks": {
+    "confidence": "medium",
+    "model_quote_checked": false,
+    "steps": [
+      {
+        "seq": 1,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 2,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 3,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 4,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      }
+    ],
+    "grounded": 4,
+    "targets_ok": 4,
+    "targets_in_guide": 4
+  },
+  "draft": {
+    "title": "Create a New Board in Trello",
+    "frame": "browser",
+    "model_quote": "",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Trello Home",
+        "layout": "sidebar",
+        "sidebar": [
+          "Boards",
+          "Workspaces",
+          "Templates"
+        ],
+        "items": [
+          {
+            "label": "Create",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Boards",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Workspaces",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Templates",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "Create Board",
+        "layout": "dialog",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Create Board",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Title",
+            "kind": "text_field",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Workspace",
+            "kind": "menu_item",
+            "icon": "folder",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Visibility",
+            "kind": "menu_item",
+            "icon": "lock",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Create",
+            "kind": "button",
+            "icon": "check",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Board View",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Add another list",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "List 1",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "List 2",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Create",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap the Create button in the header.",
+        "source_quote": "Select Create in the header",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Create Board",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Create Board in the dialog.",
+        "source_quote": "Select Create Board",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Title",
+        "action": "type",
+        "value": "Project Alpha",
+        "instruction": "Enter a title for your board.",
+        "source_quote": "Enter a title for your board",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Workspace",
+        "action": "select",
+        "value": "",
+        "instruction": "Select the Workspace you want to create the board in.",
+        "source_quote": "Select the Workspace you want to create the board in",
+        "risky": false
+      }
+    ]
+  }
+}
