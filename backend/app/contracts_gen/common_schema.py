@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AnyUrl, BaseModel, ConfigDict, Field
 
 type Common = Annotated[Any, Field(title="Common")]
 
@@ -26,6 +26,32 @@ type PerformedBy = Annotated[
         title="PerformedBy",
     ),
 ]
+
+
+type WorkflowKind = Annotated[
+    Literal["verified", "sketch", "hybrid"],
+    Field(
+        description="verified: Krama did the task on the real site and checked every step. sketch: drawn screens from an official guide, never verified (ADR 0015). hybrid: real steps up to a sign-in wall, then sketch screens.",
+        title="WorkflowKind",
+    ),
+]
+
+
+type ConfidenceLevel = Annotated[
+    Literal["high", "medium"],
+    Field(
+        description="How sure a sketch guide is, set by code (ADR 0015). high: the maker's official page names the user's model, year or version (or a web app's own current help). medium: official, but it names none of them.",
+        title="ConfidenceLevel",
+    ),
+]
+
+
+class GuideSource(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    url: AnyUrl
+    title: str
 
 
 type TakeoverEndReason = Annotated[

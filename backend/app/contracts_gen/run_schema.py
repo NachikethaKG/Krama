@@ -10,7 +10,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from . import common_schema
 
-type RunKind = Annotated[Literal["task", "reverify", "do_it", "sign_in"], Field(title="RunKind")]
+type RunKind = Annotated[Literal["task", "reverify", "do_it", "sign_in", "guide"], Field(title="RunKind")]
 
 
 type RunStatus = Annotated[
