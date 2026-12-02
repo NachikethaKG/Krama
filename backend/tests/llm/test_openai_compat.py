@@ -97,6 +97,55 @@ async def test_a_reply_that_doesnt_fit_gets_one_more_try() -> None:
     assert [a.status for a in result.attempts] == ["invalid_response", "ok"]
 
 
+def json_failed() -> httpx.Response:
+    return httpx.Response(
+        400,
+        json={
+            "error": {
+                "message": "Failed to generate JSON. Please adjust your prompt.",
+                "type": "invalid_request_error",
+                "code": "json_validate_failed",
+                "failed_generation": '{"ok": tru',
+            }
+        },
+    )
+
+
+async def test_groq_failing_to_generate_json_gets_one_more_try() -> None:
+    llm, sent = provider(json_failed(), reply('{"ok": true}'))
+
+    result = await ask(llm)
+
+    assert result.value.ok and result.model == "a"
+    assert [(a.status, a.http_code) for a in result.attempts] == [("invalid_response", 400), ("ok", 200)]
+    assert sent[1]["response_format"]["type"] == "json_schema"
+
+
+async def test_groq_failing_to_generate_json_twice_moves_to_the_next_model() -> None:
+    llm, _ = provider(json_failed(), json_failed(), reply('{"ok": true}'))
+
+    result = await ask(llm)
+
+    assert result.model == "b"
+    assert [a.status for a in result.attempts] == ["invalid_response", "invalid_response", "ok"]
+
+
+async def test_groq_failing_to_generate_json_on_every_model_is_unavailable() -> None:
+    llm, _ = provider(json_failed(), json_failed(), json_failed(), json_failed())
+
+    with pytest.raises(LLMUnavailableError):
+        await ask(llm)
+
+
+async def test_another_bad_request_still_raises_at_once() -> None:
+    bad = httpx.Response(400, json={"error": {"message": "messages: too long", "code": "invalid_request"}})
+    llm, sent = provider(bad)
+
+    with pytest.raises(LLMError):
+        await ask(llm)
+    assert len(sent) == 1
+
+
 async def test_the_per_minute_limit_moves_on_and_is_not_the_days_quota() -> None:
     llm, _ = provider(limited(PER_MINUTE), reply('{"ok": true}'))
 
