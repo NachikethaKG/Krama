@@ -1,0 +1,149 @@
+{
+  "tv": {
+    "url": "https://www.samsung.com/us/support/answer/ANS10005241/",
+    "final_url": "https://www.samsung.com/us/support/answer/ANS10005241/",
+    "status": 200,
+    "title": "Connect your Samsung TV to the internet",
+    "region": "[role=main]",
+    "chars": 4098,
+    "chars_before_expanding": 1997,
+    "text_content_chars": 16464,
+    "expanded": 100,
+    "consent_clicks": 0,
+    "bot_check": false,
+    "images": [
+      {
+        "alt": "Samsung Smart TV mounted on a living room wall displaying a basketball game in a well-lit space.",
+        "w": 330,
+        "h": 330
+      },
+      {
+        "alt": "Samsung Smart TV mounted on a living room wall displaying a basketball game in a well-lit space.",
+        "w": 330,
+        "h": 330
+      },
+      {
+        "alt": "Close-up of a Samsung TVs back panel with a sleek and modern black design showing HDMI ports, a LAN port, EX-LINK, and ANT connection.",
+        "w": 420,
+        "h": 325
+      },
+      {
+        "alt": "Connect your Samsung PC to a network",
+        "w": 330,
+        "h": 330
+      },
+      {
+        "alt": "Connect The Freestyle to Wi-Fi",
+        "w": 400,
+        "h": 272
+      },
+      {
+        "alt": "Connection options for your Galaxy phone or tablet",
+        "w": 330,
+        "h": 330
+      }
+    ],
+    "seconds": 20.0
+  },
+  "android": {
+    "url": "https://support.google.com/pixelphone/answer/2812516?hl=en",
+    "final_url": "https://support.google.com/pixelphone/answer/2812516?hl=en#zippy=%2Cstep-turn-on-your-phones-hotspot%2Cstep-check-that-your-devices-can-tether-using-notifications%2Cstep-tether-using-notifications",
+    "status": 200,
+    "title": "Share a mobile connection by tethering or hotspot on Pixel - Pixel Phone Help",
+    "region": "article",
+    "chars": 3767,
+    "chars_before_expanding": 2334,
+    "text_content_chars": 4860,
+    "expanded": 3,
+    "consent_clicks": 0,
+    "bot_check": false,
+    "images": [],
+    "seconds": 65.2
+  },
+  "windows": {
+    "url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows",
+    "final_url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows",
+    "status": 200,
+    "title": "Set a default printer in Windows | Microsoft Support",
+    "region": "main",
+    "chars": 2253,
+    "chars_before_expanding": 945,
+    "text_content_chars": 4931,
+    "expanded": 105,
+    "consent_clicks": 0,
+    "bot_check": false,
+    "images": [],
+    "seconds": 14.6
+  },
+  "trello": {
+    "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/",
+    "final_url": "https://support.atlassian.com/trello/docs/creating-a-new-board/",
+    "status": 200,
+    "title": "Create a board | Trello | Atlassian Support",
+    "region": "article",
+    "chars": 1541,
+    "chars_before_expanding": 1541,
+    "text_content_chars": 1536,
+    "expanded": 0,
+    "consent_clicks": 0,
+    "bot_check": false,
+    "images": [],
+    "seconds": 10.0
+  },
+  "tv-2022": {
+    "url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/",
+    "final_url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/",
+    "status": 200,
+    "title": "How to connect your Smart TV to a Wi-Fi network | Samsung New Zealand",
+    "region": "[role=main]",
+    "chars": 5128,
+    "chars_before_expanding": 2289,
+    "text_content_chars": 14361,
+    "expanded": 102,
+    "consent_clicks": 0,
+    "bot_check": false,
+    "images": [
+      {
+        "alt": "network",
+        "w": 843,
+        "h": 450
+      },
+      {
+        "alt": "networksettings",
+        "w": 845,
+        "h": 450
+      },
+      {
+        "alt": "network wireless",
+        "w": 653,
+        "h": 369
+      },
+      {
+        "alt": "wifi network",
+        "w": 653,
+        "h": 369
+      },
+      {
+        "alt": "password wi-fi",
+        "w": 653,
+        "h": 369
+      },
+      {
+        "alt": "connected",
+        "w": 653,
+        "h": 369
+      },
+      {
+        "alt": "Banner Image of Galaxy S23 Ultra",
+        "w": 1440,
+        "h": 380
+      },
+      {
+        "alt": "Banner Image of Galaxy S23 Ultra",
+        "w": 1440,
+        "h": 380
+      }
+    ],
+    "seconds": 42.7
+  }
+}
