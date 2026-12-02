@@ -40,7 +40,8 @@ class OpenAICompatProvider:
 
     - JSON: `response_format` `json_schema` first; a model that rejects it gets `json_object` with the schema
       in the system prompt (remembered per model)
-    - a reply that doesn't validate: one more try on the same model, then the next model
+    - a reply that doesn't validate, or a 400 `json_validate_failed` (Groq couldn't write the JSON): one more
+      try on the same model, then the next model
     - per-day 429 (requests or tokens per day): the next model; the attempt is `quota_exhausted`
     - per-minute 429 (Groq: 8,000 tokens a minute per model): the next model; after all of them, a wait of
       the shortest "try again in" and another round, until `max_rate_wait_s` in all. Recorded as
@@ -123,6 +124,12 @@ class OpenAICompatProvider:
                 attempts.append(_attempt(model, "unavailable", t0, message=type(e).__name__))
                 return None
             code = response.status_code
+            if code == 400 and _error_code(response) == "json_validate_failed":
+                # Groq's model wrote JSON that doesn't parse ("Failed to generate JSON"): the same as a reply
+                # that doesn't fit the schema, so one more try, then the next model (gate follow-up, #524).
+                message = _error_text(response)
+                attempts.append(_attempt(model, "invalid_response", t0, http_code=400, message=message))
+                continue
             if code == 400 and "response_format" in response.text and model not in self._json_object_only:
                 self._json_object_only.add(model)  # this model can't do json_schema: ask for a JSON object
                 continue
@@ -252,6 +259,17 @@ def _retry_after(response: httpx.Response, message: str) -> float:
             pass
     m = _TRY_AGAIN.search(message)
     return (int(m.group(1) or 0) * 60 + float(m.group(2))) if m else 10.0
+
+
+def _error_code(response: httpx.Response) -> str | None:
+    """The API's error code (Groq: `json_validate_failed`, `rate_limit_exceeded`), if the body has one."""
+    try:
+        body = response.json()
+    except ValueError:
+        return None
+    error = body.get("error") if isinstance(body, dict) else None
+    code = error.get("code") if isinstance(error, dict) else None
+    return code if isinstance(code, str) else None
 
 
 def _error_text(response: httpx.Response) -> str:
