@@ -1,0 +1,642 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "tasks": {
+    "tv": {
+      "seconds": 19.3,
+      "queries": [
+        "{\"query\": \"Samsung TV connect to Wi-Fi official support page\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 0, \"id\": 0}",
+        "{\"query\": \"QN90B connect to wifi Samsung support\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 1, \"id\": 0}",
+        "{\"cursor\": 1, \"id\": 0, \"source\": \"news\"}",
+        "{\"cursor\": 1, \"id\": \"https://www.samsung.com/us/support/answer/ANS00054119/\"}",
+        "{\"cursor\": 1, \"id\": 4}",
+        "{\"query\": \"2022 Samsung TV Wi-Fi network Tizen\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 3, \"id\": 8}",
+        "{\"query\": \"How to connect your Smart TV to a Wi-Fi network Samsung New Zealand\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 4, \"id\": 0}",
+        "{\"query\": \"QN90B network settings Samsung support\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 5, \"id\": 0}",
+        "{\"cursor\": 6, \"loc\": 30}"
+      ],
+      "sources": [
+        {
+          "title": "Connect your Samsung TV to the internet",
+          "url": "https://www.samsung.com/us/support/answer/ANS10005241/"
+        },
+        {
+          "title": "How to connect Samsung Smart TV to the Internet  | Samsung India",
+          "url": "https://www.samsung.com/in/support/tv-audio-video/how-to-connect-samsung-smart-tv-to-internet/"
+        },
+        {
+          "title": "How to connect your Smart TV to a Wi-Fi network | Samsung New Zealand",
+          "url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/"
+        },
+        {
+          "title": "Samsung TV will not find or connect to my Wi-Fi network",
+          "url": "https://www.samsung.com/us/support/troubleshoot/TSG10002209/"
+        },
+        {
+          "title": "Conectar mi TV a Internet | Samsung México",
+          "url": "https://www.samsung.com/mx/support/tv-audio-video/connecting-my-tv-to-the-internet/"
+        },
+        {
+          "title": "Connect The Freestyle to Wi-Fi",
+          "url": "https://www.samsung.com/us/support/answer/ANS10006965/"
+        },
+        {
+          "title": "Configurar una conexión de red en tu Samsung Smart TV | Samsung Latinoamérica",
+          "url": "https://www.samsung.com/latin/support/tv-audio-video/set-up-a-network-connection-on-your-samsung-smart-tv/"
+        },
+        {
+          "title": "Connecting your 2025 Samsung TV to wi-fi | Samsung US",
+          "url": "https://www.youtube.com/watch?v=8bFXVRAMKSw"
+        },
+        {
+          "title": "Comment configurer ma Smart TV Samsung ? | Samsung France",
+          "url": "https://www.samsung.com/fr/support/tv-audio-video/comment-configurer-ma-smart-tv/"
+        },
+        {
+          "title": "Smart TV mit WLAN verbinden | Samsung DE",
+          "url": "https://www.samsung.com/de/support/tv-audio-video/tv-mit-wlan-verbinden/"
+        },
+        {
+          "title": "www.samsung.com - viewing lines [0 - 62] of 62",
+          "url": "https://www.samsung.com/us/support/answer/ANS10005241/"
+        },
+        {
+          "title": "Samsung TV will not find or connect to my Wi-Fi network",
+          "url": "https://www.samsung.com/us/support/troubleshoot/TSG10002209/"
+        },
+        {
+          "title": "65\" QN90B Neo QLED 4K HDR Smart TV (2022) | Samsung Support UK",
+          "url": "https://www.samsung.com/uk/support/model/QE65QN90BATXXU/"
+        },
+        {
+          "title": "Connect your Samsung TV to the internet",
+          "url": "https://www.samsung.com/us/support/answer/ANS10005241/"
+        },
+        {
+          "title": "55\" Neo QLED 4K QN90B | Samsung Support NZ",
+          "url": "https://www.samsung.com/nz/support/model/QA55QN90BASXNZ/"
+        },
+        {
+          "title": "How to connect your Smart TV to a Wi-Fi network | Samsung New Zealand",
+          "url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/"
+        },
+        {
+          "title": "Samsung QN90B QN55QN90BDFXZA User Manual PDF | Manualsnet.co.uk",
+          "url": "https://manualsnet.co.uk/samsung/qn90b-qn55qn90bdfxza"
+        },
+        {
+          "title": "Samsung QA55QN90BAWXXY 55\" Qn90b Neo Qled 4k Smart Tv 2022 User Manual",
+          "url": "https://manualsfile.com/product/k2axk3nvuzt.html"
+        },
+        {
+          "title": "SAMSUNG QN90B Neo QLED 4K Smart TV User Manual",
+          "url": "https://manuals.plus/m/75588ab668feb3c0bbf8e3df1ec6101cd0e7c4002402e50c819d1c2259eaf6a3_optim.pdf"
+        },
+        {
+          "title": "55\" Neo QLED 4K QN90B (2022) | Samsung Support Suisse",
+          "url": "https://www.samsung.com/ch_fr/support/model/QE55QN90BATXXN/"
+        },
+        {
+          "title": "55\" Neo QLED 4K QN90B (2022) | Samsung Service DE",
+          "url": "https://www.samsung.com/de/support/model/GQ55QN90BATXZG/"
+        },
+        {
+          "title": "www.samsung.com - viewing lines [0 - 2] of 2",
+          "url": "https://www.samsung.com/us/support/answer/ANS00054119/"
+        },
+        {
+          "title": "How to Connect Samsung TV to WiFi - TechnoWifi",
+          "url": "https://www.technowifi.com/smart-tv/samsung-smart-tv/how-to-connect-samsung-tv-to-wifi/"
+        },
+        {
+          "title": "Connect Samsung Smart TV to WiFi Without Adapter - TechnoWifi",
+          "url": "https://www.technowifi.com/how-to/how-to-connect-samsung-smart-tv-to-wi-fi-without-adapter/"
+        },
+        {
+          "title": "Connect your Samsung TV to the internet",
+          "url": "https://www.samsung.com/us/support/answer/ANS10005241/"
+        },
+        {
+          "title": "Samsung QE55LS01BAU The Serif 2022 [12/299] Checking the network connection status",
+          "url": "https://mans.io/files/viewer/2566239/12"
+        },
+        {
+          "title": "Configure Wi-Fi in Samsung 43\" QLED 4K Q60B (2022)",
+          "url": "https://www.tvsfaq.com/en/connect-to-internet/samsung-43-qled-4k-q60b-2022"
+        },
+        {
+          "title": "Samsung 75\" Class QLED 4K Smart TV Q80B (2022) User Manual",
+          "url": "https://manual-pdf.com/brands/samsung/75-class-qled-4k-smart-tv-q80b-2022"
+        },
+        {
+          "title": "How to connect Samsung Smart TV to the Internet  | Samsung India",
+          "url": "https://www.samsung.com/in/support/tv-audio-video/how-to-connect-samsung-smart-tv-to-internet/"
+        },
+        {
+          "title": "Smart TV: Netzwerkeinstellungen | Samsung DE",
+          "url": "https://www.samsung.com/de/support/tv-audio-video/smart-tv-netzwerkeinstellungen/"
+        },
+        {
+          "title": "How to connect your Smart TV to a Wi-Fi network | Samsung New Zealand",
+          "url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/"
+        },
+        {
+          "title": "[삼성 TV] 무선네트워크 연결이 안돼요, 무선인터넷 안됨",
+          "url": "https://www.samsungsvc.co.kr/solution/28684"
+        },
+        {
+          "title": "How to connect your Smart TV to a Wi-Fi network | Samsung New Zealand",
+          "url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/"
+        },
+        {
+          "title": "Set up a network connection on your Samsung Smart TV | Samsung NZ",
+          "url": "https://www.samsung.com/nz/support/tv-audio-video/set-up-a-network-connection-on-your-samsung-smart-tv/"
+        },
+        {
+          "title": "55\" SUHD 4K Flat Smart TV KS8000 Series 8 | Samsung Support NZ",
+          "url": "https://www.samsung.com/nz/support/model/UA55KS8000SXNZ/"
+        },
+        {
+          "title": "Connect your Samsung TV to the internet",
+          "url": "https://www.samsung.com/us/support/answer/ANS10005241/"
+        },
+        {
+          "title": "How to Connect a Smart TV to Wi-Fi: Step-by-Step Guide",
+          "url": "https://seniorgadgetguide.co.nz/connect-smart-tv-to-wifi/"
+        },
+        {
+          "title": "How to connect Samsung Smart TV to the Internet  | Samsung India",
+          "url": "https://www.samsung.com/in/support/tv-audio-video/how-to-connect-samsung-smart-tv-to-internet/"
+        },
+        {
+          "title": "Guide to setup TV, Display and Home Appliances | Samsung New Zealand",
+          "url": "https://www.samsung.com/nz/welcome-to-samsung/tv-and-home-appliances/"
+        },
+        {
+          "title": "Connecting your 2025 Samsung TV to wi-fi | Samsung US",
+          "url": "https://www.youtube.com/watch?v=8bFXVRAMKSw"
+        },
+        {
+          "title": "Samsung TV will not find or connect to my Wi-Fi network",
+          "url": "https://www.samsung.com/us/support/troubleshoot/TSG10002209/"
+        },
+        {
+          "title": "Como conectar a Smart TV a uma rede Wi-Fi | Samsung Portugal",
+          "url": "https://www.samsung.com/pt/support/tv-audio-video/como-conectar-a-smart-tv-a-uma-rede-wi-fi/"
+        },
+        {
+          "title": "www.technowifi.com - viewing lines [0 - 375] of 375",
+          "url": "https://www.technowifi.com/smart-tv/samsung-smart-tv/how-to-connect-samsung-tv-to-wifi/"
+        },
+        {
+          "title": "65\" Neo QLED 4K TV QN90B | Samsung Support CA",
+          "url": "https://www.samsung.com/ca/support/model/QN65QN90BAFXZC/"
+        },
+        {
+          "title": "Samsung TV will not find or connect to my Wi-Fi network",
+          "url": "https://www.samsung.com/us/support/troubleshoot/TSG10002209/"
+        },
+        {
+          "title": "Samsung QN90B | User Manual",
+          "url": "https://www.manualowl.com/m/Samsung/QN90B/Manual/658083"
+        },
+        {
+          "title": "How to verify network status on your Samsung TV | Samsung CA",
+          "url": "https://www.samsung.com/ca/support/tv-audio-video/verify-network-status-on-your-samsung-tv/"
+        },
+        {
+          "title": "Connect your Samsung TV to the internet",
+          "url": "https://www.samsung.com/us/support/answer/ANS10005241/"
+        },
+        {
+          "title": "50\" QN90B Neo QLED 4K HDR Smart TV (2022) | Samsung Support UK",
+          "url": "https://www.samsung.com/uk/support/model/QE50QN90BATXXU/"
+        },
+        {
+          "title": "55\" Neo QLED 4K QN90B (2022) | Samsung Service DE",
+          "url": "https://www.samsung.com/de/support/model/GQ55QN90BATXZG/"
+        },
+        {
+          "title": "50\" Neo QLED 4K QN90B (2022) | Samsung Service DE",
+          "url": "https://www.samsung.com/de/support/model/GQ50QN90BATXZG/"
+        },
+        {
+          "title": "85\" Neo QLED 4K TV QN90B | Samsung Support CA",
+          "url": "https://www.samsung.com/ca/support/model/QN85QN90BAFXZC/"
+        },
+        {
+          "title": "Configure Wi-Fi in Samsung QN90B",
+          "url": "https://www.tvsfaq.com/en/connect-to-internet/samsung-qn90b"
+        },
+        {
+          "title": "www.samsung.com - viewing lines [0 - 107] of 107",
+          "url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/"
+        },
+        {
+          "title": "www.technowifi.com - viewing lines [30 - 375] of 375",
+          "url": "https://www.technowifi.com/smart-tv/samsung-smart-tv/how-to-connect-samsung-tv-to-wifi/"
+        }
+      ],
+      "first_official": true,
+      "any_official": true,
+      "answer": "**URL:** https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/  \n\n**Title:** *How to connect your Smart TV to a Wi‑Fi network*  \n\n**Model/Software coverage:** The guide explicitly lists steps for **2022‑and‑newer Samsung Smart TVs (running Tizen 7.0+ or Eden OS)**, which includes 2022 models such as the QN90B Neo QLED 4K TV【7†L60-L70】.",
+      "tokens_in": 71312,
+      "tokens_out": 1540
+    },
+    "android": {
+      "seconds": 4.8,
+      "queries": [
+        "{\"query\": \"Pixel Android 14 turn on mobile hotspot official support page\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 0, \"id\": 2}",
+        "{\"cursor\": 1, \"pattern\": \"Android 14\"}",
+        "{\"cursor\": 1, \"pattern\": \"Pixel 3\"}"
+      ],
+      "sources": [
+        {
+          "title": "How to fix Wi-Fi connection problems - Pixel Phone Help",
+          "url": "https://support.google.com/pixelphone/answer/6183600?hl=en-AU"
+        },
+        {
+          "title": "Control airplane mode, private DNS & other network settings - Pixel Phone Help",
+          "url": "https://support.google.com/pixelphone/answer/2819583?hl=en"
+        },
+        {
+          "title": "Share a mobile connection by tethering or hotspot on Pixel - Pixel Phone Help",
+          "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+        },
+        {
+          "title": "Google Pixel 9 / 9 Pro / 9 Pro XL - Turn Mobile Hotspot On / Off | Verizon",
+          "url": "https://www.verizon.com/support/knowledge-base-308424/"
+        },
+        {
+          "title": "Connect personal devices automatically to Wi-Fi & instant hotspots - Android Help",
+          "url": "https://support.google.com/android/answer/14993633?hl=en"
+        },
+        {
+          "title": "I can't use my Google Pixel 9 Android 14  as a Wi-Fi hotspot - Telstra",
+          "url": "https://mobilesupport.telstra.com.au/google/pixel-9-android-14/data-wireless/i-can-t-use-my-phone-as-a-wi-fi-hotspot"
+        },
+        {
+          "title": "Use your Google Pixel 9 Pro Android 14 as a Wi-Fi hotspot - Telstra",
+          "url": "https://mobilesupport.telstra.com.au/google/pixel-9-pro-android-14/data-wireless/use-your-phone-as-a-wi-fi-hotspot"
+        },
+        {
+          "title": "Google Pixel 10 Pro - Turning Wi-Fi Hotspot on or off - AT&T",
+          "url": "https://www.att.com/device-support/article/140340/google/pixel-10-pro/"
+        },
+        {
+          "title": "How to use your WiFi hotspot on your Google Pixel 9 Pro",
+          "url": "https://www.o2.co.uk/help/phones-sims-and-devices/google/pixel-9-pro-android-14/connectivity-and-network/use-hotspot-on-your-phone"
+        },
+        {
+          "title": "Get help with your Pixel phone - Pixel Phone Help",
+          "url": "https://support.google.com/pixelphone/answer/7109524?hl=en"
+        },
+        {
+          "title": "support.google.com - viewing lines [0 - 160] of 160",
+          "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+        },
+        {
+          "title": "support.google.com",
+          "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+        },
+        {
+          "title": "support.google.com",
+          "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+        }
+      ],
+      "first_official": true,
+      "any_official": true,
+      "answer": "**URL:** https://support.google.com/pixelphone/answer/2812516?hl=en  \n\n**Title:** Share a mobile connection by tethering or hotspot on Pixel  \n\n**Covers:** Pixel 3 and later Pixel phones, with steps that work on Android 14 (and newer).【1†L16-L23】",
+      "tokens_in": 10272,
+      "tokens_out": 398
+    },
+    "windows": {
+      "seconds": 4.8,
+      "queries": [
+        "{\"query\": \"Windows 11 change default printer support.microsoft.com\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 0, \"id\": 0}"
+      ],
+      "sources": [
+        {
+          "title": "Set a default printer in Windows | Microsoft Support",
+          "url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows"
+        },
+        {
+          "title": "Troubleshooting offline printer problems in Windows | Microsoft Support",
+          "url": "https://support.microsoft.com/en-us/windows/hardware/printer/troubleshooting-offline-printer-problems-in-windows"
+        },
+        {
+          "title": "Définir une imprimante par défaut dans Windows | Microsoft Support",
+          "url": "https://support.microsoft.com/fr-fr/windows/hardware/printer/set-a-default-printer-in-windows"
+        },
+        {
+          "title": "Add or install a printer in Windows | Microsoft Support",
+          "url": "https://support.microsoft.com/en-us/windows/hardware/printer/add-or-install-a-printer-in-windows"
+        },
+        {
+          "title": "How to Set the Default Printer on Windows 10 or 11",
+          "url": "https://www.howtogeek.com/767117/how-to-set-the-default-printer-on-windows-10-11/"
+        },
+        {
+          "title": "修复 Windows 中找不到打印机和无法识别打印机错误 | Microsoft Support",
+          "url": "https://support.microsoft.com/zh-cn/windows/hardware/printer/fix-printer-not-found-and-printer-not-recognized-errors-in-windows"
+        },
+        {
+          "title": "How to change default printer",
+          "url": "https://www.atera.com/blog/how-to-change-default-printer/"
+        },
+        {
+          "title": "How to Change Printer Default Settings in Windows 11",
+          "url": "https://www.itechguides.com/how-to-change-printer-default-settings-in-windows-11/"
+        },
+        {
+          "title": "How to Set (Change) the Default Printer in Windows 10 and 11 | Windows OS Hub",
+          "url": "https://woshub.com/change-default-printer-windows/"
+        },
+        {
+          "title": "How to Set a Default Printer",
+          "url": "https://helpdesk.honeyville.com/portal/en/kb/articles/how-to-set-a-default-printer"
+        },
+        {
+          "title": "support.microsoft.com - viewing lines [0 - 143] of 143",
+          "url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows"
+        }
+      ],
+      "first_official": true,
+      "any_official": true,
+      "answer": "**URL:** https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows  \n\n**Title:** Set a default printer in Windows  \n\n**Covers:** Windows 11 (and Windows 10) – the article’s heading lists “Windows 11” and “Windows 10” as the supported operating‑system versions【1†L13-L16】.",
+      "tokens_in": 4172,
+      "tokens_out": 318
+    },
+    "trello": {
+      "seconds": 32.8,
+      "queries": [
+        "{\"query\": \"Trello create a new board step by step official help\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 0, \"id\": 0}",
+        "{\"cursor\": 1, \"pattern\": \"version\"}",
+        "{\"cursor\": 1, \"pattern\": \"web\"}",
+        "{\"cursor\": 1, \"loc\": 0}",
+        "{\"cursor\": 1, \"loc\": 120}",
+        "{\"query\": \"support.atlassian.com trello create a board\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 3, \"id\": 1}",
+        "{\"cursor\": 1, \"pattern\": \"Updated\"}",
+        "{\"cursor\": 1, \"pattern\": \"202\"}",
+        "{\"query\": \"Trello web help create board\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 3, \"id\": 3}",
+        "{\"cursor\": 3, \"id\": 3}",
+        "{\"id\": \"https://support.atlassian.com/trello/docs/getting-started/\"}",
+        "{\"cursor\": 5, \"pattern\": \"Create a board\"}",
+        "{\"cursor\": 5, \"loc\": 90}",
+        "{\"cursor\": 1, \"pattern\": \"browser\"}",
+        "{\"cursor\": 1, \"pattern\": \"desktop\"}",
+        "{\"cursor\": 1, \"pattern\": \"platform\"}",
+        "{\"query\": \"\\\"Create a board\\\" Trello web\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"id\": 0}",
+        "{\"cursor\": 1, \"id\": \"view-source:https://support.atlassian.com/trello/docs/creating-a-new-board/\"}",
+        "{\"cursor\": 1, \"pattern\": \"Applies\"}",
+        "{\"cursor\": 1, \"pattern\": \"Web\"}"
+      ],
+      "sources": [
+        {
+          "title": "Create a board | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "How to Create a Trello Project",
+          "url": "https://trello.com/en-AU/guide/create-project"
+        },
+        {
+          "title": "Navigate Trello | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/navigation-in-trello/"
+        },
+        {
+          "title": "How to Create Trello Projects and Invite Members",
+          "url": "https://trello.com/en/guide/enterprise/creating-projects-inviting-members"
+        },
+        {
+          "title": "Why can't I create a board? | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/why-cant-i-create-a-board/"
+        },
+        {
+          "title": "How to Onboard Your Trello Teams to Workspaces",
+          "url": "https://trello.com/en/guide/onboard-team"
+        },
+        {
+          "title": "AI-generated boards | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/ai-generated-boards/"
+        },
+        {
+          "title": "How to use Trello | Get started with boards, lists, cards | Learning - Atlassian Community",
+          "url": "https://learning.atlassian.com/learning/course/how-to-use-trello"
+        },
+        {
+          "title": "How to create a Trello board and add your first lists",
+          "url": "https://appcyclopedia.com/guides/trello-create-board/"
+        },
+        {
+          "title": "Create a new Workspace | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-workspace/"
+        },
+        {
+          "title": "support.atlassian.com - viewing lines [0 - 41] of 41",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "support.atlassian.com - viewing lines [0 - 41] of 41",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "Create a board | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "Why can't I create a board? | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/why-cant-i-create-a-board/"
+        },
+        {
+          "title": "Getting started | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/getting-started/"
+        },
+        {
+          "title": "Turn your board into a template | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/creating-template-boards/"
+        },
+        {
+          "title": "How to Create a Trello Project",
+          "url": "https://trello.com/en-AU/guide/create-project"
+        },
+        {
+          "title": "ボードを作成、カスタマイズする | Trello | アトラシアン サポート",
+          "url": "https://support.atlassian.com/ja/trello/docs/create-and-customize-a-board/"
+        },
+        {
+          "title": "How to create a Trello board and add your first lists",
+          "url": "https://appcyclopedia.com/guides/trello-create-board/"
+        },
+        {
+          "title": "Change the visibility of a board  | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/changing-the-visibility-of-a-board/"
+        },
+        {
+          "title": "AI-generated boards | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/ai-generated-boards/"
+        },
+        {
+          "title": "Add a card | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/adding-cards/"
+        },
+        {
+          "title": "support.atlassian.com - viewing lines [0 - 50] of 50",
+          "url": "https://support.atlassian.com/trello/docs/why-cant-i-create-a-board/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "Create a board | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "How to Create a Trello Project",
+          "url": "https://trello.com/en-AU/guide/create-project"
+        },
+        {
+          "title": "Why can't I create a board? | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/why-cant-i-create-a-board/"
+        },
+        {
+          "title": "Getting started | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/getting-started/"
+        },
+        {
+          "title": "How to create a Trello board and add your first lists",
+          "url": "https://appcyclopedia.com/guides/trello-create-board/"
+        },
+        {
+          "title": "AI-generated boards | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/ai-generated-boards/"
+        },
+        {
+          "title": "How to Onboard Your Trello Teams to Workspaces",
+          "url": "https://trello.com/en/guide/onboard-team"
+        },
+        {
+          "title": "How to Organize Your Life Using the Project Management App Trello",
+          "url": "https://www.howtogeek.com/how-to-organisz-your-life-using-trello/"
+        },
+        {
+          "title": "Creating Teams & Boards in Trello Web - Trello Web - INTERMEDIATE - Skillsoft",
+          "url": "https://www.skillsoft.com/course/creating-teams-boards-in-trello-web-9a316626-1a1a-11e7-904d-0242c0a8080b"
+        },
+        {
+          "title": "How to create your first board on Trello [April 2026 Guide]",
+          "url": "https://hamsterstack.com/how-to/trello/create-first-board/"
+        },
+        {
+          "title": "support.atlassian.com - viewing lines [0 - 605] of 605",
+          "url": "https://support.atlassian.com/trello/docs/getting-started/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/getting-started/"
+        },
+        {
+          "title": "support.atlassian.com - viewing lines [90 - 605] of 605",
+          "url": "https://support.atlassian.com/trello/docs/getting-started/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "How to Create a Trello Project",
+          "url": "https://trello.com/en-AU/guide/create-project"
+        },
+        {
+          "title": "Create boards, lists, and cards in Trello",
+          "url": "https://learning.atlassian.com/learning/lesson/create-boards-lists-and-cards-in-trello"
+        },
+        {
+          "title": "How to create a Trello board and add your first lists",
+          "url": "https://appcyclopedia.com/guides/trello-create-board/"
+        },
+        {
+          "title": "How to Create Trello Projects and Invite Members",
+          "url": "https://trello.com/en/guide/enterprise/creating-projects-inviting-members"
+        },
+        {
+          "title": "Getting started | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/getting-started/"
+        },
+        {
+          "title": "How to create a new board in Trello | Arclet",
+          "url": "https://arclet.io/guides/trello/create-a-board"
+        },
+        {
+          "title": "How to Use Trello Project Management: Full 2026 Tutorial",
+          "url": "https://www.cloudwards.net/trello-beginners-guide/"
+        },
+        {
+          "title": "How to Organize Your Life Using the Project Management App Trello",
+          "url": "https://www.howtogeek.com/how-to-organisz-your-life-using-trello/"
+        },
+        {
+          "title": "Use Trello board templates | Learning - Atlassian Community",
+          "url": "https://community.atlassian.com/learning/path/get-the-most-out-of-trello/course/track-your-work-with-trello-boards/lesson/use-trello-board-templates"
+        },
+        {
+          "title": "Navigating the home page and creating your first board -  Trello  Tutorial",
+          "url": "https://www.linkedin.com/learning/trello-essential-training-22650139/navigating-the-home-page-and-creating-your-first-board"
+        },
+        {
+          "title": "trello.com - viewing lines [0 - 243] of 243",
+          "url": "https://trello.com/en-AU/guide/create-project"
+        },
+        {
+          "title": "support.atlassian.com - viewing lines [0 - 41] of 41",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "support.atlassian.com",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        }
+      ],
+      "first_official": true,
+      "any_official": true,
+      "answer": "**URL:** https://support.atlassian.com/trello/docs/creating-a-new-board/  \n**Title:** Create a board | Trello | Atlassian Support  \n**Model / version covered:** This article describes how to create a board in the Trello **web app (cloud)** – the steps work from anywhere in Trello’s web interface, i.e., any modern browser 【1†L11-L14】.",
+      "tokens_in": 189193,
+      "tokens_out": 2179
+    }
+  }
+}

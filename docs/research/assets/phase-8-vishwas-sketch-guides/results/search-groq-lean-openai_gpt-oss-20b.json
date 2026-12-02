@@ -1,0 +1,243 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "tasks": {
+    "tv": {
+      "seconds": 3.8,
+      "queries": [
+        "{\"query\": \"Samsung Smart TV connect to Wi-Fi step by step\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 0, \"id\": 0}",
+        "{\"cursor\": 0, \"id\": 2}"
+      ],
+      "sources": [
+        {
+          "title": "Connect your Samsung TV to the internet",
+          "url": "https://www.samsung.com/us/support/answer/ANS10005241/"
+        },
+        {
+          "title": "Connecting your 2025 Samsung TV to wi-fi | Samsung US",
+          "url": "https://www.youtube.com/watch?v=8bFXVRAMKSw"
+        },
+        {
+          "title": "How to connect Samsung Smart TV to the Internet  | Samsung India",
+          "url": "https://www.samsung.com/in/support/tv-audio-video/how-to-connect-samsung-smart-tv-to-internet/"
+        },
+        {
+          "title": "How to connect your Smart TV to a Wi-Fi network | Samsung New Zealand",
+          "url": "https://www.samsung.com/nz/support/tv-audio-video/how-to-connect-your-smart-tv-to-a-wifi-network/"
+        },
+        {
+          "title": "How to Set Up a Samsung Smart TV | Technobezz",
+          "url": "https://www.technobezz.com/how-to-set-up-a-samsung-smart-tv"
+        },
+        {
+          "title": "How to Connect a Smart TV to WiFi | SpeedTestHQ",
+          "url": "https://speedtesthq.com/guides/wifi/connect-smart-tv-to-wifi"
+        },
+        {
+          "title": "How to set up your TV | Samsung TV Setup | Samsung UK",
+          "url": "https://www.samsung.com/uk/tvs/tv-buying-guide/how-to-set-up-your-tv/"
+        },
+        {
+          "title": "Belkin Official Support - Connecting Samsung Smart TV to a wireless network",
+          "url": "https://www.belkin.com/support-article/?articleNum=159669"
+        },
+        {
+          "title": "Samsung TV will not find or connect to my Wi-Fi network",
+          "url": "https://www.samsung.com/us/support/troubleshoot/TSG10002209/"
+        },
+        {
+          "title": "Connect Samsung Smart TV to WiFi Without Adapter - TechnoWifi",
+          "url": "https://www.technowifi.com/how-to/how-to-connect-samsung-smart-tv-to-wi-fi-without-adapter/"
+        },
+        {
+          "title": "www.samsung.com - viewing lines [0 - 62] of 62",
+          "url": "https://www.samsung.com/us/support/answer/ANS10005241/"
+        },
+        {
+          "title": "www.samsung.com - viewing lines [0 - 75] of 75",
+          "url": "https://www.samsung.com/in/support/tv-audio-video/how-to-connect-samsung-smart-tv-to-internet/"
+        }
+      ],
+      "first_official": true,
+      "any_official": true,
+      "answer": "https://www.samsung.com/us/support/answer/ANS10005241/",
+      "tokens_in": 6259,
+      "tokens_out": 572
+    },
+    "android": {
+      "seconds": 2.6,
+      "queries": [
+        "{\"query\": \"Turn on mobile hotspot Android 14 Google Pixel help\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 0, \"id\": 0}"
+      ],
+      "sources": [
+        {
+          "title": "Share a mobile connection by tethering or hotspot on Pixel - Pixel Phone Help",
+          "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+        },
+        {
+          "title": "Fix Wi-Fi connection problems",
+          "url": "https://support.google.com/pixelphone/answer/6183600?hl=en&sjid=3425803809809864615-AP"
+        },
+        {
+          "title": "Google Pixel 9 - Turning Wi-Fi Hotspot on or off - AT&T",
+          "url": "https://www.att.com/device-support/article/140340/google/pixel-9/"
+        },
+        {
+          "title": "Google Pixel 9a - Setting up mobile hotspot - AT&T",
+          "url": "https://www.att.com/device-support/article/126886/google/pixel-9a/"
+        },
+        {
+          "title": "How to Make a Wi-Fi Hotspot on Android",
+          "url": "https://www.lifewire.com/use-android-phone-as-wi-fi-hotspot-11816884"
+        },
+        {
+          "title": "Use your Google Pixel 9 Android 14 as a Wi-Fi hotspot - Telstra",
+          "url": "https://mobilesupport.telstra.com.au/google/pixel-9-android-14/data-wireless/use-your-phone-as-a-wi-fi-hotspot"
+        },
+        {
+          "title": "How to set up mobile hotspot on Android - Android Authority",
+          "url": "https://www.androidauthority.com/mobile-hotspot-setup-631280/"
+        },
+        {
+          "title": "How to use your WiFi hotspot on your Google Pixel 9 Pro",
+          "url": "https://www.o2.co.uk/help/phones-sims-and-devices/google/pixel-9-pro-android-14/connectivity-and-network/use-hotspot-on-your-phone"
+        },
+        {
+          "title": "Using your Google Pixel 8 Android 14 as a Wi-Fi hotspot | EE",
+          "url": "https://deviceguides.ee.co.uk/mobile/google/pixel-8-android-14/connectivity/using-your-phone-as-wi-fi-hotspot/"
+        },
+        {
+          "title": "Google Pixel 10 / 10 Pro / 10 Pro XL - Turn Mobile Hotspot On / Off | Verizon",
+          "url": "https://www.verizon.com/support/knowledge-base-310734/"
+        },
+        {
+          "title": "support.google.com - viewing lines [0 - 160] of 160",
+          "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+        }
+      ],
+      "first_official": true,
+      "any_official": true,
+      "answer": "https://support.google.com/pixelphone/answer/2812516?hl=en",
+      "tokens_in": 4267,
+      "tokens_out": 169
+    },
+    "windows": {
+      "seconds": 3.1,
+      "queries": [
+        "{\"query\": \"Windows 11 change default printer step by step Microsoft support\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 0, \"id\": 0}"
+      ],
+      "sources": [
+        {
+          "title": "Set a default printer in Windows | Microsoft Support",
+          "url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows"
+        },
+        {
+          "title": "Fix printer not found and printer not recognized errors in Windows | Microsoft Support",
+          "url": "https://support.microsoft.com/en-us/windows/hardware/printer/fix-printer-not-found-and-printer-not-recognized-errors-in-windows"
+        },
+        {
+          "title": "How to Set the Default Printer on Windows 10 or 11",
+          "url": "https://www.howtogeek.com/767117/how-to-set-the-default-printer-on-windows-10-11/"
+        },
+        {
+          "title": "Word and excel are not printing in windows 11 - Microsoft Q&A",
+          "url": "https://learn.microsoft.com/en-us/answers/questions/5579646/word-and-excel-are-not-printing-in-windows-11"
+        },
+        {
+          "title": "How to Set a Default Printer",
+          "url": "https://helpdesk.honeyville.com/portal/en/kb/articles/how-to-set-a-default-printer"
+        },
+        {
+          "title": "How to change default printer - CRG Fresh Tech",
+          "url": "https://freshtech.cicciorg.com/kb/article/155-how-to-change-default-printer/"
+        },
+        {
+          "title": "Canon : Inkjet Manuals : G3030 series : Default Printer Keeps Changing (Windows)",
+          "url": "https://ij.manual.canon/ij/webmanual/Manual/All/G3030%20series/EN/NTR/ntr_t_03_16.html"
+        },
+        {
+          "title": "The default printer is changed automatically in Windows 11 - Ricoh",
+          "url": "https://kb.gsd.ricoh.com/app/answers/detail/a_id/237312/~/the-default-printer-is-changed-automatically-in-windows-11"
+        },
+        {
+          "title": "How to change default printer",
+          "url": "https://www.atera.com/blog/how-to-change-default-printer/"
+        },
+        {
+          "title": "Add or install a printer in Windows | Microsoft Support",
+          "url": "https://support.microsoft.com/en-us/windows/hardware/printer/add-or-install-a-printer-in-windows"
+        },
+        {
+          "title": "support.microsoft.com - viewing lines [0 - 143] of 143",
+          "url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows"
+        }
+      ],
+      "first_official": true,
+      "any_official": true,
+      "answer": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows",
+      "tokens_in": 4193,
+      "tokens_out": 400
+    },
+    "trello": {
+      "seconds": 2.4,
+      "queries": [
+        "{\"query\": \"Trello create a new board step by step official help\", \"topn\": 10, \"source\": \"news\"}",
+        "{\"cursor\": 0, \"id\": 0}"
+      ],
+      "sources": [
+        {
+          "title": "Create a board | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        },
+        {
+          "title": "How to Create a Trello Project",
+          "url": "https://trello.com/en-AU/guide/create-project"
+        },
+        {
+          "title": "Navigate Trello | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/navigation-in-trello/"
+        },
+        {
+          "title": "Getting started | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/getting-started/"
+        },
+        {
+          "title": "AI-generated boards | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/ai-generated-boards/"
+        },
+        {
+          "title": "How to Create Trello Projects and Invite Members",
+          "url": "https://trello.com/en/guide/enterprise/creating-projects-inviting-members"
+        },
+        {
+          "title": "Why can't I create a board? | Trello | Atlassian Support",
+          "url": "https://support.atlassian.com/trello/docs/why-cant-i-create-a-board/"
+        },
+        {
+          "title": "How to use Trello | Get started with boards, lists, cards | Learning - Atlassian Community",
+          "url": "https://learning.atlassian.com/learning/course/how-to-use-trello"
+        },
+        {
+          "title": "How to Onboard Your Trello Teams to Workspaces",
+          "url": "https://trello.com/en/guide/onboard-team"
+        },
+        {
+          "title": "How to create a Trello board and add your first lists",
+          "url": "https://appcyclopedia.com/guides/trello-create-board/"
+        },
+        {
+          "title": "support.atlassian.com - viewing lines [0 - 41] of 41",
+          "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/"
+        }
+      ],
+      "first_official": true,
+      "any_official": true,
+      "answer": "https://support.atlassian.com/trello/docs/creating-a-new-board/",
+      "tokens_in": 3011,
+      "tokens_out": 159
+    }
+  }
+}
