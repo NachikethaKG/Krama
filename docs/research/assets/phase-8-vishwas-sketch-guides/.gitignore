@@ -1,3 +1,6 @@
 pages/
 tutorials/*/recording.json
 tutorials/*/*.mp4
+# real third-party pages (trello.com, the Atlassian sign-in): not committed, hybrid.py rebuilds them
+tutorials/trello-hybrid/1.png
+tutorials/trello-hybrid/2.png

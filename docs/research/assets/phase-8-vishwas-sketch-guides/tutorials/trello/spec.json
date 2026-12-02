@@ -1,0 +1,307 @@
+{
+  "version": "1.0",
+  "workflow_id": "c9ec847e-c17d-45a7-a874-6afa08eeced9",
+  "title": "Create a New Board in Trello",
+  "description": "Create a New Board in Trello",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1
+  },
+  "fps": 30,
+  "total_duration_ms": 12475,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "step_seq": 1,
+      "title": "Create",
+      "start_ms": 0,
+      "duration_ms": 3025,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Tap the Create button in the header.",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 967,
+        "end_ms": 1218,
+        "baseline_snapshot_index": 0
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 788,
+          "y": 231
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 400
+          },
+          {
+            "x": 689.3,
+            "y": 303.7
+          },
+          {
+            "x": 738.7,
+            "y": 267.3
+          },
+          {
+            "x": 788,
+            "y": 231
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          396,
+          193,
+          784,
+          76
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-2",
+      "step_seq": 2,
+      "title": "Create Board",
+      "start_ms": 3025,
+      "duration_ms": 2650,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Tap Create Board in the dialog.",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 1925,
+        "end_ms": 2171,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 638.9,
+          "y": 273.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 788,
+            "y": 231
+          },
+          {
+            "x": 738.3,
+            "y": 205.2
+          },
+          {
+            "x": 688.6,
+            "y": 239.3
+          },
+          {
+            "x": 638.9,
+            "y": 273.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          446.688720703125,
+          234.1641845703125,
+          384.52117919921875,
+          78.678955078125
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-3",
+      "step_seq": 3,
+      "title": "Title",
+      "start_ms": 5675,
+      "duration_ms": 2650,
+      "action": {
+        "type": "fill",
+        "value": "Project Alpha"
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Enter a title for your board.",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 2880,
+        "end_ms": 3230,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 639.8,
+          "y": 390
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 638.9,
+            "y": 273.5
+          },
+          {
+            "x": 639.2,
+            "y": 272.3
+          },
+          {
+            "x": 639.5,
+            "y": 331.2
+          },
+          {
+            "x": 639.8,
+            "y": 390
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          447.5613708496094,
+          359.1611328125,
+          384.4025573730469,
+          61.67938232421875
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-4",
+      "step_seq": 4,
+      "title": "Workspace",
+      "start_ms": 8325,
+      "duration_ms": 4150,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select the Workspace you want to create the board in.",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 3951,
+        "end_ms": 4503,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640.3,
+          "y": 469.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 639.8,
+            "y": 390
+          },
+          {
+            "x": 640,
+            "y": 376.5
+          },
+          {
+            "x": 640.1,
+            "y": 423
+          },
+          {
+            "x": 640.3,
+            "y": 469.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          448.0570373535156,
+          430.159423828125,
+          384.5212097167969,
+          78.678955078125
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "version": "1.0",
+  "workflow_id": "96801275-04a9-4a7c-bcfa-af6a5193269c",
+  "title": "Turn on the mobile hotspot",
+  "description": "Turn on the mobile hotspot",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1
+  },
+  "fps": 30,
+  "total_duration_ms": 7225,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "step_seq": 1,
+      "title": "Network & internet",
+      "start_ms": 0,
+      "duration_ms": 1900,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Tap Network & internet",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 1003,
+        "end_ms": 1255,
+        "baseline_snapshot_index": 0
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 274
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 400
+          },
+          {
+            "x": 640,
+            "y": 318
+          },
+          {
+            "x": 640,
+            "y": 296
+          },
+          {
+            "x": 640,
+            "y": 274
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          477,
+          236,
+          326,
+          76
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-2",
+      "step_seq": 2,
+      "title": "Hotspot & tethering",
+      "start_ms": 1900,
+      "duration_ms": 1900,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Tap Hotspot & tethering",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 1974,
+        "end_ms": 2216,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 274
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 274
+          },
+          {
+            "x": 640,
+            "y": 274
+          },
+          {
+            "x": 640,
+            "y": 274
+          },
+          {
+            "x": 640,
+            "y": 274
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          477,
+          236,
+          326,
+          76
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-3",
+      "step_seq": 3,
+      "title": "Wi-Fi hotspot",
+      "start_ms": 3800,
+      "duration_ms": 1525,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Tap Wi-Fi hotspot",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 2943,
+        "end_ms": 3634,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 188
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 274
+          },
+          {
+            "x": 640,
+            "y": 205.3
+          },
+          {
+            "x": 640,
+            "y": 196.7
+          },
+          {
+            "x": 640,
+            "y": 188
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          477,
+          150,
+          326,
+          76
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-4",
+      "step_seq": 4,
+      "title": "Wi-Fi hotspot",
+      "start_ms": 5325,
+      "duration_ms": 1900,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Turn on Wi-Fi hotspot",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 4355,
+        "end_ms": 4885,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 755,
+          "y": 188
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 188
+          },
+          {
+            "x": 678.3,
+            "y": 148
+          },
+          {
+            "x": 716.7,
+            "y": 168
+          },
+          {
+            "x": 755,
+            "y": 188
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          728,
+          174,
+          54,
+          28
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    }
+  ]
+}
