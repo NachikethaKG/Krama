@@ -2,6 +2,13 @@
 
 Every change to `contracts/` is listed here. Additive change = minor version bump; breaking change = major bump + ADR.
 
+## 1.24 (#532)
+
+Sketch guides in the UI (ADR 0015). Additive.
+
+- `health.schema.json` v1.2: `HealthResponse.guides`, true when sketch guides are on (the server has a Groq key).
+  The new-task page offers "A device or app" only then.
+
 ## 1.23 (#527)
 
 Sketch guides (ADR 0015). Additive.

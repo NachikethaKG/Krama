@@ -2,12 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "health.schema.json",
   "title": "HealthResponse",
-  "$comment": "v1.1. Response of GET /health (docs/api-contract.md).",
+  "$comment": "v1.2. Response of GET /health (docs/api-contract.md).",
   "type": "object",
   "required": ["status", "version"],
   "additionalProperties": false,
   "properties": {
     "status": { "const": "ok" },
-    "version": { "type": "string", "minLength": 1, "description": "Backend version, e.g. 0.1.0" }
+    "version": { "type": "string", "minLength": 1, "description": "Backend version, e.g. 0.1.0" },
+    "guides": {
+      "type": "boolean",
+      "default": false,
+      "description": "Sketch guides are on (ADR 0015): the server has a Groq key. Off: the UI hides \"A device or app\"."
+    }
   }
 }
