@@ -1,0 +1,200 @@
+{
+  "problems": [],
+  "draft": {
+    "title": "Change the default printer",
+    "frame": "desktop",
+    "model_quote": "Windows 11",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Settings",
+        "layout": "sidebar",
+        "sidebar": [
+          "Bluetooth & devices",
+          "Network & internet",
+          "System",
+          "Accounts",
+          "Personalization"
+        ],
+        "items": []
+      },
+      {
+        "id": "s2",
+        "title": "Bluetooth & devices",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Printers & scanners",
+            "kind": "menu_item",
+            "icon": "printer",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Bluetooth",
+            "kind": "menu_item",
+            "icon": "bluetooth",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Audio",
+            "kind": "menu_item",
+            "icon": "speaker",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Power & battery",
+            "kind": "menu_item",
+            "icon": "battery",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Touchpad",
+            "kind": "menu_item",
+            "icon": "mouse",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Printers & scanners",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Let Windows manage my default printer",
+            "kind": "toggle",
+            "icon": "gear",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Office printer",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "HP LaserJet 4000",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "Brother HL-L2350DW",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "Add a printer or scanner",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "Printers & scanners",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Set as default",
+            "kind": "button",
+            "icon": "check",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Office printer",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "HP LaserJet 4000",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "Brother HL-L2350DW",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "Add a printer or scanner",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Bluetooth & devices",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Bluetooth & devices in Settings.",
+        "source_quote": "Select Start > Settings > Bluetooth & devices > Printers & scanners .",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Printers & scanners",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Printers & scanners.",
+        "source_quote": "Select Start > Settings > Bluetooth & devices > Printers & scanners .",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Let Windows manage my default printer",
+        "action": "toggle",
+        "value": "",
+        "instruction": "Turn Let Windows manage my default printer off.",
+        "source_quote": "Under Printer preferences, make sure Let Windows manage my default printer is turned Off.",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Office printer",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Office printer.",
+        "source_quote": "In the list of installed printers, select the desired printer to be set as the default.",
+        "risky": false
+      },
+      {
+        "screen_id": "s4",
+        "target": "Set as default",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Set as default next to Office printer.",
+        "source_quote": "Next to the printer's name, select the Set as default button.",
+        "risky": false
+      }
+    ],
+    "repaired_moves": 0
+  }
+}

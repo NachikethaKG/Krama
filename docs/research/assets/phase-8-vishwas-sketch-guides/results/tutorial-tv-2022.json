@@ -1,0 +1,10 @@
+{
+  "task": "tv-2022",
+  "steps": 9,
+  "ok": 9,
+  "changed_page": 7,
+  "failures": [],
+  "rrweb_events": 82,
+  "seconds": 13.7,
+  "llm_calls": 0
+}

@@ -1,0 +1,380 @@
+{
+  "version": "1.0",
+  "workflow_id": "d8dec773-da07-42da-b233-8573f0600dbe",
+  "title": "Change the default printer",
+  "description": "Change the default printer",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1
+  },
+  "fps": 30,
+  "total_duration_ms": 12875,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "step_seq": 1,
+      "title": "Bluetooth & devices",
+      "start_ms": 0,
+      "duration_ms": 2650,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select Bluetooth & devices in Settings.",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 918,
+        "end_ms": 1077,
+        "baseline_snapshot_index": 0
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 225,
+          "y": 224
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 400
+          },
+          {
+            "x": 501.7,
+            "y": 301.3
+          },
+          {
+            "x": 363.3,
+            "y": 262.7
+          },
+          {
+            "x": 225,
+            "y": 224
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          100,
+          193,
+          250,
+          62
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-2",
+      "step_seq": 2,
+      "title": "Printers & scanners",
+      "start_ms": 2650,
+      "duration_ms": 1900,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select Printers & scanners.",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 1793,
+        "end_ms": 2085,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 231
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 225,
+            "y": 224
+          },
+          {
+            "x": 363.3,
+            "y": 186.3
+          },
+          {
+            "x": 501.7,
+            "y": 208.7
+          },
+          {
+            "x": 640,
+            "y": 231
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          100,
+          193,
+          1080,
+          76
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-3",
+      "step_seq": 3,
+      "title": "Let Windows manage my default printer",
+      "start_ms": 4550,
+      "duration_ms": 3400,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Turn Let Windows manage my default printer off.",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 2797,
+        "end_ms": 3223,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 1132,
+          "y": 231
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 231
+          },
+          {
+            "x": 804,
+            "y": 191
+          },
+          {
+            "x": 968,
+            "y": 211
+          },
+          {
+            "x": 1132,
+            "y": 231
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          1105,
+          217,
+          54,
+          28
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-4",
+      "step_seq": 4,
+      "title": "Office printer",
+      "start_ms": 7950,
+      "duration_ms": 1525,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select Office printer.",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 3929,
+        "end_ms": 4441,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 320.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 1132,
+            "y": 231
+          },
+          {
+            "x": 968,
+            "y": 220.8
+          },
+          {
+            "x": 804,
+            "y": 270.7
+          },
+          {
+            "x": 640,
+            "y": 320.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          100,
+          279,
+          1080,
+          83
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-5",
+      "step_seq": 5,
+      "title": "Set as default",
+      "start_ms": 9475,
+      "duration_ms": 3400,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select Set as default next to Office printer.",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 5162,
+        "end_ms": 5701,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 231
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 320.5
+          },
+          {
+            "x": 640,
+            "y": 250.7
+          },
+          {
+            "x": 640,
+            "y": 240.8
+          },
+          {
+            "x": 640,
+            "y": 231
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          100,
+          193,
+          1080,
+          76
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    }
+  ]
+}

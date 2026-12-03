@@ -1,0 +1,180 @@
+{
+  "id": "db066c3e-6b76-4bf7-b20c-72c59c863688",
+  "title": "Create a board in Trello",
+  "task": "Create a board in Trello",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1.0
+  },
+  "steps": [
+    {
+      "id": "068ae988-e7c2-4712-a6a0-7cb9dc91741a",
+      "seq": 1,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "link",
+        "name": "Log in",
+        "bbox": [
+          957.328125,
+          0.0,
+          101.8125,
+          60.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Log in.",
+      "section": "On trello.com",
+      "start_ms": 17519,
+      "end_ms": 18708,
+      "timing": {
+        "start_ms": 17519,
+        "end_ms": 18708
+      }
+    },
+    {
+      "id": "44dcf3df-d9a0-4d12-9172-07792a0def7d",
+      "seq": 2,
+      "action": {
+        "type": "wait"
+      },
+      "target": {
+        "role": null,
+        "name": null,
+        "bbox": null,
+        "scroll": null
+      },
+      "instruction_text": "Sign in to your Trello account. From here on the screens are a sketch.",
+      "section": "Sign in (you do this)",
+      "performed_by": "human",
+      "start_ms": 27553,
+      "end_ms": 29053,
+      "timing": {
+        "start_ms": 27553,
+        "end_ms": 29053
+      }
+    },
+    {
+      "id": "61147dca-ad0e-4eaf-9758-0d046fed622b",
+      "seq": 3,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Create",
+        "bbox": [
+          396.0,
+          193.0,
+          784.0,
+          76.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Tap the Create button in the header.",
+      "section": "After signing in (sketch)",
+      "start_ms": 30377,
+      "end_ms": 30851,
+      "timing": {
+        "start_ms": 30377,
+        "end_ms": 30851
+      }
+    },
+    {
+      "id": "2716ed3e-278d-4293-bc99-05b7a7041094",
+      "seq": 4,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Create Board",
+        "bbox": [
+          446.688720703125,
+          234.1641845703125,
+          384.52117919921875,
+          78.678955078125
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Tap Create Board in the dialog.",
+      "section": "After signing in (sketch)",
+      "start_ms": 32365,
+      "end_ms": 32856,
+      "timing": {
+        "start_ms": 32365,
+        "end_ms": 32856
+      }
+    },
+    {
+      "id": "1dadc96e-4622-445c-94b2-ab810b0b6eeb",
+      "seq": 5,
+      "action": {
+        "type": "fill",
+        "value": "Project Alpha"
+      },
+      "target": {
+        "role": "textbox",
+        "name": "Title",
+        "bbox": [
+          447.5613708496094,
+          359.1611328125,
+          384.4025573730469,
+          61.67938232421875
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Enter a title for your board.",
+      "section": "After signing in (sketch)",
+      "start_ms": 34391,
+      "end_ms": 34993,
+      "timing": {
+        "start_ms": 34391,
+        "end_ms": 34993
+      }
+    },
+    {
+      "id": "be2dcf78-8904-485c-815d-59dca0d05ade",
+      "seq": 6,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Workspace",
+        "bbox": [
+          448.0570373535156,
+          430.159423828125,
+          384.5212097167969,
+          78.678955078125
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select the Workspace you want to create the board in.",
+      "section": "After signing in (sketch)",
+      "start_ms": 36512,
+      "end_ms": 37221,
+      "timing": {
+        "start_ms": 36512,
+        "end_ms": 37221
+      }
+    }
+  ]
+}

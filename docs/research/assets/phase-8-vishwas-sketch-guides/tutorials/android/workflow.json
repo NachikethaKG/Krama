@@ -1,0 +1,128 @@
+{
+  "id": "96801275-04a9-4a7c-bcfa-af6a5193269c",
+  "title": "Turn on the mobile hotspot",
+  "task": "Turn on the mobile hotspot",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1.0
+  },
+  "steps": [
+    {
+      "id": "8092bbf8-57b2-4718-89c7-7b5ac738d4da",
+      "seq": 1,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Network & internet",
+        "bbox": [
+          477.0,
+          236.0,
+          326.0,
+          76.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Tap Network & internet",
+      "start_ms": 1003,
+      "end_ms": 1255,
+      "timing": {
+        "start_ms": 1003,
+        "end_ms": 1255
+      },
+      "risk": "low"
+    },
+    {
+      "id": "5b842049-fa97-4b67-bcbb-9abe1bca8d07",
+      "seq": 2,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Hotspot & tethering",
+        "bbox": [
+          477.0,
+          236.0,
+          326.0,
+          76.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Tap Hotspot & tethering",
+      "start_ms": 1974,
+      "end_ms": 2216,
+      "timing": {
+        "start_ms": 1974,
+        "end_ms": 2216
+      },
+      "risk": "low"
+    },
+    {
+      "id": "7691e4f3-8862-4784-bf86-c3bdf8d0d7e6",
+      "seq": 3,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Wi-Fi hotspot",
+        "bbox": [
+          477.0,
+          150.0,
+          326.0,
+          76.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Tap Wi-Fi hotspot",
+      "start_ms": 2943,
+      "end_ms": 3634,
+      "timing": {
+        "start_ms": 2943,
+        "end_ms": 3634
+      },
+      "risk": "low"
+    },
+    {
+      "id": "db30c7bc-1358-4a3f-b336-3000fe38022d",
+      "seq": 4,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "switch",
+        "name": "Wi-Fi hotspot",
+        "bbox": [
+          728.0,
+          174.0,
+          54.0,
+          28.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Turn on Wi-Fi hotspot",
+      "start_ms": 4355,
+      "end_ms": 4885,
+      "timing": {
+        "start_ms": 4355,
+        "end_ms": 4885
+      },
+      "risk": "low"
+    }
+  ]
+}

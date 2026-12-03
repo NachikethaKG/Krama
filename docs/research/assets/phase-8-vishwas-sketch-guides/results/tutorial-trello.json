@@ -1,0 +1,10 @@
+{
+  "task": "trello",
+  "steps": 4,
+  "ok": 4,
+  "changed_page": 1,
+  "failures": [],
+  "rrweb_events": 36,
+  "seconds": 6.9,
+  "llm_calls": 0
+}

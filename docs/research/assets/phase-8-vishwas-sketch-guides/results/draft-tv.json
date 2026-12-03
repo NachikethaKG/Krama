@@ -1,0 +1,409 @@
+{
+  "task": "tv",
+  "url": "https://www.samsung.com/us/support/answer/ANS10005241/",
+  "model": "openai/gpt-oss-20b",
+  "seconds": 5.9,
+  "calls": 2,
+  "first_problems": [
+    "step 2: 'General' is on no screen"
+  ],
+  "problems_after": [],
+  "attempts": [
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 3369,
+      "tokens_in": 1430,
+      "tokens_out": 1402,
+      "message": null
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 381,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Request too large for model `qwen/qwen3.8-27b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1135. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 2118,
+      "tokens_in": 3643,
+      "tokens_out": 1214,
+      "message": null
+    }
+  ],
+  "checks": {
+    "confidence": "medium",
+    "model_quote_checked": false,
+    "steps": [
+      {
+        "seq": 1,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 2,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 3,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 4,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 5,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": false
+      },
+      {
+        "seq": 6,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 7,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 8,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      }
+    ],
+    "grounded": 8,
+    "targets_ok": 8,
+    "targets_in_guide": 7
+  },
+  "draft": {
+    "title": "Connect a Samsung smart TV to Wi‑Fi",
+    "frame": "desktop",
+    "model_quote": "2022 model",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Home",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Settings",
+            "kind": "menu_item",
+            "icon": "gear",
+            "detail": "TV shows and movies, apps, and other TV functions",
+            "on": false
+          },
+          {
+            "label": "Picture",
+            "kind": "menu_item",
+            "icon": "tv",
+            "detail": "Adjust picture quality and sound",
+            "on": false
+          },
+          {
+            "label": "Connections",
+            "kind": "menu_item",
+            "icon": "plug",
+            "detail": "Manage connected devices",
+            "on": false
+          },
+          {
+            "label": "Support",
+            "kind": "menu_item",
+            "icon": "info",
+            "detail": "View system information",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "Settings",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "General",
+            "kind": "menu_item",
+            "icon": "gear",
+            "detail": "Basic TV settings",
+            "on": false
+          },
+          {
+            "label": "Picture",
+            "kind": "menu_item",
+            "icon": "tv",
+            "detail": "Adjust picture quality and sound",
+            "on": false
+          },
+          {
+            "label": "Sound",
+            "kind": "menu_item",
+            "icon": "speaker",
+            "detail": "Adjust audio settings",
+            "on": false
+          },
+          {
+            "label": "Network",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Manage network and internet settings",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "General",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Network",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Manage network and internet settings",
+            "on": false
+          },
+          {
+            "label": "Picture",
+            "kind": "menu_item",
+            "icon": "tv",
+            "detail": "Adjust picture quality and sound",
+            "on": false
+          },
+          {
+            "label": "Sound",
+            "kind": "menu_item",
+            "icon": "speaker",
+            "detail": "Adjust audio settings",
+            "on": false
+          },
+          {
+            "label": "Support",
+            "kind": "menu_item",
+            "icon": "info",
+            "detail": "View system information",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "Network",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Open Network Settings",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Manage Wi‑Fi and Ethernet connections",
+            "on": false
+          },
+          {
+            "label": "Network Status",
+            "kind": "menu_item",
+            "icon": "chart",
+            "detail": "View network status",
+            "on": false
+          },
+          {
+            "label": "IP Settings",
+            "kind": "menu_item",
+            "icon": "globe",
+            "detail": "Manage IP settings",
+            "on": false
+          },
+          {
+            "label": "DNS Settings",
+            "kind": "menu_item",
+            "icon": "server",
+            "detail": "Manage DNS settings",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "title": "Wi‑Fi Networks",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "HomeNetwork_5G",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Your wireless network name",
+            "on": false
+          },
+          {
+            "label": "CoffeeShop_WiFi",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Neighbor's network",
+            "on": false
+          },
+          {
+            "label": "NeighborNet_2.4G",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Neighbor's network",
+            "on": false
+          },
+          {
+            "label": "Office_Guest",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Neighbor's network",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "title": "Enter Password",
+        "layout": "form",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Password",
+            "kind": "text_field",
+            "icon": "lock",
+            "detail": "Enter your network password",
+            "on": false
+          },
+          {
+            "label": "Done",
+            "kind": "button",
+            "icon": "check",
+            "detail": "Finish entering password",
+            "on": false
+          },
+          {
+            "label": "Cancel",
+            "kind": "button",
+            "icon": "x",
+            "detail": "Cancel connection",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "title": "Connection Successful",
+        "layout": "dialog",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "OK",
+            "kind": "button",
+            "icon": "check",
+            "detail": "Confirm connection",
+            "on": false
+          },
+          {
+            "label": "Cancel",
+            "kind": "button",
+            "icon": "x",
+            "detail": "Cancel connection",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Settings",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Settings",
+        "source_quote": "Use the directional pad on your TV's remote to select Settings, select General, and select Network.",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "General",
+        "action": "select",
+        "value": "",
+        "instruction": "Select General",
+        "source_quote": "Use the directional pad on your TV's remote to select Settings, select General, and select Network.",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Network",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Network",
+        "source_quote": "Use the directional pad on your TV's remote to select Settings, select General, and select Network.",
+        "risky": false
+      },
+      {
+        "screen_id": "s4",
+        "target": "Open Network Settings",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Open Network Settings",
+        "source_quote": "Select Open Network Settings, and select the name of your Wi‑Fi network.",
+        "risky": false
+      },
+      {
+        "screen_id": "s5",
+        "target": "HomeNetwork_5G",
+        "action": "select",
+        "value": "",
+        "instruction": "Select the name of your Wi‑Fi network",
+        "source_quote": "Select Open Network Settings, and select the name of your Wi‑Fi network.",
+        "risky": false
+      },
+      {
+        "screen_id": "s6",
+        "target": "Password",
+        "action": "type",
+        "value": "MySecurePass123",
+        "instruction": "Enter the network password",
+        "source_quote": "Enter the network password, select Done, and then select OK.",
+        "risky": false
+      },
+      {
+        "screen_id": "s6",
+        "target": "Done",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Done",
+        "source_quote": "Enter the network password, select Done, and then select OK.",
+        "risky": false
+      },
+      {
+        "screen_id": "s7",
+        "target": "OK",
+        "action": "select",
+        "value": "",
+        "instruction": "Select OK",
+        "source_quote": "Enter the network password, select Done, and then select OK.",
+        "risky": false
+      }
+    ]
+  }
+}

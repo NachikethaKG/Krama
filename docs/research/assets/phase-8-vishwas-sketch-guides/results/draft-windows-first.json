@@ -1,0 +1,260 @@
+{
+  "task": "windows",
+  "url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows",
+  "model": "openai/gpt-oss-20b",
+  "seconds": 14.2,
+  "attempts": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "status": "quota_exhausted",
+      "http_code": 429,
+      "latency_ms": 437,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199514, Requested 2899. Please try again in 17m22.416s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/set"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 233,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6850, Requested 2668. Please try again in 11.385s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 1523,
+      "tokens_in": 1746,
+      "tokens_out": 802,
+      "message": null
+    }
+  ],
+  "checks": {
+    "confidence": "medium",
+    "model_quote_checked": false,
+    "steps": [
+      {
+        "seq": 1,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 2,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 3,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 4,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": false
+      },
+      {
+        "seq": 5,
+        "grounded": true,
+        "target_on_screen": false,
+        "target_in_guide": true
+      }
+    ],
+    "grounded": 5,
+    "targets_ok": 4,
+    "targets_in_guide": 4
+  },
+  "draft": {
+    "title": "Change the default printer",
+    "frame": "desktop",
+    "model_quote": "",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Settings",
+        "layout": "sidebar",
+        "sidebar": [
+          "Bluetooth & devices",
+          "Printers & scanners"
+        ],
+        "items": [
+          {
+            "label": "Bluetooth & devices",
+            "kind": "menu_item",
+            "icon": "gear",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Printers & scanners",
+            "kind": "menu_item",
+            "icon": "printer",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Network & internet",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "System",
+            "kind": "menu_item",
+            "icon": "gear",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Devices",
+            "kind": "menu_item",
+            "icon": "printer",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "Bluetooth & devices",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Printers & scanners",
+            "kind": "menu_item",
+            "icon": "printer",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Bluetooth",
+            "kind": "menu_item",
+            "icon": "bluetooth",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Devices",
+            "kind": "menu_item",
+            "icon": "printer",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Audio",
+            "kind": "menu_item",
+            "icon": "speaker",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Power & battery",
+            "kind": "menu_item",
+            "icon": "battery",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Printers & scanners",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Let Windows manage my default printer",
+            "kind": "toggle",
+            "icon": "gear",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Office printer",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Default",
+            "on": false
+          },
+          {
+            "label": "HP LaserJet 4000",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "Brother HL-L2350DW",
+            "kind": "list_item",
+            "icon": "printer",
+            "detail": "Printer status: Ready",
+            "on": false
+          },
+          {
+            "label": "Add a printer or scanner",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Bluetooth & devices",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Bluetooth & devices in Settings.",
+        "source_quote": "Select Start > Settings > Bluetooth & devices > Printers & scanners .",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Printers & scanners",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Printers & scanners.",
+        "source_quote": "Select Start > Settings > Bluetooth & devices > Printers & scanners .",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Let Windows manage my default printer",
+        "action": "toggle",
+        "value": "",
+        "instruction": "Turn Let Windows manage my default printer off.",
+        "source_quote": "Under Printer preferences, make sure Let Windows manage my default printer is turned Off.",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Office printer",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Office printer.",
+        "source_quote": "In the list of installed printers, select the desired printer to be set as the default.",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Set as default",
+        "action": "select",
+        "value": "",
+        "instruction": "Click Set as default next to Office printer.",
+        "source_quote": "Next to the printer's name, select the Set as default button.",
+        "risky": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "task": "android",
+  "url": "https://support.google.com/pixelphone/answer/2812516?hl=en",
+  "model": "openai/gpt-oss-20b",
+  "seconds": 16.8,
+  "attempts": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 290,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6972, Requested 2836. Please try again in 13.56s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/"
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "status": "quota_exhausted",
+      "http_code": 429,
+      "latency_ms": 913,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199891, Requested 2411. Please try again in 16m34.464s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/set"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 1551,
+      "tokens_in": 1914,
+      "tokens_out": 844,
+      "message": null
+    }
+  ],
+  "checks": {
+    "confidence": "medium",
+    "model_quote_checked": false,
+    "steps": [
+      {
+        "seq": 1,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 2,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 3,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 4,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      }
+    ],
+    "grounded": 4,
+    "targets_ok": 4,
+    "targets_in_guide": 4
+  },
+  "draft": {
+    "title": "Turn on the mobile hotspot",
+    "frame": "phone",
+    "model_quote": "",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Settings",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Network & internet",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Display",
+            "kind": "menu_item",
+            "icon": "display",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Apps",
+            "kind": "menu_item",
+            "icon": "apps",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Battery",
+            "kind": "menu_item",
+            "icon": "battery",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Security",
+            "kind": "menu_item",
+            "icon": "security",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "Network & internet",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Hotspot & tethering",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Data usage",
+            "kind": "menu_item",
+            "icon": "data",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "VPN",
+            "kind": "menu_item",
+            "icon": "vpn",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Wi‑Fi",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Mobile network",
+            "kind": "menu_item",
+            "icon": "mobile",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Hotspot & tethering",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Wi‑Fi hotspot",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Bluetooth tethering",
+            "kind": "menu_item",
+            "icon": "bluetooth",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "USB tethering",
+            "kind": "menu_item",
+            "icon": "usb",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Hotspot & tethering settings",
+            "kind": "menu_item",
+            "icon": "settings",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Tethering & hotspot help",
+            "kind": "menu_item",
+            "icon": "help",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "Wi‑Fi hotspot",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Wi‑Fi hotspot",
+            "kind": "toggle",
+            "icon": "wifi",
+            "detail": "Turn on to share your mobile data",
+            "on": false
+          },
+          {
+            "label": "Hotspot name",
+            "kind": "text_field",
+            "icon": "text",
+            "detail": "Name of the hotspot",
+            "on": false
+          },
+          {
+            "label": "Security",
+            "kind": "menu_item",
+            "icon": "lock",
+            "detail": "None, WPA2‑PSK, WPA3‑SAE",
+            "on": false
+          },
+          {
+            "label": "Password",
+            "kind": "text_field",
+            "icon": "text",
+            "detail": "Password for the hotspot",
+            "on": false
+          },
+          {
+            "label": "Turn off hotspot automatically",
+            "kind": "toggle",
+            "icon": "timer",
+            "detail": "Turn off when no devices connected",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Network & internet",
+        "action": "select",
+        "value": "",
+        "instruction": "Open Settings and tap Network & internet",
+        "source_quote": "Open your phone's Settings app. Tap Network & internet",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Hotspot & tethering",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Hotspot & tethering",
+        "source_quote": "Hotspot & tethering",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Wi‑Fi hotspot",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Wi‑Fi hotspot",
+        "source_quote": "Wi‑Fi hotspot",
+        "risky": false
+      },
+      {
+        "screen_id": "s4",
+        "target": "Wi‑Fi hotspot",
+        "action": "toggle",
+        "value": "",
+        "instruction": "Turn on the Wi‑Fi hotspot toggle",
+        "source_quote": "Turn on Wi‑Fi hotspot",
+        "risky": false
+      }
+    ]
+  }
+}

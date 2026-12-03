@@ -1,0 +1,599 @@
+{
+  "version": "1.0",
+  "workflow_id": "b7a2b69d-10eb-4678-ab48-0c427fda4a26",
+  "title": "Connect a Samsung smart TV to Wi‑Fi",
+  "description": "Connect a Samsung smart TV to Wi‑Fi",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1
+  },
+  "fps": 30,
+  "total_duration_ms": 14325,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "step_seq": 1,
+      "title": "Settings",
+      "start_ms": 0,
+      "duration_ms": 1500,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select Settings",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 1040,
+        "end_ms": 1325,
+        "baseline_snapshot_index": 0
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 230.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 400
+          },
+          {
+            "x": 640,
+            "y": 303.5
+          },
+          {
+            "x": 640,
+            "y": 267
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          168,
+          185,
+          944,
+          91
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-2",
+      "step_seq": 2,
+      "title": "General",
+      "start_ms": 1500,
+      "duration_ms": 1500,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select General",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 2033,
+        "end_ms": 2330,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 230.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          168,
+          185,
+          944,
+          91
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-3",
+      "step_seq": 3,
+      "title": "Network",
+      "start_ms": 3000,
+      "duration_ms": 1500,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select Network",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 3037,
+        "end_ms": 3535,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 230.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          168,
+          185,
+          944,
+          91
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-4",
+      "step_seq": 4,
+      "title": "Open Network Settings",
+      "start_ms": 4500,
+      "duration_ms": 1900,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select Open Network Settings",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 4252,
+        "end_ms": 4489,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 230.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          168,
+          185,
+          944,
+          91
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-5",
+      "step_seq": 5,
+      "title": "HomeNetwork_5G",
+      "start_ms": 6400,
+      "duration_ms": 3025,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select the name of your Wi‑Fi network",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 5194,
+        "end_ms": 5504,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 230.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 230.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          168,
+          185,
+          944,
+          91
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-6",
+      "step_seq": 6,
+      "title": "Password",
+      "start_ms": 9425,
+      "duration_ms": 1900,
+      "action": {
+        "type": "fill",
+        "value": "MySecurePass123"
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Enter the network password",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 6211,
+        "end_ms": 6399,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 251.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 230.5
+          },
+          {
+            "x": 640,
+            "y": 197.5
+          },
+          {
+            "x": 640,
+            "y": 224.5
+          },
+          {
+            "x": 640,
+            "y": 251.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          168,
+          222,
+          944,
+          59
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-7",
+      "step_seq": 7,
+      "title": "Done",
+      "start_ms": 11325,
+      "duration_ms": 1500,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select Done",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 7113,
+        "end_ms": 7648,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 640,
+          "y": 336.5
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 251.5
+          },
+          {
+            "x": 640,
+            "y": 239.8
+          },
+          {
+            "x": 640,
+            "y": 288.2
+          },
+          {
+            "x": 640,
+            "y": 336.5
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          168,
+          291,
+          944,
+          91
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    },
+    {
+      "id": "scene-8",
+      "step_seq": 8,
+      "title": "OK",
+      "start_ms": 12825,
+      "duration_ms": 1500,
+      "action": {
+        "type": "click",
+        "value": null
+      },
+      "sensitive": false,
+      "caption": {
+        "text": "Select OK",
+        "words": null
+      },
+      "recording": {
+        "start_ms": 8355,
+        "end_ms": 8901,
+        "baseline_snapshot_index": null
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "camera": {
+        "scale": 1.35,
+        "center": {
+          "x": 639.9,
+          "y": 354
+        },
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "pan_duration_ms": 450
+      },
+      "cursor": {
+        "path": [
+          {
+            "x": 640,
+            "y": 336.5
+          },
+          {
+            "x": 640,
+            "y": 302.3
+          },
+          {
+            "x": 639.9,
+            "y": 328.2
+          },
+          {
+            "x": 639.9,
+            "y": 354
+          }
+        ],
+        "start_ms": 400,
+        "end_ms": 1000,
+        "click_ms": 1150,
+        "click_type": "single",
+        "ripple": {
+          "radius": 24,
+          "color": "rgba(99, 102, 241, 0.4)"
+        }
+      },
+      "highlight": {
+        "bbox": [
+          447.5753173828125,
+          307.1611022949219,
+          384.6259765625,
+          93.6785888671875
+        ],
+        "style": "pulsing_ring",
+        "padding": 8,
+        "color": "#4f46e5"
+      }
+    }
+  ]
+}

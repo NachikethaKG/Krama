@@ -1,8 +1,16 @@
-# Phase 8 (proposed) — Sketch guides for screens Krama can't open
+# Phase 8 — Sketch guides for screens Krama can't open
 
-> **Status: idea, not planned yet.** Proposed by Vishwas on 2026-11-26 and written down so Phase 8 planning starts
-> from it. Nothing here is decided until the spike (below) has run and the decisions are asked in the Phase 6/7
-> style. It starts only after the Phase 7 exit gate (#482) and v1.4. Epic: #499 · spike: #500.
+> **Status: planned.** Proposed by Vishwas on 2026-11-26. The spike (#500) ran on 2026-12-02
+> ([report](../research/phase-8-vishwas-sketch-guides-spike.md)), and Vishwas took every recommended decision the
+> same day ([decisions](../research/phase-8-decisions-alignment.md), [ADR 0015](../adr/0015-sketch-guides.md)).
+> Those answer the open questions below:
+>
+> - **Drawing:** code draws the screens from a draft the LLM writes as data.
+> - **Recording:** the tutorial is recorded like a reverify, with no LLM call.
+> - **Search:** Groq's lean `browser_search`.
+> - **Confidence:** set by code. Low gets a text answer, not a sketch, in Phase 8.
+>
+> Exit gate: v1.5. Epic: #499 · spike: #500.
 
 ## The problem
 Krama makes tutorials by doing a task in its own browser. Many "how do I…" questions happen somewhere that browser

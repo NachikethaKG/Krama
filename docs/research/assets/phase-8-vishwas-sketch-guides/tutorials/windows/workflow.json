@@ -1,0 +1,157 @@
+{
+  "id": "d8dec773-da07-42da-b233-8573f0600dbe",
+  "title": "Change the default printer",
+  "task": "Change the default printer",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1.0
+  },
+  "steps": [
+    {
+      "id": "83509810-488d-4391-a95e-69200de3131d",
+      "seq": 1,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Bluetooth & devices",
+        "bbox": [
+          100.0,
+          193.0,
+          250.0,
+          62.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Bluetooth & devices in Settings.",
+      "start_ms": 918,
+      "end_ms": 1077,
+      "timing": {
+        "start_ms": 918,
+        "end_ms": 1077
+      },
+      "risk": "low"
+    },
+    {
+      "id": "e33acca4-76c8-43c4-85c0-aa8dd3437706",
+      "seq": 2,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Printers & scanners",
+        "bbox": [
+          100.0,
+          193.0,
+          1080.0,
+          76.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Printers & scanners.",
+      "start_ms": 1793,
+      "end_ms": 2085,
+      "timing": {
+        "start_ms": 1793,
+        "end_ms": 2085
+      },
+      "risk": "low"
+    },
+    {
+      "id": "d0449519-8a6e-47f7-8f89-36ffadc902d2",
+      "seq": 3,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "switch",
+        "name": "Let Windows manage my default printer",
+        "bbox": [
+          1105.0,
+          217.0,
+          54.0,
+          28.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Turn Let Windows manage my default printer off.",
+      "start_ms": 2797,
+      "end_ms": 3223,
+      "timing": {
+        "start_ms": 2797,
+        "end_ms": 3223
+      },
+      "risk": "low"
+    },
+    {
+      "id": "371d508a-d2b8-4daf-ba80-e6270429b6be",
+      "seq": 4,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Office printer",
+        "bbox": [
+          100.0,
+          279.0,
+          1080.0,
+          83.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Office printer.",
+      "start_ms": 3929,
+      "end_ms": 4441,
+      "timing": {
+        "start_ms": 3929,
+        "end_ms": 4441
+      },
+      "risk": "low"
+    },
+    {
+      "id": "54130461-3a45-4b01-8e56-5e8100bf575e",
+      "seq": 5,
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "role": "button",
+        "name": "Set as default",
+        "bbox": [
+          100.0,
+          193.0,
+          1080.0,
+          76.0
+        ],
+        "scroll": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "instruction_text": "Select Set as default next to Office printer.",
+      "start_ms": 5162,
+      "end_ms": 5701,
+      "timing": {
+        "start_ms": 5162,
+        "end_ms": 5701
+      },
+      "risk": "low"
+    }
+  ]
+}

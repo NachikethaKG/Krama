@@ -1,0 +1,276 @@
+{
+  "task": "android",
+  "url": "https://support.google.com/pixelphone/answer/2812516?hl=en",
+  "model": "qwen/qwen3.8-27b",
+  "seconds": 2.9,
+  "attempts": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "status": "quota_exhausted",
+      "http_code": 429,
+      "latency_ms": 387,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199139, Requested 2687. Please try again in 13m8.831999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.co"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 2558,
+      "tokens_in": 1385,
+      "tokens_out": 1053,
+      "message": null
+    }
+  ],
+  "checks": {
+    "confidence": "high",
+    "model_quote_checked": true,
+    "steps": [
+      {
+        "seq": 1,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 2,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 3,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 4,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      }
+    ],
+    "grounded": 4,
+    "targets_ok": 4,
+    "targets_in_guide": 4
+  },
+  "draft": {
+    "title": "Turn on the mobile hotspot",
+    "frame": "phone",
+    "model_quote": "Android 14 and up",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Settings",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Wi-Fi",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Wi-Fi",
+            "on": false
+          },
+          {
+            "label": "Network & internet",
+            "kind": "menu_item",
+            "icon": "settings",
+            "detail": "Network & internet",
+            "on": false
+          },
+          {
+            "label": "Connected devices",
+            "kind": "menu_item",
+            "icon": "bluetooth",
+            "detail": "Connected devices",
+            "on": false
+          },
+          {
+            "label": "Apps",
+            "kind": "menu_item",
+            "icon": "apps",
+            "detail": "Apps",
+            "on": false
+          },
+          {
+            "label": "Battery",
+            "kind": "menu_item",
+            "icon": "battery",
+            "detail": "Battery",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "Network & internet",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Wi-Fi",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Wi-Fi",
+            "on": false
+          },
+          {
+            "label": "Hotspot & tethering",
+            "kind": "menu_item",
+            "icon": "settings",
+            "detail": "Hotspot & tethering",
+            "on": false
+          },
+          {
+            "label": "SIM cards",
+            "kind": "menu_item",
+            "icon": "sim",
+            "detail": "SIM cards",
+            "on": false
+          },
+          {
+            "label": "Data usage",
+            "kind": "menu_item",
+            "icon": "chart",
+            "detail": "Data usage",
+            "on": false
+          },
+          {
+            "label": "Private DNS",
+            "kind": "menu_item",
+            "icon": "lock",
+            "detail": "Private DNS",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Hotspot & tethering",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Wi-Fi hotspot",
+            "kind": "menu_item",
+            "icon": "wifi",
+            "detail": "Wi-Fi hotspot",
+            "on": false
+          },
+          {
+            "label": "Bluetooth tethering",
+            "kind": "menu_item",
+            "icon": "bluetooth",
+            "detail": "Bluetooth tethering",
+            "on": false
+          },
+          {
+            "label": "USB tethering",
+            "kind": "menu_item",
+            "icon": "usb",
+            "detail": "USB tethering",
+            "on": false
+          },
+          {
+            "label": "Instant Tethering",
+            "kind": "menu_item",
+            "icon": "bolt",
+            "detail": "Instant Tethering",
+            "on": false
+          },
+          {
+            "label": "Data saver",
+            "kind": "menu_item",
+            "icon": "leaf",
+            "detail": "Data saver",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "Wi-Fi hotspot",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Wi-Fi hotspot",
+            "kind": "toggle",
+            "icon": "wifi",
+            "detail": "Wi-Fi hotspot",
+            "on": true
+          },
+          {
+            "label": "Network name",
+            "kind": "menu_item",
+            "icon": "tag",
+            "detail": "Network name",
+            "on": false
+          },
+          {
+            "label": "Security",
+            "kind": "menu_item",
+            "icon": "lock",
+            "detail": "Security",
+            "on": false
+          },
+          {
+            "label": "Password",
+            "kind": "menu_item",
+            "icon": "key",
+            "detail": "Password",
+            "on": false
+          },
+          {
+            "label": "Turn off hotspot automatically",
+            "kind": "menu_item",
+            "icon": "timer",
+            "detail": "Turn off hotspot automatically",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Network & internet",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Network & internet",
+        "source_quote": "Tap Network & internet  Hotspot & tethering  Wi-Fi hotspot.",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Hotspot & tethering",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Hotspot & tethering",
+        "source_quote": "Tap Network & internet  Hotspot & tethering  Wi-Fi hotspot.",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Wi-Fi hotspot",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Wi-Fi hotspot",
+        "source_quote": "Tap Network & internet  Hotspot & tethering  Wi-Fi hotspot.",
+        "risky": false
+      },
+      {
+        "screen_id": "s4",
+        "target": "Wi-Fi hotspot",
+        "action": "toggle",
+        "value": "on",
+        "instruction": "Turn on Wi-Fi hotspot",
+        "source_quote": "Turn on Wi-Fi hotspot.",
+        "risky": false
+      }
+    ]
+  }
+}

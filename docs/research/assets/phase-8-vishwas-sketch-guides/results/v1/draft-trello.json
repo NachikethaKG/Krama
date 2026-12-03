@@ -1,0 +1,270 @@
+{
+  "task": "trello",
+  "url": "https://support.atlassian.com/trello/docs/creating-a-new-board/",
+  "model": "openai/gpt-oss-20b",
+  "seconds": 17.9,
+  "attempts": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "rate_limited",
+      "http_code": 429,
+      "latency_ms": 352,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7449, Requested 2464. Please try again in 14.3475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/setting"
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "status": "quota_exhausted",
+      "http_code": 429,
+      "latency_ms": 285,
+      "tokens_in": null,
+      "tokens_out": null,
+      "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kb2yd0k3fnzaemfbr1ag79kp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199746, Requested 2586. Please try again in 16m47.424s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/set"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "status": "ok",
+      "http_code": 200,
+      "latency_ms": 2283,
+      "tokens_in": 1433,
+      "tokens_out": 802,
+      "message": null
+    }
+  ],
+  "checks": {
+    "confidence": "medium",
+    "model_quote_checked": false,
+    "steps": [
+      {
+        "seq": 1,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 2,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 3,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 4,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 5,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 6,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      },
+      {
+        "seq": 7,
+        "grounded": true,
+        "target_on_screen": true,
+        "target_in_guide": true
+      }
+    ],
+    "grounded": 7,
+    "targets_ok": 7,
+    "targets_in_guide": 7
+  },
+  "draft": {
+    "title": "Create a New Board in Trello",
+    "frame": "browser",
+    "model_quote": "",
+    "screens": [
+      {
+        "id": "s1",
+        "title": "Header",
+        "layout": "sidebar",
+        "sidebar": [
+          "Create",
+          "Boards",
+          "Teams"
+        ],
+        "items": [
+          {
+            "label": "Create",
+            "kind": "menu_item",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Boards",
+            "kind": "menu_item",
+            "icon": "list",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Teams",
+            "kind": "menu_item",
+            "icon": "team",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "Create Board Dialog",
+        "layout": "dialog",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Create Board",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Title",
+            "kind": "text_field",
+            "icon": "",
+            "detail": "Enter a title for your board",
+            "on": false
+          },
+          {
+            "label": "Workspace",
+            "kind": "menu_item",
+            "icon": "folder",
+            "detail": "Select the Workspace you want to create the board in",
+            "on": false
+          },
+          {
+            "label": "Visibility",
+            "kind": "menu_item",
+            "icon": "eye",
+            "detail": "Set board visibility (default: Workspace visible)",
+            "on": false
+          },
+          {
+            "label": "Create",
+            "kind": "button",
+            "icon": "check",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Board Home",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Add another list",
+            "kind": "button",
+            "icon": "plus",
+            "detail": "Add a new list to the right side of your board",
+            "on": false
+          },
+          {
+            "label": "List 1",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "List 2",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "List 3",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s1",
+        "target": "Create",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap the Create button in the header.",
+        "source_quote": "Select Create in the header",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Create Board",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Create Board in the dropdown.",
+        "source_quote": "Select Create Board",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Title",
+        "action": "type",
+        "value": "My New Board",
+        "instruction": "Enter a title for your board.",
+        "source_quote": "Enter a title for your board",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Workspace",
+        "action": "select",
+        "value": "",
+        "instruction": "Choose the Workspace where the board will be created.",
+        "source_quote": "Select the Workspace you want to create the board in",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Visibility",
+        "action": "select",
+        "value": "",
+        "instruction": "Set the board’s visibility to Private before creating it.",
+        "source_quote": "If you want your board to be private to only you and Workspace admins, you can set the board's visibility to Private before creating it",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Create",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Create to finish creating the board.",
+        "source_quote": "Create",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Add another list",
+        "action": "select",
+        "value": "",
+        "instruction": "Tap Add another list to add a new list to the right side of your board.",
+        "source_quote": "Select Add another list to add a new list to the right side of your board",
+        "risky": false
+      }
+    ]
+  }
+}

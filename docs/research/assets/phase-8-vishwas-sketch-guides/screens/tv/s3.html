@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>General (sketch)</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; width: 1280px; height: 800px; background: #fdfdfb; color: #222;
+  font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", "Patrick Hand", cursive; overflow: hidden; }
+.note { position: absolute; top: 14px; right: 22px; font-size: 15px; color: #8a6d1d; background: #fff6d6;
+  border: 1.5px dashed #c9a43a; padding: 4px 10px; border-radius: 8px; transform: rotate(1deg); }
+.wobble { border: 2.5px solid #2b2b2b; border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px; }
+.frame { position: absolute; background: #fff; overflow: hidden; }
+.tv { left: 110px; top: 70px; width: 1060px; height: 600px; border-width: 10px; }
+.tv-stand { position: absolute; left: 590px; top: 690px; width: 100px; height: 40px; border-top: none; }
+.phone { left: 455px; top: 40px; width: 370px; height: 720px; border-width: 6px; border-radius: 38px; }
+.phone .bar { height: 26px; display: flex; justify-content: space-between; padding: 4px 18px;
+  font-size: 13px; color: #555; }
+.desktop, .browser { left: 70px; top: 60px; width: 1140px; height: 690px; }
+.titlebar { height: 38px; border-bottom: 2px solid #2b2b2b; display: flex; align-items: center; gap: 8px;
+  padding: 0 14px; font-size: 15px; }
+.dot { width: 12px; height: 12px; border: 2px solid #2b2b2b; border-radius: 50%; }
+.urlbar { flex: 1; margin-left: 12px; height: 24px; border: 2px solid #2b2b2b; border-radius: 12px;
+  padding: 0 10px; font-size: 13px; color: #777; line-height: 20px; }
+.content { padding: 22px 28px; height: calc(100% - 38px); position: relative; }
+.phone .content { padding: 14px 16px; height: calc(100% - 26px); }
+.tv .content { padding: 34px 48px; height: 100%; }
+h1 { margin: 0 0 18px; font-size: 30px; font-weight: 700; }
+.phone h1 { font-size: 26px; }
+.items { display: flex; flex-direction: column; gap: 10px; }
+.grid .items { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+.grid .item { width: 200px; height: 120px; flex-direction: column; justify-content: center; }
+.item { all: unset; display: flex; align-items: center; gap: 14px; padding: 10px 16px; min-height: 52px;
+  font: inherit; font-size: 20px; cursor: pointer; background: #fff; }
+.tv .item { font-size: 24px; min-height: 60px; }
+.item.wobble { border: 2.5px solid #2b2b2b; border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px; }
+.item .sub { display: block; font-size: 14px; color: #777; }
+.item.text { border-style: dashed; color: #555; cursor: default; }
+.icon { width: 34px; height: 34px; flex: none; }
+.switch { margin-left: auto; width: 54px; height: 28px; border: 2.5px solid #2b2b2b; border-radius: 16px;
+  position: relative; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 4px; width: 17px; height: 17px;
+  border-radius: 50%; background: #2b2b2b; }
+.switch.on { background: #d7e6ff; } .switch.on::after { left: 27px; }
+form { display: contents; }
+.toggle { appearance: none; margin-left: auto; width: 54px; height: 28px; border: 2.5px solid #2b2b2b;
+  border-radius: 16px; position: relative; cursor: pointer; flex: none; }
+.toggle::after { content: ""; position: absolute; top: 3px; left: 4px; width: 17px; height: 17px;
+  border-radius: 50%; background: #2b2b2b; }
+.toggle:checked { background: #d7e6ff; } .toggle:checked::after { left: 27px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
+.field input { font: inherit; font-size: 20px; padding: 10px 14px; background: #fff; }
+.tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+.tab { all: unset; font: inherit; font-size: 19px; padding: 6px 18px; cursor: pointer; }
+.tab.wobble { border: 2.5px solid #2b2b2b; border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px; }
+.sidebar-layout { display: flex; gap: 26px; height: calc(100% - 60px); }
+.side { width: 270px; display: flex; flex-direction: column; gap: 6px; padding-right: 18px;
+  border-right: 2px dashed #999; }
+.side .item { border: none; min-height: 42px; font-size: 18px; }
+.main { flex: 1; }
+.dim { position: absolute; inset: 0; background: rgba(40,40,40,.18); }
+.dialog { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-.4deg);
+  min-width: 440px; max-width: 70%; padding: 22px 26px; background: #fff; }
+.dialog .items { gap: 12px; }
+</style></head><body><div class="note" aria-hidden="true">Sketch · your screen should look roughly like this</div><main class="frame wobble tv"><div class="content"><div class="list"><h1>General</h1><div class="items"><form action="/tv/s4" method="get"><button class="item wobble"><svg class="icon" viewBox="0 0 34 34" fill="none" stroke="#2b2b2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a14 14 0 0 1 26 0M8 18a9 9 0 0 1 18 0M12.5 23a4 4 0 0 1 9 0"/><circle cx="17" cy="28" r="2"/></svg><span>Network<span class="sub">Manage network and internet settings</span></span></button></form><button class="item wobble"><span>Picture<span class="sub">Adjust picture quality and sound</span></span></button><button class="item wobble"><span>Sound<span class="sub">Adjust audio settings</span></span></button><button class="item wobble"><span>Support<span class="sub">View system information</span></span></button></div></div></div></main><div class="tv-stand wobble"></div></body></html>

@@ -1,0 +1,403 @@
+{
+  "problems": [],
+  "draft": {
+    "title": "Connect a Samsung Smart TV to Wi‑Fi",
+    "frame": "tv",
+    "model_quote": "",
+    "screens": [
+      {
+        "id": "s0",
+        "title": "Home",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Home",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Apps",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Settings",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Guide",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Info",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s1",
+        "title": "Settings",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "General",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Network",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Sound",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Picture",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Apps",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "General",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Network",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Date & Time",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Language",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Reset",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "About",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Network",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Open Network Settings",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Network Status",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Network Settings",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Wi‑Fi",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Ethernet",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "Open Network Settings",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Wireless",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Ethernet",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Advanced",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Network Status",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Back",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "title": "Wireless",
+        "layout": "list",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "HomeWiFi",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "GuestNetwork",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "OfficeWiFi",
+            "kind": "list_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Back",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Refresh",
+            "kind": "menu_item",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "title": "Password Entry",
+        "layout": "form",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Password",
+            "kind": "text_field",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Done",
+            "kind": "button",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "Back",
+            "kind": "button",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "title": "Connection Test",
+        "layout": "dialog",
+        "sidebar": [],
+        "items": [
+          {
+            "label": "Your TV is now connected to the Internet.",
+            "kind": "text",
+            "icon": "",
+            "detail": "",
+            "on": false
+          },
+          {
+            "label": "OK",
+            "kind": "button",
+            "icon": "",
+            "detail": "",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "screen_id": "s0",
+        "target": "Settings",
+        "action": "select",
+        "value": "",
+        "instruction": "Press the Menu button on your Samsung remote and select Settings",
+        "source_quote": "Press the Menu button on your Samsung remote and Open Settings",
+        "risky": false
+      },
+      {
+        "screen_id": "s1",
+        "target": "General",
+        "action": "select",
+        "value": "",
+        "instruction": "Select General",
+        "source_quote": "Go To General and Select Network",
+        "risky": false
+      },
+      {
+        "screen_id": "s2",
+        "target": "Network",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Network",
+        "source_quote": "Go To General and Select Network",
+        "risky": false
+      },
+      {
+        "screen_id": "s3",
+        "target": "Open Network Settings",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Open Network Settings",
+        "source_quote": "Select Open Network Settings",
+        "risky": false
+      },
+      {
+        "screen_id": "s4",
+        "target": "Wireless",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Wireless from the Network types",
+        "source_quote": "Select Wireless from the Network types",
+        "risky": false
+      },
+      {
+        "screen_id": "s5",
+        "target": "HomeWiFi",
+        "action": "select",
+        "value": "",
+        "instruction": "Select your Wi‑Fi network",
+        "source_quote": "Select your Wi‑Fi network",
+        "risky": false
+      },
+      {
+        "screen_id": "s6",
+        "target": "Password",
+        "action": "type",
+        "value": "password123",
+        "instruction": "Enter the password for your Wi‑Fi network and select Done",
+        "source_quote": "Enter the password for your Wi‑fi network and Select Done",
+        "risky": false
+      },
+      {
+        "screen_id": "s6",
+        "target": "Done",
+        "action": "select",
+        "value": "",
+        "instruction": "Select Done to finish entering the password",
+        "source_quote": "Enter the password for your Wi‑fi network and Select Done",
+        "risky": false
+      },
+      {
+        "screen_id": "s7",
+        "target": "OK",
+        "action": "select",
+        "value": "",
+        "instruction": "Select OK to finish",
+        "source_quote": "Select OK",
+        "risky": false
+      }
+    ],
+    "repaired_moves": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "task": "windows",
+  "steps": 5,
+  "ok": 5,
+  "changed_page": 3,
+  "failures": [],
+  "rrweb_events": 50,
+  "seconds": 8.0,
+  "llm_calls": 0
+}

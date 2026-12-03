@@ -1,0 +1,55 @@
+{
+  "seconds": 9.2,
+  "answer": "https://www.samsung.com/uk/support/model/QE55QN90BATXXU/",
+  "sources": [
+    {
+      "title": "Samsung QN90B | User Manual",
+      "url": "https://www.manualowl.com/m/Samsung/QN90B/Manual/658083"
+    },
+    {
+      "title": "USER MANUAL",
+      "url": "https://media.dustin.eu/media/d200001001804908/qn90b-55-4k-neo-qled-smart-tv-user-manual.pdf"
+    },
+    {
+      "title": "Samsung QN90B QN55QN90BDFXZA User Manual PDF | Manualsnet.co.uk",
+      "url": "https://manualsnet.co.uk/samsung/qn90b-qn55qn90bdfxza"
+    },
+    {
+      "title": "SAMSUNG QN90B Neo QLED 4K Smart TV User Manual",
+      "url": "https://manuals.plus/m/75588ab668feb3c0bbf8e3df1ec6101cd0e7c4002402e50c819d1c2259eaf6a3_optim.pdf"
+    },
+    {
+      "title": "65\" QN90B Neo QLED 4K HDR Smart TV (2022) | Samsung Support UK",
+      "url": "https://www.samsung.com/uk/support/model/QE65QN90BATXXU/"
+    },
+    {
+      "title": "QN90B Smart 4K Neo QLED TV 2022 QE55QN90BATXXC | Samsung Portugal",
+      "url": "https://www.samsung.com/pt/tvs/qled-tv/qn90b-55-inch-neo-qled-4k-smart-tv-qe55qn90batxxc/"
+    },
+    {
+      "title": "55\" Neo QLED 4K QN90B (2022) | Samsung Support Suisse",
+      "url": "https://www.samsung.com/ch_fr/support/model/QE55QN90BATXXN/"
+    },
+    {
+      "title": "USER MANUAL",
+      "url": "https://manualsbot.com/wp-content/uploads/2024/05/BN68-13657D-01_UM_BU8000-9000-Q60-90_XU_ENG_220527.0.pdf"
+    },
+    {
+      "title": "Configure Wi-Fi in Samsung 43\" Neo QLED 4K QN90B (2022)",
+      "url": "https://www.tvsfaq.com/en/connect-to-internet/samsung-43-neo-qled-4k-qn90b-2022"
+    },
+    {
+      "title": "SAMSUNG QE55QN90B 55 Inch 4K Neo QLED TV User Manual",
+      "url": "https://manuals.plus/samsung/qe55qn90b-55-inch-4k-neo-qled-tv-manual"
+    }
+  ],
+  "official": [
+    "https://www.samsung.com/uk/support/model/QE65QN90BATXXU/",
+    "https://www.samsung.com/pt/tvs/qled-tv/qn90b-55-inch-neo-qled-4k-smart-tv-qe55qn90batxxc/",
+    "https://www.samsung.com/ch_fr/support/model/QE55QN90BATXXN/",
+    "https://www.samsung.com/uk/support/model/QE65QN90BATXXU/",
+    "https://www.samsung.com/uk/support/model/QE55QN90BATXXU/"
+  ],
+  "tokens_in": 47317,
+  "tokens_out": 1594
+}
