@@ -119,6 +119,7 @@ export function TutorialLibraryView({
       outdated: list.filter((t) => t.status === "outdated").length,
       autoUpdated: list.filter((t) => t.status === "auto-updated").length,
       notAutoChecked: list.filter((t) => t.status === "not_auto_checked").length,
+      sketch: list.filter((t) => t.status === "sketch").length,
     };
   }, [tutorials]);
 

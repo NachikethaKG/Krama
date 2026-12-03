@@ -2,7 +2,9 @@ export type TutorialFreshnessStatus =
   | "verified"
   | "auto-updated"
   | "outdated"
-  | "not_auto_checked";
+  | "not_auto_checked"
+  /** A sketch guide (ADR 0015): drawn from the maker's help page, never verified. */
+  | "sketch";
 
 export type TutorialStatus = TutorialFreshnessStatus;
 

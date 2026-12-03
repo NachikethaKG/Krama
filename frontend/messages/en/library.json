@@ -15,7 +15,9 @@
     "outdated": "Outdated",
     "notAutoChecked": "Not Auto-Checked",
     "viewDiff": "View healed step diff",
-    "diff": "Diff"
+    "diff": "Diff",
+    "sketch": "Sketch guide",
+    "sketchHint": "Drawn from the maker's help page, not checked on a real screen"
   },
   "filter": {
     "searchLabel": "Search tutorials",
@@ -26,7 +28,8 @@
     "verified": "Verified",
     "outdated": "Outdated",
     "autoUpdated": "Auto-Updated",
-    "notChecked": "Not Checked"
+    "notChecked": "Not Checked",
+    "sketch": "Sketch guides"
   },
   "view": {
     "eyebrow": "Your library",
