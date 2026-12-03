@@ -8,7 +8,7 @@ from playwright.async_api import Route, async_playwright
 from app.agent import ActionExecutor
 from app.contracts_gen.common_schema import Action, Target
 from app.guides.draft import GuideDraft, repair
-from app.guides.sketch import ORIGIN, Sketch, plan_steps, serve, sketch_of
+from app.guides.sketch import FONT_FILE, FONT_PATH, ORIGIN, Sketch, plan_steps, serve, sketch_of
 from tests.guides.conftest import draft_json
 
 pytestmark = pytest.mark.anyio
@@ -122,4 +122,26 @@ async def test_exact_mode_does_not_find_a_partial_name(sketch: Sketch) -> None:
         result = await executor.execute(Action(type="click"), Target(role="button", name="Setting"))
         assert not result.ok and result.error is not None
         assert result.error.code in ("target_not_found", "timeout")
+        await browser.close()
+
+
+async def test_the_screens_use_the_bundled_handwriting_font(sketch: Sketch) -> None:
+    """#532: Patrick Hand (OFL, app/guides/fonts) is served on the sketch origin: every machine draws the
+    same."""
+    assert FONT_FILE.is_file() and (FONT_FILE.parent / "OFL.txt").is_file()
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True)
+        context = await browser.new_context(viewport={"width": 1280, "height": 800})
+
+        async def handle(route: Route) -> None:
+            await serve(sketch, route)
+
+        await context.route("**/*", handle)
+        page = await context.new_page()
+        await page.goto(ORIGIN + sketch.start_path)
+        await page.evaluate("document.fonts.ready")
+        assert await page.evaluate("document.fonts.check('16px \"Krama Hand\"')")
+        content_type = "(path) => fetch(path).then((r) => r.headers.get('content-type'))"
+        kind = await page.evaluate(content_type, FONT_PATH)
+        assert kind == "font/ttf"
         await browser.close()
