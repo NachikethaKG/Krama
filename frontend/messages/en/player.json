@@ -96,5 +96,14 @@
     "translating": "Translating the tutorial…",
     "failed": "This tutorial couldn't be translated right now. Showing it in English.",
     "partly": "Some steps are still in English: their translation didn't keep the page's labels exact."
+  },
+  "sketch": {
+    "label": "Sketch guide",
+    "basedOn": "based on",
+    "approximate": "The screens are sketches drawn from the maker's help page, not recordings of a real screen. Yours should look roughly like this.",
+    "confidence": {
+      "high": "High confidence: the steps come from the maker's own help page, which matches your device.",
+      "medium": "Medium confidence: the maker's help page may be for a different model or version than yours."
+    }
   }
 }

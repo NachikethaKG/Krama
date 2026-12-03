@@ -10,6 +10,7 @@ export interface StatusCounts {
   outdated: number;
   autoUpdated?: number;
   notAutoChecked?: number;
+  sketch?: number;
 }
 
 export interface TutorialSearchFilterProps {
@@ -149,6 +150,16 @@ export function TutorialSearchFilter({
             label={t("filter.notChecked")}
             count={counts.notAutoChecked}
             onClick={() => onStatusFilterChange("not_auto_checked")}
+          />
+        ) : null}
+        {counts.sketch !== undefined && counts.sketch > 0 ? (
+          <FilterTab
+            testId="filter-status-sketch"
+            selected={statusFilter === "sketch"}
+            color="#7c3aed"
+            label={t("filter.sketch")}
+            count={counts.sketch}
+            onClick={() => onStatusFilterChange("sketch")}
           />
         ) : null}
       </div>

@@ -9,6 +9,7 @@ import type { PauseReason } from "@krama/contracts-ts";
 import { VerificationFailureCard } from "@/components/diagnostics";
 import { ExecutionHeader } from "@/components/execution/execution-header";
 import { FailureBanner } from "@/components/execution/failure-banner";
+import { NoSketchCard, noSketchOf } from "@/components/execution/no-sketch-card";
 import { PauseBanner } from "@/components/execution/pause-banner";
 import { ReplanStatusIndicator } from "@/components/execution/ReplanStatusIndicator";
 import { StepProgressItem } from "@/components/execution/step-progress-item";
@@ -108,6 +109,9 @@ export function LiveExecutionView({ runId, speed, client, className = "" }: Live
   const [api] = useState<ApiClient>(() => client ?? getApiClient());
   // A sign-in run (#451): its pause, takeover and result speak about signing in, and lead back to the task.
   const signIn = run?.kind === "sign_in";
+  // A sketch-guide run (ADR 0015): never called verified; when no sketch was drawn, the text answer instead.
+  const guide = run?.kind === "guide";
+  const noSketch = guide ? noSketchOf(runError?.details as Record<string, unknown> | undefined) : null;
   const back = useSearchParams()?.get("back") ?? null;
   const backTo = back && back.startsWith("/") && !back.startsWith("//") ? back : null;
   const [watching, setWatching] = useState(false);
@@ -328,7 +332,9 @@ export function LiveExecutionView({ runId, speed, client, className = "" }: Live
         />
       )}
 
-      {runStatus === "failed" && !policyStop && (
+      {runStatus === "failed" && noSketch && <NoSketchCard details={noSketch} />}
+
+      {runStatus === "failed" && !policyStop && !noSketch && (
         <FailureBanner
           error={runError}
           failedStep={failedStep}
@@ -415,9 +421,13 @@ export function LiveExecutionView({ runId, speed, client, className = "" }: Live
           className="kr-spectrum-border kr-verify flex flex-col gap-3 rounded-3xl bg-ink-900/85 p-5 text-sm font-semibold text-white sm:flex-row sm:items-center sm:justify-between"
         >
           <div>
-            <div className="kr-display kr-gradient-text text-2xl font-extrabold">{t("view.tutorialReady")}</div>
+            <div className="kr-display kr-gradient-text text-2xl font-extrabold">
+              {guide ? t("view.sketchReady") : t("view.tutorialReady")}
+            </div>
             <div className="text-xs font-normal text-ink-300">
-              {t("view.completedSummary", { count: totalSteps })}
+              {guide
+                ? t("view.sketchSummary", { count: totalSteps })
+                : t("view.completedSummary", { count: totalSteps })}
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">

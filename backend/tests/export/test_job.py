@@ -9,7 +9,7 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from app.contracts_gen.common_schema import Action, ExpectedState
+from app.contracts_gen.common_schema import Action, ExpectedState, GuideSource
 from app.contracts_gen.export_schema import Export
 from app.contracts_gen.step_schema import ObservedState, Step, StepTarget, StepVerification
 from app.contracts_gen.workflow_schema import Workflow, WorkflowViewport
@@ -148,6 +148,32 @@ async def test_render_export_happy_path(tmp_path: Path) -> None:
     # Stored artifacts
     assert await files.exists(f"exports/{export_id}.mp4")
     assert await files.exists(f"exports/{export_id}.vtt")
+
+
+async def test_a_sketch_guide_video_names_its_source_not_the_drawn_screens(tmp_path: Path) -> None:
+    """#532, ADR 0015: the cards say "Sketch guide · based on <source host>". The workflow (kind sketch)
+    goes to the exporter, which never calls it verified. The drawn screens' origin is never the site."""
+    export_id = uuid4()
+    workflow_id = uuid4()
+    workflow = make_test_workflow(workflow_id).model_copy(
+        update={
+            "kind": "sketch",
+            "target_app": "Google",
+            "target_url": "https://sketch.krama.invalid/",
+            "sources": [GuideSource(url="https://support.google.com/pixel/answer/1", title="Use a hotspot")],
+        }
+    )
+    store = FakeExportStore()
+    store.add(make_test_export(export_id, workflow_id), workflow)
+    renderer = FakeVideoRenderer()
+
+    res = await render_export(
+        export_id, store=store, files=LocalFsStore(tmp_path), narrator=FakeNarrator(), renderer=renderer
+    )
+
+    assert res == "ready"
+    assert renderer.rendered_kwargs["site"] == "support.google.com"
+    assert renderer.rendered_kwargs["workflow"].kind == "sketch"
 
 
 async def test_render_export_interrupted_if_already_rendering(tmp_path: Path) -> None:

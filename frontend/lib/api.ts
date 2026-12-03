@@ -6,6 +6,7 @@ import type {
   ExportErrorCode,
   ExportPreset,
   ExportStatus,
+  GuideRequest,
   HealthResponse,
   LoginRequest,
   MetricsSummary,
@@ -96,6 +97,7 @@ export type {
   ExportErrorCode,
   ExportPreset,
   ExportStatus,
+  GuideRequest,
   HealthResponse,
   LoginRequest,
   MetricsSummary,
@@ -321,6 +323,11 @@ export interface ApiClient {
   health(): Promise<HealthResponse>;
   /** POST /tasks → 202 Task (status `planning`). */
   createTask(prompt: string, targetUrl: string): Promise<Task>;
+  /**
+   * POST /guides → 202 Run (kind guide): a sketch guide for a device or app (ADR 0015). 422
+   * `details.reason = "sensitive_site"`, 503 `llm_unavailable` when sketch guides are off (`health.guides`).
+   */
+  createGuide(request: GuideRequest): Promise<Run>;
   /** GET /tasks/{id}. Poll until `planned`, `needs_clarification` or `failed`. */
   getTask(taskId: string): Promise<Task>;
   /** POST /tasks/{id}/clarify → 202 Task (planning again). */
@@ -703,6 +710,10 @@ export class HttpApiClient implements ApiClient {
     return this.request<Task>("/tasks", this.json("POST", { prompt, target_url: targetUrl }));
   }
 
+  createGuide(request: GuideRequest): Promise<Run> {
+    return this.request<Run>("/guides", this.json("POST", request));
+  }
+
   getTask(taskId: string): Promise<Task> {
     return this.request<Task>(`/tasks/${encodeURIComponent(taskId)}`);
   }
@@ -804,11 +815,13 @@ export class HttpApiClient implements ApiClient {
     const params = new URLSearchParams({ q: query, limit: String(options?.limit ?? 30) });
     if (options?.status === "verified" || options?.status === "outdated") params.set("status", options.status);
     const page = await this.request<WorkflowPage>(`/workflows?${params.toString()}`);
-    return page.items.map((w) => ({
-      ...summaryOf(w),
-      snippet: w.match?.snippet ?? undefined,
-      matchStep: w.match?.step_seq ?? null,
-    }));
+    return page.items
+      .map((w) => ({
+        ...summaryOf(w),
+        snippet: w.match?.snippet ?? undefined,
+        matchStep: w.match?.step_seq ?? null,
+      }))
+      .filter((s) => sameStatusFilter(s, options?.status));
   }
 
   async getTutorials(options?: { limit?: number; status?: "all" | TutorialStatus }): Promise<TutorialSummary[]> {
@@ -818,7 +831,7 @@ export class HttpApiClient implements ApiClient {
         ? options.status
         : "all";
     const workflowsPage = await this.getWorkflows(options?.limit ?? 100, workflowStatus);
-    return workflowsPage.items.map(summaryOf);
+    return workflowsPage.items.map(summaryOf).filter((s) => sameStatusFilter(s, options?.status));
   }
 
   /** Run → plan → task.prompt, cached per plan (the run list shows the real prompt). */
@@ -1254,6 +1267,12 @@ function markWords(text: string, words: string[]): string {
   return text.replace(new RegExp(`(${escaped.join("|")})`, "gi"), "<mark>$1</mark>");
 }
 
+/** The server's `status=verified` includes sketch guides (they're stored as verified): a "verified" or
+ * "outdated" filter must not show them (ADR 0015 §7). */
+function sameStatusFilter(summary: TutorialSummary, status: "all" | TutorialStatus | undefined): boolean {
+  return !status || status === "all" || status === "sketch" || summary.status !== "sketch";
+}
+
 /** A stored workflow as a library card. */
 function summaryOf(w: WorkflowPage["items"][number]): TutorialSummary {
   return {
@@ -1328,7 +1347,22 @@ export class MockApiClient implements ApiClient {
   }
 
   async health(): Promise<HealthResponse> {
-    return { status: "ok", version: "mock" };
+    return { status: "ok", version: "mock", guides: true };
+  }
+
+  async createGuide(request: GuideRequest): Promise<Run> {
+    if (!request.brand.trim() || !request.task.trim()) {
+      throw mockError(422, "validation_error", "Brand and task are required");
+    }
+    return {
+      id: "run-guide-mock",
+      plan_id: "plan-guide-mock",
+      plan_revision: 1,
+      kind: "guide",
+      status: "queued",
+      retry_count: 0,
+      created_at: nowTs(),
+    };
   }
 
   async createTask(prompt: string, targetUrl: string): Promise<Task> {

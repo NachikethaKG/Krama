@@ -6,6 +6,7 @@ import { AlertTriangle, BookOpenText, ChevronDown, RotateCcw, SearchX } from "lu
 import { useTranslations } from "next-intl";
 import { PageHero } from "@/components/ui";
 import { type ApiClient, errorMessage, getApiClient } from "@/lib/api";
+import { workflowFreshness } from "@/lib/freshness";
 import type { TargetPlatform, TutorialStatus, TutorialSummary } from "@/types/tutorial";
 import { TutorialCard } from "./TutorialCard";
 import { TutorialSearchFilter } from "./TutorialSearchFilter";
@@ -80,7 +81,7 @@ export function TutorialLibraryView({
               description: undefined,
               taskPrompt: w.title,
               target: (w.target_app === "github" ? "github" : w.target_app === "custom" ? "custom" : "gitea") as TargetPlatform,
-              status: (w.status === "verified" ? "verified" : "outdated") as TutorialStatus,
+              status: workflowFreshness(w),
               stepCount: w.step_count,
               durationMs: w.step_count * 18000,
               createdAt: w.created_at ?? new Date().toISOString(),
@@ -119,6 +120,7 @@ export function TutorialLibraryView({
       outdated: list.filter((t) => t.status === "outdated").length,
       autoUpdated: list.filter((t) => t.status === "auto-updated").length,
       notAutoChecked: list.filter((t) => t.status === "not_auto_checked").length,
+      sketch: list.filter((t) => t.status === "sketch").length,
     };
   }, [tutorials]);
 

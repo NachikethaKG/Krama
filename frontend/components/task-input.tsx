@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import type { Task } from "@krama/contracts-ts";
 import { AlertTriangle, CornerDownLeft, Globe, HelpCircle, Loader2, Sparkles, Terminal, Wrench } from "lucide-react";
 
+import { GuideForm } from "@/components/guide-form";
 import { TargetPicker, type TargetType, useTargetSelection } from "@/components/target-picker";
 import { type ApiClient, errorMessage, getApiClient } from "@/lib/api";
 import { detectSite, type Site, supportedSites } from "@/lib/site-detection";
@@ -33,6 +34,9 @@ const EXAMPLES = ["privateRepo", "addLabel", "newBranch"] as const;
 const EXAMPLE_TONES = ["kr-plan", "kr-run", "kr-verify"];
 
 type Phase = "idle" | "submitting" | "planning" | "clarifying";
+
+/** What the tutorial is for: a website Krama can open, or a device or app it can only sketch (ADR 0015). */
+type Mode = "website" | "device";
 
 export function TaskInput({
   client,
@@ -69,6 +73,9 @@ export function TaskInput({
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const aliveRef = useRef(true);
+  // "A device or app" shows only when the server can draw sketch guides (health.guides).
+  const [guidesOn, setGuidesOn] = useState(false);
+  const [mode, setMode] = useState<Mode>("website");
 
   useEffect(() => {
     aliveRef.current = true;
@@ -76,6 +83,17 @@ export function TaskInput({
       aliveRef.current = false;
     };
   }, []);
+
+  useEffect(() => {
+    let live = true;
+    apiClient
+      .health()
+      .then((h) => live && setGuidesOn(h.guides === true))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [apiClient]);
 
   useEffect(() => {
     if (phase !== "planning") return;
@@ -166,6 +184,26 @@ export function TaskInput({
           {busy ? t("taskInput.statusPlanning") : t("taskInput.statusReady")}
         </span>
       </div>
+      {guidesOn && phase === "idle" && (
+        <div role="tablist" aria-label={t("taskInput.modeLabel")} className="mb-4 flex gap-2" data-testid="task-mode">
+          {(["website", "device"] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="tab"
+              aria-selected={mode === m}
+              data-testid={`task-mode-${m}`}
+              onClick={() => setMode(m)}
+              className={`kr-chip cursor-pointer !px-3.5 !py-1.5 !text-xs ${mode === m ? "kr-verify" : "opacity-70"}`}
+            >
+              {t(`taskInput.mode.${m}`)}
+            </button>
+          ))}
+        </div>
+      )}
+      {guidesOn && mode === "device" ? (
+        <GuideForm client={apiClient} />
+      ) : (
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
           <label
@@ -300,6 +338,7 @@ export function TaskInput({
           </div>
         )}
       </form>
+      )}
 
       {phase === "clarifying" && task && (
         <form onSubmit={handleClarify} data-testid="task-clarify-form" className="mt-4 flex flex-col gap-3">

@@ -24,7 +24,7 @@
 
 | Phase | Method | Path | Body → Response | Notes |
 |---|---|---|---|---|
-| F | GET | `/health` | → `{status, version}` | |
+| F | GET | `/health` | → `{status, version, guides}` | `guides`: sketch guides are on (a Groq key and a real LLM provider, ADR 0015); the UI shows "A device or app" only then |
 | 1 | POST | `/tasks` | `{prompt, target_url}` → `202 Task` | Starts interpretation and planning |
 | 1 | GET | `/tasks/{id}` | → `Task` | Poll until `status` is `planned`, `needs_clarification` or `failed` |
 | 1 | POST | `/tasks/{id}/clarify` | `{answer}` → `202 Task` | When the interpreter asked a question |

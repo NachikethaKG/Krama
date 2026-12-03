@@ -14,3 +14,9 @@ class HealthResponse(BaseModel):
     )
     status: Literal["ok"]
     version: Annotated[str, Field(description="Backend version, e.g. 0.1.0", min_length=1)]
+    guides: Annotated[
+        bool | None,
+        Field(
+            description='Sketch guides are on (ADR 0015): the server has a Groq key. Off: the UI hides "A device or app".'
+        ),
+    ] = False

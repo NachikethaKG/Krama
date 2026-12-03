@@ -191,6 +191,22 @@
     "signInNotYet": "Krama can't see that you're signed in yet.",
     "signedIn": "Signed in",
     "signedInSummary": "Do it for me now acts in your own account on this site.",
-    "backToTutorial": "Back to your tutorial"
+    "backToTutorial": "Back to your tutorial",
+    "sketchReady": "Sketch guide ready",
+    "sketchSummary": "{count, plural, one {# step} other {# steps}} drawn from the maker's help page. The screens are sketches: yours should look roughly like this."
+  },
+  "noSketch": {
+    "title": "Krama couldn't draw a sketch for this",
+    "answer": "What the help page says",
+    "source": "Source:",
+    "why": {
+      "search_failed": "The search for the maker's help page didn't work. Try again in a moment.",
+      "no_official_page": "Krama found no help page on the maker's own website for this.",
+      "page_unreadable": "The maker's help page couldn't be read (it may ask for a check that only a person can pass).",
+      "llm_quota": "The free AI quota is used up for now. Try again later.",
+      "draft_failed": "Krama couldn't turn the help page into steps.",
+      "draft_unusable": "The steps didn't match the help page closely enough to draw them.",
+      "other": "Something went wrong while drawing the guide."
+    }
   }
 }

@@ -11,6 +11,7 @@ import { apiBaseUrl, artifactUrl } from "@/lib/artifacts";
 import { workflowFreshness } from "@/lib/freshness";
 import type { TutorialFreshnessStatus } from "@/types/tutorial";
 import { TutorialLanguageSelect } from "./TutorialLanguageSelect";
+import { SketchNotice } from "./SketchNotice";
 import { TutorialPlayer } from "./TutorialPlayer";
 
 /** How long to wait for a translation being made (#427): 2 s between asks, 2 minutes in all. */
@@ -174,6 +175,7 @@ export function WorkflowTutorial({
               : t("language.partly")}
         </p>
       ) : null}
+      <SketchNotice workflow={loaded.workflow} />
       <TutorialPlayer
         key={translated?.language ?? "en"}
         spec={translated?.spec ?? loaded.spec}
@@ -195,6 +197,8 @@ export function WorkflowTutorial({
 }
 
 /** The stored workflow's status as the player's badge (without it the badge always said "Verified"). */
-export function freshness(workflow: Pick<Workflow, "status" | "current_version_source">): TutorialFreshnessStatus {
+export function freshness(
+  workflow: Pick<Workflow, "status" | "current_version_source" | "kind">,
+): TutorialFreshnessStatus {
   return workflowFreshness(workflow);
 }

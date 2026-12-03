@@ -6,6 +6,7 @@ import type { eventWithTime } from "@rrweb/types";
 import type { TutorialFreshnessStatus } from "@/types/tutorial";
 import { workflowFreshness } from "@/lib/freshness";
 import { TutorialPlayer } from "@/components/player";
+import { SketchNotice } from "@/components/player/SketchNotice";
 import { SAMPLE_RRWEB_EVENTS } from "@/components/replay/sampleSession";
 import { OutdatedSiteBanner, RevokedLinkNotice, SharedPageHeader } from "@/components/share";
 import { giteaTutorialSpecFixture, tutorialSpecFixtures } from "@/lib/fixtures";
@@ -33,6 +34,8 @@ async function loadSharedTutorial(token: string): Promise<{
   status: number;
   /** From the shared Workflow (real mode); undefined for mock fixtures. */
   freshness?: TutorialFreshnessStatus;
+  /** The shared Workflow (real mode): a sketch guide shows its notice (ADR 0015). */
+  workflow?: Workflow;
 }> {
   // Explicitly invalid or revoked test tokens
   if (token === "revoked-token" || token === "invalid-token" || token === "404") {
@@ -108,8 +111,9 @@ async function loadSharedTutorial(token: string): Promise<{
     }
 
     // A real share returns the Workflow: its status decides the badge and the "site changed" banner (D11, #382).
-    const freshness = "steps" in data ? workflowFreshness(data as Workflow) : undefined;
-    return { spec, recording, status: 200, freshness };
+    const workflow = "steps" in data ? (data as Workflow) : undefined;
+    const freshness = workflow ? workflowFreshness(workflow) : undefined;
+    return { spec, recording, status: 200, freshness, workflow };
   } catch {
     return { spec: null, recording: null, status: 503 };
   }
@@ -117,7 +121,7 @@ async function loadSharedTutorial(token: string): Promise<{
 
 export default async function SharePage({ params }: SharePageProps) {
   const { token } = await params;
-  const { spec, recording, status, freshness } = await loadSharedTutorial(token);
+  const { spec, recording, status, freshness, workflow } = await loadSharedTutorial(token);
 
   if (!spec) {
     return (
@@ -144,6 +148,7 @@ export default async function SharePage({ params }: SharePageProps) {
       <SharedPageHeader title={spec.title} status={freshnessStatus} />
       <main className="container mx-auto flex flex-1 flex-col gap-4 p-4 pt-6">
         {freshnessStatus === "outdated" ? <OutdatedSiteBanner /> : null}
+        {workflow ? <SketchNotice workflow={workflow} /> : null}
         <TutorialPlayer readOnly={true} spec={spec} recording={recording} status={freshnessStatus} />
       </main>
     </div>

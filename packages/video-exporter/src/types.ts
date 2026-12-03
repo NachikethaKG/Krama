@@ -28,6 +28,8 @@ export interface VideoExportProps {
   site?: string;
   /** Date string of verification run (e.g. "2026-11-17") */
   verifiedDate?: string;
+  /** A sketch guide (ADR 0015): the cards say "Sketch guide · based on <site>", never "Verified". */
+  sketch?: boolean;
   /** Tutorial language (#429): chapter names and card texts; hi and kn load the bundled Noto fonts. */
   language?: string;
   /** Frames per second (default: 30) */

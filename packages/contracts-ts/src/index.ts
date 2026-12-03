@@ -705,6 +705,10 @@ export interface HealthResponse {
    * Backend version, e.g. 0.1.0
    */
   version: string;
+  /**
+   * Sketch guides are on (ADR 0015): the server has a Groq key. Off: the UI hides "A device or app".
+   */
+  guides?: boolean;
 }
 export interface MetricsSummary {
   generated_at: string;

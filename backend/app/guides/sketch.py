@@ -13,7 +13,9 @@ The pages are served on the reserved origin `https://sketch.krama.invalid` by Pl
 """
 
 from dataclasses import dataclass
+from functools import cache
 from html import escape
+from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import parse_qs, urlsplit
 
@@ -23,6 +25,10 @@ from app.contracts_gen.plan_schema import PlannedStep
 from app.guides.draft import DraftItem, DraftScreen, GuideDraft, item_of
 
 ORIGIN = "https://sketch.krama.invalid"
+# The handwriting font (Patrick Hand, SIL OFL 1.1: fonts/OFL.txt), served on the sketch origin so the screens
+# look the same on every machine. Nothing is fetched from the internet.
+FONT_PATH = "/_font/patrick-hand.ttf"
+FONT_FILE = Path(__file__).parent / "fonts" / "PatrickHand-Regular.ttf"
 VIEWPORT = {"width": 1280, "height": 800}
 NOTE = "Sketch · your screen should look roughly like this"
 
@@ -165,6 +171,9 @@ async def serve(sketch: Sketch, route: Any) -> None:
         await route.abort()
         return
     parts = urlsplit(url)
+    if parts.path == FONT_PATH:
+        await route.fulfill(status=200, content_type="font/ttf", body=_font())
+        return
     html = sketch.page(parts.path, parts.query)
     if html is None:
         await route.fulfill(status=404, content_type="text/plain", body="Not a sketch screen")
@@ -172,12 +181,19 @@ async def serve(sketch: Sketch, route: Any) -> None:
     await route.fulfill(status=200, content_type="text/html; charset=utf-8", body=html)
 
 
-# Hand-drawn look: wobbly corners (two radii per corner), dark pen lines, a handwriting font where the system
-# has one (#532 bundles an OFL one).
+@cache
+def _font() -> bytes:
+    return FONT_FILE.read_bytes()
+
+
+# Hand-drawn look: wobbly corners (two radii per corner), dark pen lines and the bundled handwriting
+# font (#532), with system ones as a fallback.
 CSS = """
+@font-face { font-family: "Krama Hand"; src: url("/_font/patrick-hand.ttf") format("truetype");
+  font-display: block; }
 * { box-sizing: border-box; }
 body { margin: 0; width: 1280px; height: 800px; background: #fdfdfb; color: #222;
-  font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", "Patrick Hand", cursive; overflow: hidden; }
+  font-family: "Krama Hand", "Segoe Print", "Comic Sans MS", "Chalkboard SE", cursive; overflow: hidden; }
 .note { position: absolute; top: 14px; right: 22px; font-size: 15px; color: #8a6d1d; background: #fff6d6;
   border: 1.5px dashed #c9a43a; padding: 4px 10px; border-radius: 8px; transform: rotate(1deg); }
 .wobble { border: 2.5px solid #2b2b2b; border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px; }

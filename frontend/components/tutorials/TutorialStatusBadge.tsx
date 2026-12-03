@@ -108,6 +108,24 @@ export function TutorialStatusBadge({
         </span>
       );
 
+    case "sketch":
+      return (
+        <span
+          data-testid={testId || "tutorial-status-badge"}
+          data-status="sketch"
+          data-tutorial-status="sketch"
+          role="status"
+          aria-label={t("statusBadge.aria", { status: t("statusBadge.sketch") })}
+          title={t("statusBadge.sketchHint")}
+          className={`inline-flex items-center gap-1.5 rounded-full border border-dashed border-violet-300 bg-violet-50 font-semibold text-violet-700 dark:border-violet-700 dark:bg-violet-950/40 dark:text-violet-300 ${sizeClasses} ${className}`}
+        >
+          <svg className="size-3 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4 20h4L19 9l-4-4L4 16v4z" />
+          </svg>
+          <span>{t("statusBadge.sketch")}</span>
+        </span>
+      );
+
     case "not_auto_checked":
       return (
         <span

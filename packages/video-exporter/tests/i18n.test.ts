@@ -57,3 +57,17 @@ describe("video languages (#429)", () => {
     expect(existsSync(path.resolve(here, "../fonts/OFL.txt"))).toBe(true);
   });
 });
+
+describe("sketch guide cards (#532, ADR 0015)", () => {
+  it("say where a sketch comes from in every language, never that it was verified", () => {
+    for (const [lang, words] of Object.entries(STRINGS)) {
+      const line = words.sketchBasedOn("support.google.com");
+      expect(line, lang).toContain("support.google.com");
+      expect(line.startsWith(words.sketchGuide), lang).toBe(true);
+      expect(line, lang).not.toBe(words.verifiedOn("support.google.com"));
+      expect(words.sketchApproximate.length, lang).toBeGreaterThan(0);
+    }
+    expect(videoStrings("en").sketchBasedOn("support.google.com")).toBe("Sketch guide · based on support.google.com");
+    expect(videoStrings("en").sketchBasedOn("x")).not.toMatch(/verified/i);
+  });
+});
