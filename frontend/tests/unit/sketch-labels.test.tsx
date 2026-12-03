@@ -1,8 +1,9 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SketchNotice } from "@/components/player/SketchNotice";
 import { TutorialStatusBadge } from "@/components/tutorials/TutorialStatusBadge";
+import { HttpApiClient } from "@/lib/api";
 import { workflowFreshness } from "@/lib/freshness";
 
 describe("sketch guides are never called verified (#532)", () => {
@@ -56,5 +57,29 @@ describe("sketch guides are never called verified (#532)", () => {
       <SketchNotice workflow={{ kind: "verified", confidence_level: null, sources: [], created_at: null }} />,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("library filters (#532)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const page = {
+    items: [
+      { id: "w1", title: "Create a repo", status: "verified", step_count: 3, kind: "verified" },
+      { id: "w2", title: "Turn on hotspot", status: "verified", step_count: 4, kind: "sketch" },
+    ],
+    total: 2,
+  };
+
+  it("keeps sketch guides out of the verified filter and shows them under all", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(page))));
+    const client = new HttpApiClient("http://api");
+
+    expect((await client.getTutorials({ status: "verified" })).map((s) => s.id)).toEqual(["w1"]);
+    const all = await client.getTutorials({ status: "all" });
+    expect(all.map((s) => [s.id, s.status])).toEqual([
+      ["w1", "verified"],
+      ["w2", "sketch"],
+    ]);
   });
 });

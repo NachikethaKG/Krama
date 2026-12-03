@@ -815,11 +815,13 @@ export class HttpApiClient implements ApiClient {
     const params = new URLSearchParams({ q: query, limit: String(options?.limit ?? 30) });
     if (options?.status === "verified" || options?.status === "outdated") params.set("status", options.status);
     const page = await this.request<WorkflowPage>(`/workflows?${params.toString()}`);
-    return page.items.map((w) => ({
-      ...summaryOf(w),
-      snippet: w.match?.snippet ?? undefined,
-      matchStep: w.match?.step_seq ?? null,
-    }));
+    return page.items
+      .map((w) => ({
+        ...summaryOf(w),
+        snippet: w.match?.snippet ?? undefined,
+        matchStep: w.match?.step_seq ?? null,
+      }))
+      .filter((s) => sameStatusFilter(s, options?.status));
   }
 
   async getTutorials(options?: { limit?: number; status?: "all" | TutorialStatus }): Promise<TutorialSummary[]> {
@@ -829,7 +831,7 @@ export class HttpApiClient implements ApiClient {
         ? options.status
         : "all";
     const workflowsPage = await this.getWorkflows(options?.limit ?? 100, workflowStatus);
-    return workflowsPage.items.map(summaryOf);
+    return workflowsPage.items.map(summaryOf).filter((s) => sameStatusFilter(s, options?.status));
   }
 
   /** Run → plan → task.prompt, cached per plan (the run list shows the real prompt). */
@@ -1263,6 +1265,12 @@ function markWords(text: string, words: string[]): string {
   if (!words.length) return text;
   const escaped = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   return text.replace(new RegExp(`(${escaped.join("|")})`, "gi"), "<mark>$1</mark>");
+}
+
+/** The server's `status=verified` includes sketch guides (they're stored as verified): a "verified" or
+ * "outdated" filter must not show them (ADR 0015 §7). */
+function sameStatusFilter(summary: TutorialSummary, status: "all" | TutorialStatus | undefined): boolean {
+  return !status || status === "all" || status === "sketch" || summary.status !== "sketch";
 }
 
 /** A stored workflow as a library card. */
