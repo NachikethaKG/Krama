@@ -6,6 +6,7 @@ import type {
   ExportErrorCode,
   ExportPreset,
   ExportStatus,
+  GuideRequest,
   HealthResponse,
   LoginRequest,
   MetricsSummary,
@@ -96,6 +97,7 @@ export type {
   ExportErrorCode,
   ExportPreset,
   ExportStatus,
+  GuideRequest,
   HealthResponse,
   LoginRequest,
   MetricsSummary,
@@ -321,6 +323,11 @@ export interface ApiClient {
   health(): Promise<HealthResponse>;
   /** POST /tasks → 202 Task (status `planning`). */
   createTask(prompt: string, targetUrl: string): Promise<Task>;
+  /**
+   * POST /guides → 202 Run (kind guide): a sketch guide for a device or app (ADR 0015). 422
+   * `details.reason = "sensitive_site"`, 503 `llm_unavailable` when sketch guides are off (`health.guides`).
+   */
+  createGuide(request: GuideRequest): Promise<Run>;
   /** GET /tasks/{id}. Poll until `planned`, `needs_clarification` or `failed`. */
   getTask(taskId: string): Promise<Task>;
   /** POST /tasks/{id}/clarify → 202 Task (planning again). */
@@ -701,6 +708,10 @@ export class HttpApiClient implements ApiClient {
 
   createTask(prompt: string, targetUrl: string): Promise<Task> {
     return this.request<Task>("/tasks", this.json("POST", { prompt, target_url: targetUrl }));
+  }
+
+  createGuide(request: GuideRequest): Promise<Run> {
+    return this.request<Run>("/guides", this.json("POST", request));
   }
 
   getTask(taskId: string): Promise<Task> {
@@ -1328,7 +1339,22 @@ export class MockApiClient implements ApiClient {
   }
 
   async health(): Promise<HealthResponse> {
-    return { status: "ok", version: "mock" };
+    return { status: "ok", version: "mock", guides: true };
+  }
+
+  async createGuide(request: GuideRequest): Promise<Run> {
+    if (!request.brand.trim() || !request.task.trim()) {
+      throw mockError(422, "validation_error", "Brand and task are required");
+    }
+    return {
+      id: "run-guide-mock",
+      plan_id: "plan-guide-mock",
+      plan_revision: 1,
+      kind: "guide",
+      status: "queued",
+      retry_count: 0,
+      created_at: nowTs(),
+    };
   }
 
   async createTask(prompt: string, targetUrl: string): Promise<Task> {
