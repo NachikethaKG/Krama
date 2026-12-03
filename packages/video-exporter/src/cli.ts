@@ -90,12 +90,15 @@ async function main() {
   }
 
   let spec: TutorialSpec;
+  // A sketch guide (ADR 0015) is never called verified in the cards.
+  let sketch = args.sketch === "true" || args.sketch === "1";
   if (specPath) {
     const specContent = await fs.readFile(path.resolve(specPath), "utf-8");
     spec = JSON.parse(specContent);
   } else {
     const workflowContent = await fs.readFile(path.resolve(workflowPath!), "utf-8");
     const workflow = JSON.parse(workflowContent);
+    if (workflow.kind && workflow.kind !== "verified") sketch = true;
     const scenes = args.scenes
       ? (JSON.parse(await fs.readFile(path.resolve(args.scenes), "utf-8")) as SceneTimings)
       : scenesFromManifest(workflow, manifest);
@@ -149,6 +152,7 @@ async function main() {
     screenshots,
     site,
     verifiedDate,
+    sketch,
     language,
     concurrency,
     vttPath: vttPath ? path.resolve(vttPath) : undefined,

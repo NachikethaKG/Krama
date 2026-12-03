@@ -8,6 +8,8 @@ export interface OutroCardProps {
   verifiedDate?: string;
   preset: VideoPreset;
   language?: string;
+  /** A sketch guide (ADR 0015): "Sketch guide · based on <site>", never "Verified on". */
+  sketch?: boolean;
 }
 
 export const OutroCard: React.FC<OutroCardProps> = ({
@@ -15,6 +17,7 @@ export const OutroCard: React.FC<OutroCardProps> = ({
   verifiedDate = "2026-11-17",
   preset,
   language,
+  sketch = false,
 }) => {
   const words = videoStrings(language);
   const frame = useCurrentFrame();
@@ -66,7 +69,7 @@ export const OutroCard: React.FC<OutroCardProps> = ({
           boxShadow: "0 0 40px rgba(16, 185, 129, 0.35)",
         }}
       >
-        ✓
+        {sketch ? "✎" : "✓"}
       </div>
 
       {/* Verified Notice (Decision D9) */}
@@ -79,8 +82,16 @@ export const OutroCard: React.FC<OutroCardProps> = ({
           color: "#ffffff",
         }}
       >
-        {words.verifiedOn(site)}
+        {sketch ? words.sketchBasedOn(site) : words.verifiedOn(site)}
       </h2>
+      {sketch && (
+        <p
+          data-testid="outro-sketch-note"
+          style={{ marginTop: 12, fontSize: isPortrait ? 22 : 24, color: "#c4b5fd", maxWidth: 1100 }}
+        >
+          {words.sketchApproximate}
+        </p>
+      )}
 
       <p
         data-testid="outro-date"

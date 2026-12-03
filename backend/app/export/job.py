@@ -139,8 +139,11 @@ async def render_export(
             if s.start_ms is not None and s.end_ms is not None
         }
         scenes = plan_scenes(manifest, actions)
-        # Outro (D9): "Verified on <site>, <date of the version's run>".
+        # Outro (D9): "Verified on <site>, <date of the version's run>". A sketch guide (ADR 0015) says
+        # "Sketch guide · based on <source host>": its target_url is the drawn screens' origin, not a site.
         site = urlparse(str(workflow.target_url or "")).hostname or workflow.target_app or "git.local"
+        if workflow.kind != "verified" and workflow.sources:
+            site = urlparse(str(workflow.sources[0].url)).hostname or site
         when = workflow.updated_at or workflow.created_at
         verified = when.date().isoformat() if when else None
         try:

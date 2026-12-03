@@ -11,6 +11,13 @@ export interface VideoStrings {
   done: string;
   step: (n: number) => string;
   verifiedOn: (site: string) => string;
+  /** Intro badge of a verified tutorial. */
+  verifiedTutorial: string;
+  /** A sketch guide (ADR 0015): never "verified". */
+  sketchGuide: string;
+  /** "Sketch guide · based on <source>". */
+  sketchBasedOn: (source: string) => string;
+  sketchApproximate: string;
   madeWith: string;
   /** Attribution a CC BY voice needs (L7): shown in the outro. */
   voiceCredit?: string;
@@ -22,6 +29,10 @@ export const STRINGS: Record<VideoLanguage, VideoStrings> = {
     done: "Done",
     step: (n) => `Step ${n}`,
     verifiedOn: (site) => `Verified on ${site}`,
+    verifiedTutorial: "Verified Tutorial",
+    sketchGuide: "Sketch guide",
+    sketchBasedOn: (source) => `Sketch guide · based on ${source}`,
+    sketchApproximate: "The screens are sketches: yours may look a little different.",
     madeWith: "Made with Krama",
   },
   hi: {
@@ -29,6 +40,10 @@ export const STRINGS: Record<VideoLanguage, VideoStrings> = {
     done: "पूरा हुआ",
     step: (n) => `चरण ${n}`,
     verifiedOn: (site) => `${site} पर सत्यापित`,
+    verifiedTutorial: "सत्यापित ट्यूटोरियल",
+    sketchGuide: "स्केच गाइड",
+    sketchBasedOn: (source) => `स्केच गाइड · आधारित: ${source}`,
+    sketchApproximate: "स्क्रीन स्केच हैं: आपकी स्क्रीन थोड़ी अलग दिख सकती है।",
     madeWith: "Krama से बनाया गया",
   },
   kn: {
@@ -36,6 +51,10 @@ export const STRINGS: Record<VideoLanguage, VideoStrings> = {
     done: "ಮುಗಿದಿದೆ",
     step: (n) => `ಹಂತ ${n}`,
     verifiedOn: (site) => `${site} ನಲ್ಲಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ`,
+    verifiedTutorial: "ಪರಿಶೀಲಿಸಿದ ಟ್ಯುಟೋರಿಯಲ್",
+    sketchGuide: "ಸ್ಕೆಚ್ ಮಾರ್ಗದರ್ಶಿ",
+    sketchBasedOn: (source) => `ಸ್ಕೆಚ್ ಮಾರ್ಗದರ್ಶಿ · ಆಧಾರ: ${source}`,
+    sketchApproximate: "ಪರದೆಗಳು ಸ್ಕೆಚ್‌ಗಳು: ನಿಮ್ಮ ಪರದೆ ಸ್ವಲ್ಪ ಬೇರೆಯಾಗಿ ಕಾಣಬಹುದು.",
     madeWith: "Krama ದಿಂದ ಮಾಡಲಾಗಿದೆ",
   },
   de: {
@@ -43,6 +62,10 @@ export const STRINGS: Record<VideoLanguage, VideoStrings> = {
     done: "Fertig",
     step: (n) => `Schritt ${n}`,
     verifiedOn: (site) => `Geprüft auf ${site}`,
+    verifiedTutorial: "Geprüfte Anleitung",
+    sketchGuide: "Skizzen-Anleitung",
+    sketchBasedOn: (source) => `Skizzen-Anleitung · nach ${source}`,
+    sketchApproximate: "Die Bildschirme sind Skizzen: Ihrer kann etwas anders aussehen.",
     madeWith: "Erstellt mit Krama",
   },
   es: {
@@ -50,6 +73,10 @@ export const STRINGS: Record<VideoLanguage, VideoStrings> = {
     done: "Listo",
     step: (n) => `Paso ${n}`,
     verifiedOn: (site) => `Verificado en ${site}`,
+    verifiedTutorial: "Tutorial verificado",
+    sketchGuide: "Guía en boceto",
+    sketchBasedOn: (source) => `Guía en boceto · según ${source}`,
+    sketchApproximate: "Las pantallas son bocetos: la suya puede verse algo distinta.",
     madeWith: "Hecho con Krama",
   },
   fr: {
@@ -57,6 +84,10 @@ export const STRINGS: Record<VideoLanguage, VideoStrings> = {
     done: "Terminé",
     step: (n) => `Étape ${n}`,
     verifiedOn: (site) => `Vérifié sur ${site}`,
+    verifiedTutorial: "Tutoriel vérifié",
+    sketchGuide: "Guide en croquis",
+    sketchBasedOn: (source) => `Guide en croquis · d'après ${source}`,
+    sketchApproximate: "Les écrans sont des croquis : le vôtre peut être un peu différent.",
     madeWith: "Réalisé avec Krama",
     voiceCredit: "Voix : siwis (CC BY 4.0)",
   },

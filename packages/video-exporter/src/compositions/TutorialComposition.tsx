@@ -29,6 +29,7 @@ export const TutorialComposition: React.FC<VideoExportProps> = ({
   audioUrls = {},
   site = "git.local",
   verifiedDate = "2026-11-17",
+  sketch = false,
   introDurationFrames = 60,
   outroDurationFrames = 60,
   language,
@@ -50,7 +51,7 @@ export const TutorialComposition: React.FC<VideoExportProps> = ({
     >
       {/* 1. Intro Card (2 seconds = 60 frames) */}
       <Sequence from={currentFrameOffset} durationInFrames={introDurationFrames}>
-        <IntroCard title={spec.title} site={site} preset={preset} />
+        <IntroCard title={spec.title} site={site} preset={preset} sketch={sketch} language={language} />
       </Sequence>
       {(() => {
         currentFrameOffset += introDurationFrames;
@@ -86,7 +87,13 @@ export const TutorialComposition: React.FC<VideoExportProps> = ({
 
       {/* 3. Outro Card (2 seconds = 60 frames) */}
       <Sequence from={currentFrameOffset} durationInFrames={outroDurationFrames}>
-        <OutroCard site={site} verifiedDate={verifiedDate} preset={preset} language={language} />
+        <OutroCard
+          site={site}
+          verifiedDate={verifiedDate}
+          preset={preset}
+          language={language}
+          sketch={sketch}
+        />
       </Sequence>
     </div>
   );

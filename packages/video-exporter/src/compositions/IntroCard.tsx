@@ -1,5 +1,5 @@
 import React from "react";
-import { TEXT_FONT } from "../i18n.js";
+import { TEXT_FONT, videoStrings } from "../i18n.js";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { VideoPreset } from "../types.js";
 
@@ -7,9 +7,13 @@ export interface IntroCardProps {
   title: string;
   site?: string;
   preset: VideoPreset;
+  /** A sketch guide (ADR 0015): a sketch badge, never the verified one. */
+  sketch?: boolean;
+  language?: string;
 }
 
-export const IntroCard: React.FC<IntroCardProps> = ({ title, site = "git.local", preset }) => {
+export const IntroCard: React.FC<IntroCardProps> = ({ title, site = "git.local", preset, sketch = false, language }) => {
+  const words = videoStrings(language);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -45,28 +49,28 @@ export const IntroCard: React.FC<IntroCardProps> = ({ title, site = "git.local",
         boxSizing: "border-box",
       }}
     >
-      {/* Verified Badge */}
+      {/* Verified badge, or the sketch badge (ADR 0015) */}
       <div
-        data-testid="intro-verified-badge"
+        data-testid={sketch ? "intro-sketch-badge" : "intro-verified-badge"}
         style={{
           display: "inline-flex",
           alignItems: "center",
           gap: 8,
           padding: isPortrait ? "8px 18px" : "10px 24px",
           borderRadius: 999,
-          border: "1px solid rgba(16, 185, 129, 0.4)",
-          backgroundColor: "rgba(16, 185, 129, 0.15)",
-          color: "#34d399",
+          border: sketch ? "1px dashed rgba(167, 139, 250, 0.6)" : "1px solid rgba(16, 185, 129, 0.4)",
+          backgroundColor: sketch ? "rgba(139, 92, 246, 0.15)" : "rgba(16, 185, 129, 0.15)",
+          color: sketch ? "#c4b5fd" : "#34d399",
           fontSize: isPortrait ? 18 : 20,
           fontWeight: 700,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           marginBottom: isPortrait ? 32 : 36,
-          boxShadow: "0 0 24px rgba(16, 185, 129, 0.25)",
+          boxShadow: sketch ? "none" : "0 0 24px rgba(16, 185, 129, 0.25)",
         }}
       >
-        <span>✓</span>
-        <span>Verified Tutorial</span>
+        <span>{sketch ? "✎" : "✓"}</span>
+        <span>{sketch ? words.sketchBasedOn(site) : words.verifiedTutorial}</span>
       </div>
 
       {/* Main Title */}
