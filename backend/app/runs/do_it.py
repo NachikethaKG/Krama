@@ -17,10 +17,12 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.contracts_gen.workflow_schema import WorkflowInputList
 from app.db import PlanRow, RunRow, WorkflowRow, WorkflowVersionRow
 from app.runs.inputs import DoItRefusedError, check_eligible, do_it_steps, find_inputs
-from app.runs.reverify import plan_risk
+from app.runs.reverify import SKETCH_REFUSAL, plan_risk
 
 
 async def _eligible(s: AsyncSession, workflow: WorkflowRow) -> None:
+    if workflow.kind != "verified":  # ADR 0015: Krama never ran it on the real site
+        raise DoItRefusedError("sketch_guide", SKETCH_REFUSAL + " for you")
     pending = await s.scalar(
         select(WorkflowVersionRow.id)
         .where(WorkflowVersionRow.workflow_id == workflow.id, WorkflowVersionRow.status == "pending_review")

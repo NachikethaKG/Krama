@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml  # type: ignore[import-untyped]
 
-from app.policy.sites import refusal, sensitive_site
+from app.policy.sites import guide_refusal, refusal, sensitive_guide, sensitive_site
 
 
 @pytest.mark.parametrize(
@@ -53,3 +53,37 @@ def test_no_exit_gate_site_is_refused() -> None:
     targets = [t["target"] for t in yaml.safe_load(gate.read_text(encoding="utf-8"))["tasks"]]
     assert len(targets) == 24
     assert [t for t in targets if refusal(t)] == []
+
+
+@pytest.mark.parametrize(
+    ("texts", "kind"),
+    [
+        (("Google", "Pay a friend with Google Pay"), "payments"),
+        (("PayPal", "Send money"), "payments"),
+        (("Chase", "Turn on alerts"), "banking"),
+        (("HDFC", "Set up netbanking"), "banking"),
+        (("Samsung", "Sync my Samsung Health data"), "health"),
+        (("Apple", "Share health records with my doctor"), "health"),
+        (("DigiLocker", "Download my Aadhaar"), "government identity"),
+        (("Microsoft", "File my taxes"), "government identity"),
+    ],
+)
+def test_sensitive_guides_are_refused(texts: tuple[str, ...], kind: str) -> None:
+    assert sensitive_guide(*texts) == kind
+    assert guide_refusal(*texts) is not None
+
+
+@pytest.mark.parametrize(
+    "texts",
+    [
+        ("Samsung", "QN90B 2022", "Connect to Wi-Fi"),
+        ("Apple", "iPhone 15", "Check battery health"),
+        ("Google", None, "Transfer photos to my computer"),
+        ("Android", None, "Format the SD card"),
+        ("Netflix", None, "Login to Netflix on my TV"),
+        ("Microsoft", "Windows 11", "Change the default printer"),
+    ],
+)
+def test_everyday_device_tasks_are_not_refused(texts: tuple[str | None, ...]) -> None:
+    assert sensitive_guide(*texts) is None
+    assert guide_refusal(*texts) is None

@@ -4,7 +4,7 @@ export const commonSchema = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "common.schema.json",
   "title": "Common",
-  "$comment": "v1.4. Building blocks shared by plan, step, workflow, event and tutorial-spec schemas. See contracts/README.md for the schema rules.",
+  "$comment": "v1.5. Building blocks shared by plan, step, workflow, event and tutorial-spec schemas. See contracts/README.md for the schema rules.",
   "$defs": {
     "Language": {
       "title": "Language",
@@ -25,6 +25,42 @@ export const commonSchema = {
         "krama",
         "human"
       ]
+    },
+    "WorkflowKind": {
+      "title": "WorkflowKind",
+      "description": "verified: Krama did the task on the real site and checked every step. sketch: drawn screens from an official guide, never verified (ADR 0015). hybrid: real steps up to a sign-in wall, then sketch screens.",
+      "enum": [
+        "verified",
+        "sketch",
+        "hybrid"
+      ]
+    },
+    "ConfidenceLevel": {
+      "title": "ConfidenceLevel",
+      "description": "How sure a sketch guide is, set by code (ADR 0015). high: the maker's official page names the user's model, year or version (or a web app's own current help). medium: official, but it names none of them.",
+      "enum": [
+        "high",
+        "medium"
+      ]
+    },
+    "GuideSource": {
+      "title": "GuideSource",
+      "description": "A page a sketch guide's steps come from, cited in the tutorial.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "title"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
     },
     "TakeoverEndReason": {
       "title": "TakeoverEndReason",
@@ -302,7 +338,7 @@ export const stepSchema = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "step.schema.json",
   "title": "Step",
-  "$comment": "v1.4. One executed and verified step of a Verified Workflow (docs/phases/README.md §3.1, docs/database-schema.md).",
+  "$comment": "v1.5. One executed and verified step of a Verified Workflow (docs/phases/README.md §3.1, docs/database-schema.md).",
   "type": "object",
   "required": [
     "id",
@@ -379,6 +415,11 @@ export const stepSchema = {
       "$ref": "common.schema.json#/$defs/PerformedBy",
       "default": "krama",
       "description": "human: the run's owner did this step in a takeover; its confidence is capped and the tutorial shows it as a do-it-yourself step (ADR 0008)."
+    },
+    "sketch": {
+      "type": "boolean",
+      "default": false,
+      "description": "The step ran on a drawn sketch screen, not the real site or device (ADR 0015)."
     },
     "screenshot_path": {
       "type": [
@@ -579,7 +620,7 @@ export const workflowSchema = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "workflow.schema.json",
   "title": "Workflow",
-  "$comment": "v1.6. The verified workflow, the core object of Krama (docs/phases/README.md §3.1, docs/database-schema.md).",
+  "$comment": "v1.7. The verified workflow, the core object of Krama (docs/phases/README.md §3.1, docs/database-schema.md).",
   "type": "object",
   "required": [
     "id",
@@ -669,6 +710,30 @@ export const workflowSchema = {
     },
     "status": {
       "$ref": "#/$defs/WorkflowStatus"
+    },
+    "kind": {
+      "$ref": "common.schema.json#/$defs/WorkflowKind",
+      "default": "verified",
+      "description": "sketch and hybrid guides are never verified: no verified badge, no reverify, do-it, drift check or self-heal (ADR 0015)."
+    },
+    "confidence_level": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/ConfidenceLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Sketch and hybrid guides only, set by code from the source (ADR 0015). Null for verified workflows."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/GuideSource"
+      },
+      "default": [],
+      "description": "Sketch and hybrid guides: the official pages the steps come from. Empty for verified workflows."
     },
     "confidence": {
       "type": [
@@ -876,6 +941,20 @@ export const workflowSchema = {
         "step_count": {
           "type": "integer",
           "minimum": 0
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/WorkflowKind",
+          "default": "verified"
+        },
+        "confidence_level": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/ConfidenceLevel"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "confidence": {
           "type": [

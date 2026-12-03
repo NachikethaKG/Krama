@@ -38,6 +38,10 @@ from app.contracts_gen.events_schema import PauseReason
 from app.contracts_gen.plan_schema import PlannedStep
 from app.db import WorkflowStepRow
 from app.db.base import literal_values
+from app.guides.maker import GuideMaker, NoSketch
+from app.guides.sketch import ORIGIN as SKETCH_ORIGIN
+from app.guides.sketch import plan_steps as sketch_plan
+from app.guides.sketch import serve as serve_sketch
 from app.llm import LLMError, LLMRateLimitedError
 from app.planner.instructions import tutorial_text
 from app.planner.planner import Planner, PlannerError, PlanRequest
@@ -150,6 +154,8 @@ class RunEnvironment:
     max_no_progress: int = 3
     """Step mode: decisions in a row whose action changed nothing visible; then the run pauses
     (`no_progress`)."""
+    guides: GuideMaker | None = None
+    """Sketch guides (ADR 0015): search, read, draft and draw. None (no GROQ_API_KEY): guide runs fail."""
 
 
 HUMAN_CAP = 0.7
@@ -363,6 +369,9 @@ class InProcessExecutor:
         job = await self._store.load(run_id)
         if job.status is not RunStatus.QUEUED:
             return  # cancelled while waiting for a slot, or submitted twice
+        if job.kind == "guide":
+            await self._guide(job)
+            return
         # Step mode has no steps yet: the outline items stand for them (contracts 1.21).
         total = len(job.outline) if job.mode == "steps" else len(job.steps)
         started = {"plan_id": str(job.plan_id), "total_steps": max(total, 1)}
@@ -577,8 +586,9 @@ class InProcessExecutor:
             move, why = budget.after_failure(step, out)
             if move == "retry":
                 continue  # same step again; budget.retry_count already counts it
-            if job.kind == "do_it":
-                # The user's real change: no replan, no "try once more", never the whole run again (P7).
+            if job.kind in ("do_it", "guide"):
+                # The user's real change: no replan, no "try once more", never the whole run again (P7). A
+                # guide's steps were drawn for its own screens: a failure is a bug in the drawing.
                 await self._fail_reverify(job, step, out)
                 return None
             if job.kind == "reverify":
@@ -850,7 +860,7 @@ class InProcessExecutor:
             verify_interval_s=self._env.verify_interval_s,
             before=before,
             focus_shot=lambda: self._focus_shot(job, seq, page),
-            vision=job.kind != "do_it",
+            vision=job.kind not in ("do_it", "guide"),
         )
         shot = self._artifact_url(out.observed.screenshot_path)
         bbox = list(out.result.bbox) if out.result.bbox else None
@@ -987,6 +997,87 @@ class InProcessExecutor:
             return None
         return verdict.missing or "part of the task"
 
+    async def _guide(self, job: RunJob) -> None:
+        """A sketch-guide run (ADR 0015): make the guide (search, read, draft, draw), then record its steps on
+        the drawn screens like a reverify: no LLM call, exact role and name, every request but the sketch
+        origin's blocked. The guide is made while the run is queued, so run.started has its steps. No sketch:
+        the run fails with the text answer (reason `no_sketch`)."""
+        env, store = self._env, self._store
+        t0 = time.perf_counter()
+        if env.guides is None:
+            await store.fail(
+                job.run_id, from_=RunStatus.QUEUED, message="Sketch guides need GROQ_API_KEY on the server",
+                reason="guides_unavailable",
+            )  # fmt: skip
+            return
+        request = await store.guide_request(job.run_id)
+        made = await env.guides.make(request)
+        if isinstance(made, NoSketch):
+            source = made.source.as_json() if made.source else None
+            await store.save_guide(
+                job.run_id, source=source, answer=made.answer, llm_calls=made.llm_calls,
+                draft=made.draft.model_dump(mode="json") if made.draft else None,
+            )  # fmt: skip
+            await store.fail(
+                job.run_id, from_=RunStatus.QUEUED, message=made.answer, reason="no_sketch", why=made.reason,
+                answer=made.answer, sources=[source] if source else [], problems=made.problems,
+            )  # fmt: skip
+            return
+        sketch = made.sketch
+        steps = sketch_plan(sketch.draft)
+        await store.save_guide(
+            job.run_id, source=made.source.as_json(), confidence_level=made.confidence_level,
+            draft=sketch.draft.model_dump(mode="json"), screens=sketch.pages(), llm_calls=made.llm_calls,
+        )  # fmt: skip
+        await store.set_plan_steps(job.plan_id, steps, title=sketch.draft.title)
+        job = replace(job, steps=steps, title=sketch.draft.title, target_url=SKETCH_ORIGIN + "/")
+        started = {"plan_id": str(job.plan_id), "total_steps": len(steps)}
+        if not await store.transition(
+            job.run_id, RunStatus.RUNNING, started, from_=RunStatus.QUEUED, started_at=datetime.now(UTC)
+        ):
+            return  # cancelled while the guide was being made
+        config = replace(env.session_config(job), storage_state=None)
+
+        async def route(r: Any) -> None:
+            await serve_sketch(sketch, r)
+
+        async with PlaywrightSession(config) as session:
+            page = session.page
+            await session.context.route("**/*", route)  # nothing leaves the browser but the sketch's pages
+            executor = ActionExecutor(page, vision=None, exact=True)
+            try:
+                await page.goto(SKETCH_ORIGIN + sketch.start_path)
+            except PlaywrightError:
+                await store.fail(
+                    job.run_id, from_=RunStatus.RUNNING, message="Couldn't open the sketch", reason="crash"
+                )
+                return
+            observer = env.observer_for(job.run_id)
+            await observer.start_recording(page)
+            try:
+                rows = await self._steps(job, executor, observer, page, env.verify_timeout_s)
+            finally:
+                recording = await observer.stop_recording()
+        if rows is None:
+            return
+        for row in rows:
+            row.sketch = True
+        self._to_recording_offsets(rows, recording.path)
+        await store.complete(
+            job,
+            rows,
+            confidence=min((r.verification["confidence"] for r in rows), default=1.0),
+            recording_path=self._artifact_key(recording.path),
+            viewport=_viewport(config),
+            duration_ms=round((time.perf_counter() - t0) * 1000),
+            workflow_fields={
+                "kind": "sketch",
+                "confidence_level": made.confidence_level,
+                "sources": [made.source.as_json()],
+                "target_app": request.brand,
+            },
+        )
+
     async def _sign_in(self, job: RunJob, target: TargetSetup) -> None:
         """A sign-in run (ADR 0007): the site's sign-in page in a fresh browser, paused for the owner to sign
         in by hand in a takeover. Each hand-back, Krama asks the site who is signed in; once someone is, it
@@ -1076,8 +1167,12 @@ class InProcessExecutor:
         return self._env.policy.mask(state).aria_excerpt
 
     async def _allowed(self, job: RunJob, step: PlannedStep, before: ObservedState, page: Page) -> bool:
-        """Ask the policy before acting (AGENTS.md §4). True to go ahead; False if the run stopped."""
+        """Ask the policy before acting (AGENTS.md §4). True to go ahead; False if the run stopped. A guide
+        acts only on its own sketch screens: nothing real can change, so nothing is asked (its risky steps
+        are marked in the tutorial instead, ADR 0015 §8)."""
         decision = PolicyDecision(verdict="allow")
+        if job.kind == "guide":
+            return True
         if self._env.policy is not None:
             state = PageState(url=before.url, title=before.title, aria_excerpt=before.aria_excerpt)
             decision = await self._env.policy.check_action(step_ref(step), state)
@@ -1154,7 +1249,7 @@ class InProcessExecutor:
             reason, what = "action_failed", f"its action failed ({error.code})"
         else:
             reason, what = "state_mismatch", "it ran, but the expected state didn't hold"
-        lead = "failed" if job.kind == "do_it" else "no longer works"
+        lead = "failed" if job.kind in ("do_it", "guide") else "no longer works"
         await self._store.fail(
             job.run_id, from_=RunStatus.RUNNING, message=f"Step {step.seq} {lead}: {what}",
             reason=reason, step_seq=step.seq, **failure_details(step, out, heal),
@@ -1301,8 +1396,8 @@ class InProcessExecutor:
     def _step_text(job: RunJob, step: PlannedStep, out: StepOutcome, *, sensitive: bool) -> str:
         """The tutorial text: rewritten from what ran, unless a human edited the plan (their words win). Never
         with the recording account's name in a path (#482)."""
-        if job.plan_revision > 1:
-            return step.instruction_text
+        if job.plan_revision > 1 or job.kind == "guide":
+            return step.instruction_text  # a guide's words are for the user's own device ("Tap", "Press")
         rewritten = tutorial_text(
             step.action,
             step.target,

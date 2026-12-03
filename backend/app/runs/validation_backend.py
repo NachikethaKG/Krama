@@ -40,7 +40,11 @@ class RunValidationBackend:
     async def candidates(self) -> list[WorkflowCandidate]:
         async with self._sessions() as s:
             workflows = (
-                await s.scalars(select(WorkflowRow).where(WorkflowRow.target_app.in_(REPLAYABLE_APPS)))
+                await s.scalars(
+                    select(WorkflowRow).where(
+                        WorkflowRow.target_app.in_(REPLAYABLE_APPS), WorkflowRow.kind == "verified"
+                    )
+                )
             ).all()
             out = []
             for w in workflows:

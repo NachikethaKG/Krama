@@ -95,6 +95,10 @@ class Step(BaseModel):
             description="human: the run's owner did this step in a takeover; its confidence is capped and the tutorial shows it as a do-it-yourself step (ADR 0008)."
         ),
     ] = "krama"
+    sketch: Annotated[
+        bool | None,
+        Field(description="The step ran on a drawn sketch screen, not the real site or device (ADR 0015)."),
+    ] = False
     screenshot_path: str | None = None
     timing: StepTiming | None = None
     start_ms: Annotated[int | None, Field(ge=0)] = None

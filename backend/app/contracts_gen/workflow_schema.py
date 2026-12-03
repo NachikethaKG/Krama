@@ -268,6 +268,25 @@ class Workflow(BaseModel):
     target_app: Annotated[str | None, Field(description="Application name, e.g. gitea, github.")] = None
     target_url: AnyUrl | None = None
     status: WorkflowStatus
+    kind: Annotated[
+        common_schema.WorkflowKind | None,
+        Field(
+            description="sketch and hybrid guides are never verified: no verified badge, no reverify, do-it, drift check or self-heal (ADR 0015)."
+        ),
+    ] = "verified"
+    confidence_level: Annotated[
+        common_schema.ConfidenceLevel | None,
+        Field(
+            description="Sketch and hybrid guides only, set by code from the source (ADR 0015). Null for verified workflows."
+        ),
+    ] = None
+    sources: Annotated[
+        list[common_schema.GuideSource] | None,
+        Field(
+            description="Sketch and hybrid guides: the official pages the steps come from. Empty for verified workflows.",
+            validate_default=True,
+        ),
+    ] = []
     confidence: Annotated[
         float | None, Field(description="Overall verification confidence score.", ge=0.0, le=1.0)
     ] = None
@@ -300,6 +319,8 @@ class WorkflowSummary(BaseModel):
     ] = None
     target_app: str | None = None
     step_count: Annotated[int, Field(ge=0)]
+    kind: common_schema.WorkflowKind | None = "verified"
+    confidence_level: common_schema.ConfidenceLevel | None = None
     confidence: Annotated[float | None, Field(ge=0.0, le=1.0)] = None
     created_at: AwareDatetime | None = None
     last_validated_at: Annotated[
