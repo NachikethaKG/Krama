@@ -94,9 +94,14 @@ class ActionExecutor:
     policy layer before they reach `execute`.
     """
 
-    def __init__(self, page: Page, vision: VisionLocator | None = None, *, settle_ms: int = 0) -> None:
+    def __init__(
+        self, page: Page, vision: VisionLocator | None = None, *, settle_ms: int = 0, exact: bool = False
+    ) -> None:
         self._page = page
         self._vision = vision
+        self._exact = exact
+        """Find a target only by its exact role and name (sketch guides, ADR 0015): the page was drawn from
+        the steps, so a looser match could only find the wrong element."""
         self._settle_ms = settle_ms
         """Wait after a navigate: on GitHub a button clicked before the page's scripts have loaded does
         nothing ("New label" opened no dialog, #89)."""
@@ -227,6 +232,10 @@ class ActionExecutor:
     def _strategies(self, target: Target) -> list[tuple[LocatorStrategy, Locator]]:
         page, name = self._page, target.name
         found: list[tuple[LocatorStrategy, Locator]] = []
+        if self._exact:
+            if target.role and name:
+                found.append(("role", page.get_by_role(target.role, name=name, exact=True)))  # type: ignore[arg-type]
+            return found
         if target.role:
             # Roles come from ARIA snapshots / the LLM as plain strings; Playwright checks them at runtime.
             found.append(("role", page.get_by_role(target.role, name=name)))  # type: ignore[arg-type]
@@ -245,6 +254,8 @@ class ActionExecutor:
         self, target: Target, instruction: str | None, attempts: list[LLMAttempt]
     ) -> tuple[Locator, LocatorStrategy]:
         strategies = self._strategies(target)
+        if not strategies:
+            raise _UnresolvedTargetError("target_not_found", f"no way to find {_describe(target)}")
         # Wait (up to the action timeout) until ANY strategy shows something, then try them in order
         # without waiting again: a renamed element costs one timeout at most, not one per strategy.
         anything = strategies[0][1]

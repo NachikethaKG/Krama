@@ -1,0 +1,53 @@
+{
+  "id": "8a2f6c1e-5b3d-4e7a-9c11-2f4b6d8e0a15",
+  "version": "1.0",
+  "title": "Turn on the mobile hotspot on a Pixel phone",
+  "task": "Turn on the mobile hotspot",
+  "target_app": "Google Pixel",
+  "target_url": "https://sketch.krama.invalid/",
+  "status": "verified",
+  "kind": "sketch",
+  "confidence_level": "high",
+  "sources": [
+    {
+      "url": "https://support.google.com/pixelphone/answer/2812516",
+      "title": "Share a mobile connection by tethering or hotspot on Pixel"
+    }
+  ],
+  "confidence": 1.0,
+  "viewport": { "width": 1280, "height": 800, "device_scale_factor": 1.0 },
+  "steps": [
+    {
+      "id": "3c0d7e2a-6f41-4b8e-a2d5-71c9e0f4b812",
+      "seq": 1,
+      "action": { "type": "click", "value": null },
+      "target": { "role": "button", "name": "Network & internet", "selector": null, "bbox": [492, 236, 296, 76] },
+      "instruction_text": "Tap Network & internet",
+      "expected_state": { "url_matches": "^/s2$" },
+      "observed_state": { "url": "/s2", "title": "Network & internet (sketch)", "headings": ["Network & internet"] },
+      "verification": { "result": "verified", "method": ["url"], "confidence": 1.0 },
+      "risk": "low",
+      "sensitive": false,
+      "sketch": true,
+      "timing": { "start_ms": 900, "end_ms": 1180 },
+      "start_ms": 900,
+      "end_ms": 1180
+    },
+    {
+      "id": "9e4b1a6d-2c85-4f30-b7e9-0d3a5c6f8b21",
+      "seq": 2,
+      "action": { "type": "click", "value": null },
+      "target": { "role": "switch", "name": "Wi-Fi hotspot", "selector": null, "bbox": [1092, 190, 54, 28] },
+      "instruction_text": "Turn on Wi-Fi hotspot",
+      "expected_state": { "checked": [{ "role": "switch", "name": "Wi-Fi hotspot" }] },
+      "observed_state": { "url": "/s4", "title": "Wi-Fi hotspot (sketch)", "headings": ["Wi-Fi hotspot"] },
+      "verification": { "result": "verified", "method": ["aria"], "confidence": 1.0 },
+      "risk": "low",
+      "sensitive": false,
+      "sketch": true,
+      "timing": { "start_ms": 1900, "end_ms": 2150 },
+      "start_ms": 1900,
+      "end_ms": 2150
+    }
+  ]
+}

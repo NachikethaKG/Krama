@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guide.schema.json",
+  "title": "GuideRequest",
+  "$comment": "v1.0. POST /guides: ask for a sketch guide for a device or program Krama can't open (ADR 0015). Answered with a Run of kind guide.",
+  "type": "object",
+  "required": ["device_kind", "brand", "task"],
+  "additionalProperties": false,
+  "properties": {
+    "device_kind": { "$ref": "#/$defs/DeviceKind" },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "The maker, e.g. Samsung, Google, Microsoft, Trello."
+    },
+    "model": {
+      "type": ["string", "null"],
+      "maxLength": 80,
+      "description": "Model name or number and year if known, e.g. QN90B 2022, Pixel 8."
+    },
+    "version": {
+      "type": ["string", "null"],
+      "maxLength": 80,
+      "description": "Software version if known, e.g. Android 14, Windows 11."
+    },
+    "task": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 300,
+      "description": "What the user wants to do, e.g. Connect to Wi-Fi."
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/Language",
+      "default": "en"
+    }
+  },
+  "$defs": {
+    "DeviceKind": {
+      "title": "DeviceKind",
+      "description": "What the guide is for; it picks how the screens are drawn. website: the signed-in part of a web app the user won't sign in to through Krama.",
+      "enum": ["tv", "phone", "computer", "website"]
+    }
+  }
+}

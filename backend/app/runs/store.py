@@ -14,8 +14,9 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.contracts_gen.guide_schema import GuideRequest
 from app.contracts_gen.plan_schema import OutlineItem, PlannedStep
-from app.db import PlanRow, RunRow, TaskRow, WorkflowRow, WorkflowStepRow, WorkflowVersionRow
+from app.db import GuideRow, PlanRow, RunRow, TaskRow, WorkflowRow, WorkflowStepRow, WorkflowVersionRow
 from app.db.repositories import (
     add_workflow,
     add_workflow_version,
@@ -201,10 +202,13 @@ class RunStore:
         confidence: float,
         recording_path: str | None = None,
         viewport: dict[str, Any] | None = None,
+        workflow_fields: Mapping[str, Any] | None = None,
         **changes: Any,
     ) -> UUID | None:
         """Store the verified workflow and finish the run, in ONE transaction: a workflow exists only for a
         run that completed. None if the run was no longer running (e.g. cancelled at the last moment).
+        `workflow_fields` set more of a new workflow's columns (a sketch guide's kind, confidence level,
+        sources and app, ADR 0015).
 
         A task made by POST /workflows/{id}/regenerate (#113) stores no new workflow: what ran becomes that
         workflow's next version (`regenerate`, current; D3), and the id returned is that workflow's."""
@@ -234,6 +238,8 @@ class RunStore:
                         recording_path=recording_path,
                         viewport=viewport,
                     )
+                    for name, value in (workflow_fields or {}).items():
+                        setattr(workflow, name, value)
                     workflow_id = await self._complete(s, job, workflow, steps, **changes)
         except _NotRunningError:
             return None  # the transaction rolled back, workflow included
@@ -384,6 +390,36 @@ class RunStore:
         if row is None:
             raise _NotRunningError
         return workflow.id
+
+    async def guide_request(self, run_id: UUID) -> GuideRequest:
+        """A guide run's request (ADR 0015)."""
+        async with self._sessions() as s:
+            guide = await s.scalar(select(GuideRow).where(GuideRow.run_id == run_id))
+            if guide is None:
+                raise RunNotFoundError(run_id)
+            return GuideRequest.model_validate(guide.request)
+
+    async def save_guide(self, run_id: UUID, **fields: Any) -> None:
+        """Keep what a guide run made: its source, draft, screens, text answer and LLM calls."""
+        async with self._sessions.begin() as s:
+            guide = await s.scalar(select(GuideRow).where(GuideRow.run_id == run_id))
+            if guide is None:
+                raise RunNotFoundError(run_id)
+            for name, value in fields.items():
+                setattr(guide, name, value)
+
+    async def set_plan_steps(self, plan_id: UUID, steps: Sequence[PlannedStep], *, title: str | None) -> None:
+        """A guide's plan gets its steps once they are drawn (it is approved empty: the user asked for the
+        guide, and its steps only act on the sketch)."""
+        risk = max((st.risk for st in steps), key=_RISK_ORDER.__getitem__, default="low")
+        async with self._sessions.begin() as s:
+            plan = await s.get(PlanRow, plan_id)
+            if plan is None:
+                return
+            plan.steps = [step.model_dump(mode="json", exclude_none=True) for step in steps]
+            plan.risk = risk
+            if title:
+                plan.title = title
 
     async def propose_plan(self, job: RunJob, steps: Sequence[PlannedStep], *, expected_result: str) -> UUID:
         """Store replanned steps as a new proposed plan of the same task (the human reviews it)."""

@@ -2,6 +2,22 @@
 
 Every change to `contracts/` is listed here. Additive change = minor version bump; breaking change = major bump + ADR.
 
+## 1.23 (#527)
+
+Sketch guides (ADR 0015). Additive.
+
+- `common.schema.json` v1.5: `WorkflowKind` (`verified`, `sketch`, `hybrid`), `ConfidenceLevel` (`high`, `medium`),
+  `GuideSource` (`url`, `title`).
+- `workflow.schema.json` v1.7: `Workflow.kind` (absent = `verified`), `Workflow.confidence_level` and
+  `Workflow.sources`; `WorkflowSummary.kind` and `WorkflowSummary.confidence_level`. A sketch or hybrid workflow
+  is never replayed: reverify, regenerate, "do it for me" and scheduled validation refuse it (`409 conflict`,
+  `details.reason: sketch_guide`).
+- `step.schema.json` v1.5: `Step.sketch`, the step ran on a drawn sketch screen.
+- `run.schema.json` v1.5: `RunKind` `guide`. A guide run that can't make a followable sketch fails with
+  `error.details.reason: no_sketch`, plus `why`, `answer` (a text answer) and `sources`.
+- New `guide.schema.json` v1.0: `GuideRequest` (`device_kind`, `brand`, `model?`, `version?`, `task`, `language`),
+  the body of `POST /guides`.
+
 ## 1.22 (#474)
 
 Sign in to any site (ADR 0012). Additive.

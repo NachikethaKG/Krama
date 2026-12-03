@@ -100,6 +100,9 @@ async def regenerate_workflow(workflow_id: UUID, user: CurrentUser, services: Se
     version (D3); no new workflow."""
     async with services.sessions.begin() as s:
         workflow = await owned_workflow(s, workflow_id, user)
+        if workflow.kind != "verified":
+            message = "A sketch guide can't be regenerated on the real site; ask for a new guide instead"
+            raise ApiException(409, "conflict", message, {"reason": "sketch_guide"})
         original = await s.get(TaskRow, workflow.task_id)
         task = TaskRow(
             user_id=user.id,

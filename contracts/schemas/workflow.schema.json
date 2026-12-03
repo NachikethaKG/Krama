@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "workflow.schema.json",
   "title": "Workflow",
-  "$comment": "v1.6. The verified workflow, the core object of Krama (docs/phases/README.md §3.1, docs/database-schema.md).",
+  "$comment": "v1.7. The verified workflow, the core object of Krama (docs/phases/README.md §3.1, docs/database-schema.md).",
   "type": "object",
   "required": [
     "id",
@@ -47,6 +47,21 @@
     },
     "target_url": { "type": ["string", "null"], "format": "uri" },
     "status": { "$ref": "#/$defs/WorkflowStatus" },
+    "kind": {
+      "$ref": "common.schema.json#/$defs/WorkflowKind",
+      "default": "verified",
+      "description": "sketch and hybrid guides are never verified: no verified badge, no reverify, do-it, drift check or self-heal (ADR 0015)."
+    },
+    "confidence_level": {
+      "oneOf": [{ "$ref": "common.schema.json#/$defs/ConfidenceLevel" }, { "type": "null" }],
+      "description": "Sketch and hybrid guides only, set by code from the source (ADR 0015). Null for verified workflows."
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/GuideSource" },
+      "default": [],
+      "description": "Sketch and hybrid guides: the official pages the steps come from. Empty for verified workflows."
+    },
     "confidence": {
       "type": ["number", "null"],
       "minimum": 0,
@@ -128,6 +143,10 @@
         },
         "target_app": { "type": ["string", "null"] },
         "step_count": { "type": "integer", "minimum": 0 },
+        "kind": { "$ref": "common.schema.json#/$defs/WorkflowKind", "default": "verified" },
+        "confidence_level": {
+          "oneOf": [{ "$ref": "common.schema.json#/$defs/ConfidenceLevel" }, { "type": "null" }]
+        },
         "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
         "created_at": { "type": ["string", "null"], "format": "date-time" },
         "last_validated_at": {

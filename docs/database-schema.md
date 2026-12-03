@@ -38,7 +38,7 @@ PostgreSQL 16. All ids are UUID, timestamps are `timestamptz` (UTC), and every t
 | id | uuid pk | |
 | plan_id | uuid fk → plans | |
 | plan_revision | int | the exact revision that was approved |
-| kind | text not null default 'task' | `task\|reverify\|do_it` (#253, #399) |
+| kind | text not null default 'task' | `task\|reverify\|do_it\|sign_in\|guide` (#253, #399, #527) |
 | source_workflow_id | uuid fk → workflows, null | reverify and do_it only: the stored workflow being replayed |
 | status | text | `queued\|running\|paused\|verified\|failed\|cancelled` |
 | current_seq | int | |
@@ -69,6 +69,9 @@ The persisted SSE stream, so the live view can resume and old runs can be replay
 | target_app | text | `gitea`, `github`, … |
 | target_url | text | |
 | status | text | `verified\|failed\|outdated` |
+| kind | text not null default 'verified' | `verified\|sketch\|hybrid` (ADR 0015): a sketch or hybrid is never replayed, drift-checked or healed |
+| confidence_level | text null | sketch and hybrid: `high\|medium`, set by code from the source |
+| sources | jsonb not null default '[]' | sketch and hybrid: the official pages `[{url, title}]` |
 | revision | int | the current version's number (Phase 4; was `version`) |
 | current_version_id | uuid fk → workflow_versions | the version shown (status `current`); set in the same transaction as the insert |
 | confidence | real | the current version's |
@@ -113,6 +116,7 @@ Stored as rows (not jsonb) so steps can be queried, compared across versions and
 | risk | text | |
 | sensitive | bool | |
 | performed_by | text not null default 'krama' | `krama\|human`: the run's owner did the step in a takeover (#409, ADR 0008) |
+| sketch | bool not null default false | the step ran on a drawn sketch screen (ADR 0015) |
 | screenshot_path | text null | |
 | start_ms / end_ms | int | offsets into the recording |
 
@@ -159,6 +163,7 @@ Index `exports(workflow_id, version_id, preset, voice)` for re-use (D16); cleanu
   `current_version_id`: see the tables above.
 - **Phase 5:** `exports`: see the table below. Narration clips are artifacts, not rows: `narration/<voice>/<sha256 of the text>.wav` + `.json` (duration and word timings).
 - **Phase 7:** `llm_calls (id bigint, call_id, attempt, job, provider, model, status, http_code null, latency_ms, tokens_in null, tokens_out null, created_at)`, index on `created_at`: one row per request to an LLM model, failed ones too (#464). No prompt or reply text. `just llm-usage` sums it per day, model and status.
+- **Phase 8:** `guides (id, user_id null, run_id unique fk → runs cascade, request jsonb, source jsonb null, confidence_level null, draft jsonb null, screens jsonb null, answer text null, llm_calls int, created_at, updated_at)`: one sketch-guide request (ADR 0015) and what was made for it: the official page used, the checked draft, each drawn screen's HTML by path, or the text answer when no sketch could be made. The workflow itself is stored by the run like any other, with `kind` `sketch`.
 
 ## Indexes
 `runs(plan_id)`, `runs(status)`, `workflows(target_app, status)`, `workflow_steps(version_id, seq)` unique, `workflow_steps(workflow_id)`, `workflow_versions(workflow_id, revision)`

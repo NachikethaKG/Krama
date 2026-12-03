@@ -20,6 +20,20 @@ export type Language = "en" | "hi" | "kn" | "de" | "es" | "fr";
  */
 export type PerformedBy = "krama" | "human";
 /**
+ * verified: Krama did the task on the real site and checked every step. sketch: drawn screens from an official guide, never verified (ADR 0015). hybrid: real steps up to a sign-in wall, then sketch screens.
+ *
+ * This interface was referenced by `Common`'s JSON-Schema
+ * via the `definition` "WorkflowKind".
+ */
+export type WorkflowKind = "verified" | "sketch" | "hybrid";
+/**
+ * How sure a sketch guide is, set by code (ADR 0015). high: the maker's official page names the user's model, year or version (or a web app's own current help). medium: official, but it names none of them.
+ *
+ * This interface was referenced by `Common`'s JSON-Schema
+ * via the `definition` "ConfidenceLevel".
+ */
+export type ConfidenceLevel = "high" | "medium";
+/**
  * Why a takeover ended. handed_back: the owner said what they did; idle: 5 min without input; closed: the screen connection went away; cancelled: the run was cancelled.
  *
  * This interface was referenced by `Common`'s JSON-Schema
@@ -140,6 +154,17 @@ export type ExportErrorCode =
  */
 export type Language2 = "en" | "hi" | "kn" | "de" | "es" | "fr";
 /**
+ * What the guide is for; it picks how the screens are drawn. website: the signed-in part of a web app the user won't sign in to through Krama.
+ *
+ * This interface was referenced by `GuideRequest`'s JSON-Schema
+ * via the `definition` "DeviceKind".
+ */
+export type DeviceKind = "tv" | "phone" | "computer" | "website";
+/**
+ * A tutorial language (#132, L3). en is the original; the others are translations. Narration: en, de, es, fr; hi and kn get captions only (L7).
+ */
+export type Language3 = "en" | "hi" | "kn" | "de" | "es" | "fr";
+/**
  * This interface was referenced by `MetricsSummary`'s JSON-Schema
  * via the `definition` "Ratio".
  */
@@ -200,12 +225,12 @@ export type RunStatus = "queued" | "running" | "paused" | "verified" | "failed" 
 /**
  * task: a run of a newly approved plan, which stores a new workflow when verified. reverify: a replay of a stored workflow's steps (POST /workflows/{id}/reverify), which stores none. do_it: a stored verified workflow run for its owner with the owner's own values (POST /workflows/{id}/run); it never resets the site, pauses at every risky step and stores no workflow. sign_in: opens a site's sign-in page for its owner to sign in by hand in a takeover, then stores their session (POST /sites/{site}/sign-in, ADR 0007); no steps, no workflow.
  */
-export type RunKind = "task" | "reverify" | "do_it" | "sign_in";
+export type RunKind = "task" | "reverify" | "do_it" | "sign_in" | "guide";
 /**
  * This interface was referenced by `Run`'s JSON-Schema
  * via the `definition` "RunKind".
  */
-export type RunKind1 = "task" | "reverify" | "do_it" | "sign_in";
+export type RunKind1 = "task" | "reverify" | "do_it" | "sign_in" | "guide";
 /**
  * This interface was referenced by `Step`'s JSON-Schema
  * via the `definition` "VerificationResult".
@@ -224,7 +249,7 @@ export type TaskStatus = "planning" | "needs_clarification" | "planned" | "faile
 /**
  * The language of the captions and titles (#132). UI labels inside them stay in the site's own language.
  */
-export type Language3 = "en" | "hi" | "kn" | "de" | "es" | "fr";
+export type Language4 = "en" | "hi" | "kn" | "de" | "es" | "fr";
 /**
  * This interface was referenced by `TutorialSpec`'s JSON-Schema
  * via the `definition` "ClickType".
@@ -242,6 +267,14 @@ export type HighlightStyle = "pulsing_ring" | "solid_box" | "spotlight";
  * via the `definition` "WorkflowVersionSource".
  */
 export type WorkflowVersionSource = "initial" | "heal" | "regenerate" | "edit";
+/**
+ * sketch and hybrid guides are never verified: no verified badge, no reverify, do-it, drift check or self-heal (ADR 0015).
+ */
+export type WorkflowKind1 = "verified" | "sketch" | "hybrid";
+/**
+ * verified: Krama did the task on the real site and checked every step. sketch: drawn screens from an official guide, never verified (ADR 0015). hybrid: real steps up to a sign-in wall, then sketch screens.
+ */
+export type WorkflowKind2 = "verified" | "sketch" | "hybrid";
 /**
  * This interface was referenced by `Workflow`'s JSON-Schema
  * via the `definition` "TranslationStatus".
@@ -268,6 +301,7 @@ export interface KramaContracts {
   common?: Common;
   events?: RunEvent;
   export?: Export;
+  guide?: GuideRequest;
   health?: HealthResponse;
   "metrics-summary"?: MetricsSummary;
   plan?: Plan;
@@ -302,6 +336,16 @@ export interface LoginRequest {
 }
 export interface Common {
   [k: string]: unknown;
+}
+/**
+ * A page a sketch guide's steps come from, cited in the tutorial.
+ *
+ * This interface was referenced by `Common`'s JSON-Schema
+ * via the `definition` "GuideSource".
+ */
+export interface GuideSource {
+  url: string;
+  title: string;
 }
 /**
  * This interface was referenced by `Common`'s JSON-Schema
@@ -634,6 +678,26 @@ export interface ExportError {
 export interface CreateExportRequest {
   language?: Language2;
   preset: ExportPreset;
+}
+export interface GuideRequest {
+  device_kind: DeviceKind;
+  /**
+   * The maker, e.g. Samsung, Google, Microsoft, Trello.
+   */
+  brand: string;
+  /**
+   * Model name or number and year if known, e.g. QN90B 2022, Pixel 8.
+   */
+  model?: string | null;
+  /**
+   * Software version if known, e.g. Android 14, Windows 11.
+   */
+  version?: string | null;
+  /**
+   * What the user wants to do, e.g. Connect to Wi-Fi.
+   */
+  task: string;
+  language?: Language3;
 }
 export interface HealthResponse {
   status: "ok";
@@ -1056,6 +1120,10 @@ export interface Step {
   risk: Risk;
   sensitive?: boolean;
   performed_by?: PerformedBy2;
+  /**
+   * The step ran on a drawn sketch screen, not the real site or device (ADR 0015).
+   */
+  sketch?: boolean;
   screenshot_path?: string | null;
   timing?: StepTiming | null;
   start_ms?: number | null;
@@ -1220,7 +1288,7 @@ export interface TutorialSpec {
   workflow_id: string;
   title: string;
   description?: string | null;
-  language?: Language3;
+  language?: Language4;
   viewport: WorkflowViewport;
   /**
    * Frame rate for the video export only. The player ignores it.
@@ -1442,6 +1510,15 @@ export interface Workflow {
   target_app?: string | null;
   target_url?: string | null;
   status: WorkflowStatus;
+  kind?: WorkflowKind1;
+  /**
+   * Sketch and hybrid guides only, set by code from the source (ADR 0015). Null for verified workflows.
+   */
+  confidence_level?: ConfidenceLevel | null;
+  /**
+   * Sketch and hybrid guides: the official pages the steps come from. Empty for verified workflows.
+   */
+  sources?: GuideSource[];
   /**
    * Overall verification confidence score.
    */
@@ -1505,6 +1582,8 @@ export interface WorkflowSummary {
   current_version_source?: WorkflowVersionSource | null;
   target_app?: string | null;
   step_count: number;
+  kind?: WorkflowKind2;
+  confidence_level?: ConfidenceLevel | null;
   confidence?: number | null;
   created_at?: string | null;
   /**

@@ -19,7 +19,11 @@ from app.config import Settings
 from app.db import create_engine, create_sessionmaker
 from app.db.llm_calls import DbCallSink
 from app.export import ArqExportQueue, InProcessExportQueue
+from app.guides.maker import GuideMaker
+from app.guides.reader import BrowserPageReader
+from app.guides.search import GroqGuideSearch
 from app.llm import GeminiProvider, LLMProvider, create_provider
+from app.llm.openai_compat import OpenAICompatProvider
 from app.llm.recording import RecordingProvider
 from app.llm.translator import LLMTranslator
 from app.observer import PageObserver
@@ -63,6 +67,8 @@ class Services:
     """Site key -> URL, for sign-in runs (gitea, github)."""
     """Active takeovers' frame feeds, by run (ADR 0008): filled by POST /takeover, read by WS /screen."""
     exports: ExportQueue | None = None
+    guides: bool = False
+    """Sketch guides are on (ADR 0015: a Groq key). Off: POST /guides answers 503."""
     """Where `POST /workflows/{id}/exports` sends exports: the arq worker, or the API itself. None in tests
     that override the queue dependency."""
 
@@ -104,6 +110,25 @@ def step_provider(settings: Settings, sessions: async_sessionmaker[AsyncSession]
         settings.gemini_api_key, settings.gemini_step_model_list or settings.gemini_model_list
     )
     return llm if sessions is None else RecordingProvider(llm, DbCallSink(sessions), provider="gemini")
+
+
+def guides_enabled(settings: Settings) -> bool:
+    """Sketch guides (ADR 0015) need Groq: its `browser_search` finds the official page. Off with the fake
+    LLM."""
+    return settings.llm_provider != "fake" and bool(settings.groq_api_key)
+
+
+def guide_maker(settings: Settings, sessions: async_sessionmaker[AsyncSession] | None) -> GuideMaker | None:
+    """Search, read, draft and draw a sketch guide; None when guides are off. The draft goes to Groq whatever
+    the configured provider is (the search is Groq's anyway), recorded in `llm_calls` like every request."""
+    if not guides_enabled(settings):
+        return None
+    key = settings.groq_api_key
+    llm: LLMProvider = OpenAICompatProvider(settings.groq_url, key, settings.groq_model_list)
+    if sessions is not None:
+        llm = RecordingProvider(llm, DbCallSink(sessions), provider="groq")
+    search = GroqGuideSearch(key, base_url=settings.groq_url)
+    return GuideMaker(search, BrowserPageReader(), llm)
 
 
 def plan_maker(settings: Settings, llm: LLMProvider) -> Planner:
@@ -148,6 +173,7 @@ def build_run_environment(
         # daily budget shared through Redis (D12).
         heal_chooser=GeminiHealChooser(llm) if gemini else None,
         heal_budget=RedisHealBudget(settings.redis_url),
+        guides=guide_maker(settings, sessions),
     )
 
 
@@ -200,6 +226,7 @@ def build_services(settings: Settings) -> Services:
         profiles=profiles,
         sites={"gitea": settings.gitea_url, "github": settings.github_url},
         translations=TranslationService(sessions, LLMTranslator(llm)),
+        guides=guides_enabled(settings),
     )
 
 

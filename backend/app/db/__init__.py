@@ -4,6 +4,7 @@ from app.db.base import Base
 from app.db.models import (
     BrowserProfileRow,
     ExportRow,
+    GuideRow,
     LLMCallRow,
     PlanRow,
     RunEventRow,
@@ -25,6 +26,7 @@ __all__ = [
     "Base",
     "BrowserProfileRow",
     "ExportRow",
+    "GuideRow",
     "LLMCallRow",
     "PlanRow",
     "RunEventRow",
