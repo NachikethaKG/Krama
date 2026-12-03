@@ -1,15 +1,32 @@
 from fastapi.testclient import TestClient
 
+from app.config import Settings, get_settings
 from app.main import create_app
 
 
 def test_health_returns_ok_and_version() -> None:
-    client = TestClient(create_app())
+    app = create_app()
+    app.dependency_overrides[get_settings] = lambda: Settings(llm_provider="fake")
+    client = TestClient(app)
 
     response = client.get("/api/v1/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "version": "0.1.0"}
+    assert response.json() == {"status": "ok", "version": "0.1.0", "guides": False}
+
+
+def test_health_says_guides_are_on_with_a_groq_key() -> None:
+    app = create_app()
+    app.dependency_overrides[get_settings] = lambda: Settings(llm_provider="gemini", groq_api_key="test-key")
+
+    assert TestClient(app).get("/api/v1/health").json()["guides"] is True
+
+
+def test_health_says_guides_are_off_with_the_fake_llm() -> None:
+    app = create_app()
+    app.dependency_overrides[get_settings] = lambda: Settings(llm_provider="fake", groq_api_key="test-key")
+
+    assert TestClient(app).get("/api/v1/health").json()["guides"] is False
 
 
 def test_unknown_route_is_404() -> None:
