@@ -653,6 +653,19 @@
       "HealthResponse": {
         "additionalProperties": false,
         "properties": {
+          "guides": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Sketch guides are on (ADR 0015): the server has a Groq key. Off: the UI hides \"A device or app\".",
+            "title": "Guides"
+          },
           "status": {
             "const": "ok",
             "title": "Status",
