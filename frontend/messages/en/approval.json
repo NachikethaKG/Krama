@@ -71,7 +71,12 @@
     "siteUnsupported": "Krama can't do tasks on {name} yet. It works on {sites}.",
     "website": "Website:",
     "whichSite": "Which website is this for?",
-    "consoleTitle": "krama://ask"
+    "consoleTitle": "krama://ask",
+    "modeLabel": "What is it for?",
+    "mode": {
+      "website": "A website",
+      "device": "A device or app"
+    }
   },
   "screen": {
     "loadFailed": "Failed to load the plan",
@@ -127,5 +132,26 @@
     "title": "Outline",
     "summary": "Krama will do this in {count, plural, one {# part} other {# parts}}, looking at each page before it acts.",
     "risky": "Any risky step will ask you first."
+  },
+  "guideForm": {
+    "label": "What do you want to do?",
+    "taskPlaceholder": "e.g. Turn on the mobile hotspot",
+    "kindLabel": "On a",
+    "kinds": {
+      "tv": "TV",
+      "phone": "Phone",
+      "computer": "Computer",
+      "website": "Website or app"
+    },
+    "brand": "Brand",
+    "brandPlaceholder": "e.g. Google",
+    "model": "Model (optional)",
+    "modelPlaceholder": "e.g. Pixel 8",
+    "version": "Software version (optional)",
+    "versionPlaceholder": "e.g. Android 14",
+    "note": "Krama reads the maker's own help page and draws a sketch of each screen. Sketches are approximate: your screen may look a little different.",
+    "submit": "Draw the guide",
+    "starting": "Starting…",
+    "failed": "Couldn't start the guide"
   }
 }
