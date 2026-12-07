@@ -48,6 +48,13 @@ class RunConfirmRequest(BaseModel):
     decision: Literal["allow", "deny"]
 
 
+class RunSketchRequest(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    step_seq: Annotated[int, Field(description="The paused step: it becomes the hand-over step.", ge=1)]
+
+
 class Run(BaseModel):
     model_config = ConfigDict(
         extra="forbid",

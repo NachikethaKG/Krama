@@ -123,6 +123,19 @@ class RunFailedEvent(BaseModel):
     error: common_schema.ApiError
 
 
+class RunSketchingEvent(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    type: Literal["run.sketching"]
+    run_id: UUID
+    seq: Annotated[int, Field(ge=1)]
+    ts: AwareDatetime
+    step_seq: Annotated[int, Field(ge=1)]
+    total_steps: Annotated[int, Field(ge=1)]
+    source: common_schema.GuideSource
+
+
 class RunResumedEvent(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -232,6 +245,12 @@ class RunPausedEvent(BaseModel):
             description="The run's owner may take over the live page now (POST /runs/{id}/takeover, ADR 0008)."
         ),
     ] = False
+    sketch_available: Annotated[
+        bool | None,
+        Field(
+            description="An auth_wall pause of a task run while sketch guides are on (ADR 0015): the owner may continue without signing in (POST /runs/{id}/sketch). The steps so far stay recorded; the rest becomes a sketch."
+        ),
+    ] = False
 
 
 class RunCancelledEvent(BaseModel):
@@ -262,6 +281,7 @@ type RunEvent = Annotated[
     | RunFailedEvent
     | RunCancelledEvent
     | RunResumedEvent
+    | RunSketchingEvent
     | TakeoverStartedEvent
     | TakeoverEndedEvent,
     Field(discriminator="type", title="RunEvent"),
