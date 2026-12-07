@@ -26,6 +26,15 @@ def test_official_domains_come_from_the_table_else_the_brand() -> None:
     assert official_domains(req(brand="Acme Widgets")) == ("acme.com",)
 
 
+def test_a_program_named_by_its_maker_and_product_finds_the_makers_domain() -> None:
+    """#534: the first word gave visual.com and mozilla.com."""
+    assert official_domains(req(brand="Visual Studio Code")) == ("visualstudio.com", "microsoft.com")
+    assert official_domains(req(brand="Mozilla Firefox")) == ("mozilla.org",)
+    vscode = official_domains(req(brand="VS Code"))
+    assert is_official("https://code.visualstudio.com/docs/getstarted/themes", vscode)
+    assert is_official("https://support.mozilla.org/en-US/kb/how-to-set-the-home-page", ("mozilla.org",))
+
+
 @pytest.mark.parametrize(
     ("url", "ok"),
     [

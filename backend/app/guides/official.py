@@ -1,4 +1,4 @@
-"""Which hosts are a maker's own (ADR 0015 §2): a table kept in code, else the brand's own .com domain.
+"""Which hosts are a maker's own (ADR 0015 §2): tables kept in code, else the brand's own .com domain.
 
 A guide's steps come only from a page on one of these hosts. A search result anywhere else (forums, blogs,
 videos, resellers) is never read.
@@ -52,10 +52,36 @@ OFFICIAL: dict[str, tuple[str, ...]] = {
 }
 
 
+PROGRAMS: dict[str, tuple[str, ...]] = {
+    "adobeacrobat": ("adobe.com",),
+    "blender": ("blender.org",),
+    "firefox": ("mozilla.org",),
+    "gimp": ("gimp.org",),
+    "googlechrome": ("google.com",),
+    "libreoffice": ("libreoffice.org",),
+    "mozilla": ("mozilla.org",),
+    "mozillafirefox": ("mozilla.org",),
+    "mozillathunderbird": ("mozilla.org",),
+    "obsstudio": ("obsproject.com",),
+    "thunderbird": ("mozilla.org",),
+    "visualstudiocode": ("visualstudio.com", "microsoft.com"),
+    "vlc": ("videolan.org",),
+    "vlcmediaplayer": ("videolan.org",),
+    "vscode": ("visualstudio.com", "microsoft.com"),
+}
+"""Programs whose name's first word isn't their maker's domain (#534: `Visual Studio Code` gave visual.com,
+`Mozilla Firefox` mozilla.com), keyed by the whole name, lower case, letters and digits only."""
+
+
 def brand_key(brand: str) -> str:
     """`Google Pixel` -> `google`: the first word, lower case, letters and digits only."""
     words = re.findall(r"[a-z0-9]+", brand.lower())
     return words[0] if words else ""
+
+
+def _whole_key(brand: str) -> str:
+    """`Visual Studio Code` -> `visualstudiocode`."""
+    return "".join(re.findall(r"[a-z0-9]+", brand.lower()))
 
 
 # Second-level labels under a country code (bbc.co.uk): the site's own name is the label before them.
@@ -83,7 +109,7 @@ def official_domains(request: GuideRequest, site: str | None = None) -> tuple[st
     """The maker's own domains. With `site` (a hybrid guide's host, #533), that site's own domain comes first:
     a web app's help lives on its own domain, whatever its TLD."""
     key = brand_key(request.brand)
-    domains = OFFICIAL.get(key, (f"{key}.com",)) if key else ()
+    domains = PROGRAMS.get(_whole_key(request.brand)) or (OFFICIAL.get(key, (f"{key}.com",)) if key else ())
     if site:
         own = site_domain(site)
         domains = (own, *(d for d in domains if d != own))
