@@ -111,6 +111,8 @@ async def _listen_for_control(redis_url: str, executor: InProcessExecutor) -> No
                         await executor.stop(rid)
                     elif signal.get("action") == "resume":
                         executor.resume(rid)
+                    elif signal.get("action") == "sketch":
+                        executor.resume(rid, sketch=True)
         except asyncio.CancelledError:
             raise
         except Exception:

@@ -16,7 +16,16 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.contracts_gen.guide_schema import GuideRequest
 from app.contracts_gen.plan_schema import OutlineItem, PlannedStep
-from app.db import GuideRow, PlanRow, RunRow, TaskRow, WorkflowRow, WorkflowStepRow, WorkflowVersionRow
+from app.db import (
+    GuideRow,
+    PlanRow,
+    RunEventRow,
+    RunRow,
+    TaskRow,
+    WorkflowRow,
+    WorkflowStepRow,
+    WorkflowVersionRow,
+)
 from app.db.repositories import (
     add_workflow,
     add_workflow_version,
@@ -398,6 +407,22 @@ class RunStore:
             if guide is None:
                 raise RunNotFoundError(run_id)
             return GuideRequest.model_validate(guide.request)
+
+    async def add_guide(self, job: RunJob, request: GuideRequest) -> None:
+        """A hybrid guide's request (#533), kept like a guide run's: what was asked, then what was made."""
+        async with self._sessions.begin() as s:
+            s.add(GuideRow(user_id=job.user_id, run_id=job.run_id, request=request.model_dump(mode="json")))
+
+    async def last_pause(self, run_id: UUID) -> dict[str, Any] | None:
+        """The fields of the run's latest run.paused event, or None."""
+        async with self._sessions() as s:
+            data = await s.scalar(
+                select(RunEventRow.data)
+                .where(RunEventRow.run_id == run_id, RunEventRow.type == "run.paused")
+                .order_by(RunEventRow.seq.desc())
+                .limit(1)
+            )
+        return dict(data) if data is not None else None
 
     async def save_guide(self, run_id: UUID, **fields: Any) -> None:
         """Keep what a guide run made: its source, draft, screens, text answer and LLM calls."""
