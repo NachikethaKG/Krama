@@ -1,0 +1,65 @@
+# Phase 8 exit gate (#534): sketch guides (ADR 0015). Criteria E1–E5 in
+# docs/research/phase-8-decisions-alignment.md §2.6. Run with `python -m benchmarks.guide_gate`.
+#
+# Four kinds, none of them sensitive (no banking, payment, identity or health; AGENTS.md §4):
+# - tv, phone, computer: POST /guides (the "A device or app" form), with the request below.
+# - hybrid: a task on a web app's public site, run through POST /tasks without signing in. It must reach the
+#   app's sign-in wall, pause with the sketch offer, and continue as a sketch (POST /runs/{id}/sketch).
+#   The owner must have no saved sign-in for the site (/sites), or the run would go on signed in.
+#
+# None of these was used while sketch guides were built (the smoke used Windows "default printer", Pixel
+# "hotspot" and Trello "new board"; the tests use fakes).
+
+tasks:
+  # --- TV ------------------------------------------------------------------------------------------------------
+  - name: samsung-tv-subtitles
+    kind: tv
+    request: { device_kind: tv, brand: Samsung, model: Smart TV 2022, version: Tizen, task: Turn on subtitles }
+  - name: lg-tv-wifi
+    kind: tv
+    request: { device_kind: tv, brand: LG, version: webOS 23, task: Connect the TV to a Wi-Fi network }
+  - name: sony-tv-sleep-timer
+    kind: tv
+    request: { device_kind: tv, brand: Sony Bravia, version: Google TV, task: Set a sleep timer }
+
+  # --- phone ---------------------------------------------------------------------------------------------------
+  - name: pixel-dark-theme
+    kind: phone
+    request: { device_kind: phone, brand: Google Pixel, version: Android 14, task: Turn on dark theme }
+  - name: galaxy-battery-protect
+    kind: phone
+    request: { device_kind: phone, brand: Samsung Galaxy, version: One UI 6, task: Turn on battery protection }
+  - name: iphone-low-power
+    kind: phone
+    request: { device_kind: phone, brand: Apple iPhone, version: iOS 17, task: Turn on Low Power Mode }
+
+  # --- computer: the system and desktop programs ---------------------------------------------------------------
+  - name: windows-night-light
+    kind: computer
+    request: { device_kind: computer, brand: Microsoft, version: Windows 11, task: Turn on night light }
+  - name: windows-background
+    kind: computer
+    request: { device_kind: computer, brand: Microsoft, version: Windows 11, task: Change the desktop background to a picture }
+  - name: macos-dark-mode
+    kind: computer
+    request: { device_kind: computer, brand: Apple, model: Mac, version: macOS Sonoma, task: Turn on Dark Mode }
+  - name: vscode-theme
+    kind: computer
+    request: { device_kind: computer, brand: Visual Studio Code, task: Change the color theme }
+  - name: firefox-home-page
+    kind: computer
+    request: { device_kind: computer, brand: Mozilla Firefox, task: Set the home page }
+
+  # --- web app hybrid: recorded up to the sign-in wall, then sketched ------------------------------------------
+  - name: todoist-project
+    kind: hybrid
+    target: https://www.todoist.com
+    prompt: Create a new project in Todoist
+  - name: notion-page
+    kind: hybrid
+    target: https://www.notion.com
+    prompt: Create a new page in Notion
+  - name: asana-project
+    kind: hybrid
+    target: https://asana.com
+    prompt: Create a new project in Asana
