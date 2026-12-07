@@ -4,7 +4,7 @@ import httpx
 import pytest
 
 from app.contracts_gen.guide_schema import GuideRequest
-from app.guides.official import brand_key, is_official, official_domains
+from app.guides.official import brand_key, brand_of_site, is_official, official_domains, site_domain
 from app.guides.search import GroqGuideSearch, GuideSearchError, device_of, results_of
 
 pytestmark = pytest.mark.anyio
@@ -110,3 +110,17 @@ async def test_groq_search_raises_on_a_bad_request_and_without_a_key() -> None:
             await GroqGuideSearch("key", models=["m"], client=client).search(req())
     with pytest.raises(GuideSearchError, match="GROQ_API_KEY"):
         await GroqGuideSearch("").search(req())
+
+
+def test_a_hybrid_sites_own_domain_is_official_and_names_the_brand() -> None:
+    """#533: a web app's help lives on its own domain, whatever its TLD."""
+    assert site_domain("www.trello.com") == "trello.com"
+    assert site_domain("app.linear.app:443") == "linear.app"
+    assert site_domain("www.bbc.co.uk") == "bbc.co.uk"
+    assert site_domain("127.0.0.1") == "127.0.0.1" and site_domain("localhost") == "localhost"
+    assert brand_of_site("www.trello.com") == "Trello"
+    request = GuideRequest(device_kind="website", brand="Linear", task="Create an issue")
+    domains = official_domains(request, "app.linear.app")
+    assert domains[0] == "linear.app"
+    assert is_official("https://linear.app/docs/creating-issues", domains)
+    assert not is_official("https://linear.app.evil.example/docs", domains)

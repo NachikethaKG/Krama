@@ -20,7 +20,7 @@ from app.api.errors import ApiException
 from app.api.owner import owned_run
 from app.api.services import Services, ServicesDep
 from app.contracts_gen.common_schema import ErrorResponse
-from app.contracts_gen.run_schema import Run, RunConfirmRequest, RunPage, RunTakeover
+from app.contracts_gen.run_schema import Run, RunConfirmRequest, RunPage, RunSketchRequest, RunTakeover
 from app.db import RunRow, UserRow, WorkflowRow
 from app.db.repositories import event_payload, events_after, list_runs
 
@@ -89,6 +89,34 @@ async def confirm_run(run_id: UUID, body: RunConfirmRequest, user: CurrentUser, 
             run = await _run_out(s, run_id, user)
         raise ApiException(
             409, "run_not_active", f"Run is {run.status}, not paused at step {body.step_seq}",
+            {"status": run.status, "current_seq": run.current_seq},
+        )  # fmt: skip
+    async with services.sessions() as s:
+        return await _run_out(s, run_id, user)
+
+
+@router.post(
+    "/runs/{run_id}/sketch",
+    status_code=202,
+    responses={
+        **_404,
+        409: {"model": ErrorResponse, "description": "The run isn't paused at a sign-in wall at this step"},
+        503: {"model": ErrorResponse, "description": "Sketch guides are off (no GROQ_API_KEY)"},
+    },
+)
+async def sketch_run(run_id: UUID, body: RunSketchRequest, user: CurrentUser, services: ServicesDep) -> Run:
+    """Continue a run paused at a sign-in wall without signing in (ADR 0015, #533). The steps so far stay
+    recorded, the paused step becomes "sign in yourself", and the rest of the task is drawn as a sketch from
+    the site's own help. The run then completes with a `hybrid` workflow, or fails with `no_sketch`."""
+    async with services.sessions() as s:
+        await owned_run(s, run_id, user)
+    if not services.guides:
+        raise ApiException(503, "llm_unavailable", "Sketch guides need GROQ_API_KEY on the server")
+    if not await services.executor.sketch(run_id, body.step_seq):
+        async with services.sessions() as s:
+            run = await _run_out(s, run_id, user)
+        raise ApiException(
+            409, "run_not_active", f"Run {run.status} can't continue as a sketch at step {body.step_seq}",
             {"status": run.status, "current_seq": run.current_seq},
         )  # fmt: skip
     async with services.sessions() as s:

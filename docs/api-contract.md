@@ -37,6 +37,7 @@
 | 1 | GET | `/runs/{id}/events` | → `text/event-stream` | Live view, see below. Supports `Last-Event-ID` |
 | 1 | POST | `/runs/{id}/cancel` | → `Run` | |
 | 1 | POST | `/runs/{id}/confirm` | `{step_seq, decision: "allow"\|"deny"}` → `Run` | Answers a paused run (any `run.paused` reason). `allow` continues (`run.resumed`): run the destructive step, accept an unclear step, run the replanned steps, or retry once more. `deny` ends the run as `cancelled` (`confirmation_denied`). `409 run_not_active` if it isn't paused at `step_seq` |
+| 8 | POST | `/runs/{id}/sketch` | `RunSketchRequest {step_seq}` → `202 Run` | A hybrid guide (ADR 0015, #533): continue a task run paused at a sign-in wall without signing in. Only when `run.paused.sketch_available` (an `auth_wall` pause of a task run, sketch guides on). The steps so far stay recorded; the paused step becomes the hand-over ("Sign in to <site> yourself", `performed_by: human`, nothing typed); the rest of the task is drawn from the site's own help (its own domain counts as official) and recorded on the sketch in the same recording (`run.sketching` gives the new `total_steps`). Completes with a workflow of `kind: "hybrid"` (drawn steps `sketch: true`), or fails with `details.reason: no_sketch` like a guide run. Owner only (`404`). `409 run_not_active` unless paused at `step_seq` with the offer; `503 llm_unavailable` when sketch guides are off |
 | 1 | GET | `/workflows/{id}` | → `Workflow` | The verified workflow (main output) |
 | 1 | GET | `/workflows` | `?target_app&status&limit&cursor` → page of `WorkflowSummary`; with `?q=` (#135): `?q&status&limit&offset` | Without `q`: newest first, keyset `cursor`. `status` filters by workflow status. With `q`: Postgres full-text + trigram search over title, app, request and step text (all words first, then any word), ranked by text × status (verified 1.0, auto-updated 0.95, outdated 0.6, failed 0.3) × freshness (0.8 + 0.2·e^(−days since last validation / 30)); each item carries `score`, `match` {step_seq, snippet with `<mark>`} and `last_validated_at`; paging by `offset` (`limit` ≤ 50), `next_cursor` is the next offset as text |
 | 2 | GET | `/workflows/{id}/recording` | → rrweb event JSON | Masked before storage |
@@ -115,11 +116,12 @@ Each message has `id: <seq>`, `event: <type>` and a JSON `data` field. Every `da
 | `step.verified` | `step_seq`, `method[]`, `confidence`, `performed_by?` (`human` after a hand-back, ADR 0008) |
 | `step.failed` | `step_seq`, `expected`, `observed`, `screenshot_url` |
 | `run.replanning` | `reason`, `attempt` |
-| `run.paused` | `takeover_available?` (ADR 0008), `reason: "destructive_action"\|"captcha"\|"auth_wall"\|"rate_limited"\|"verification_unclear"\|"replan_review"\|"recovery_exhausted"\|"sensitive_data"\|"prompt_injection"`, `step_seq`, `message?`, `plan_id?` (replan_review: the proposed steps) |
+| `run.paused` | `takeover_available?` (ADR 0008), `sketch_available?` (#533: `POST /runs/{id}/sketch`), `reason: "destructive_action"\|"captcha"\|"auth_wall"\|"rate_limited"\|"verification_unclear"\|"replan_review"\|"recovery_exhausted"\|"sensitive_data"\|"prompt_injection"`, `step_seq`, `message?`, `plan_id?` (replan_review: the proposed steps) |
 | `run.completed` | `workflow_id`, `verified_steps`, `failed_actions` |
 | `run.failed` | `error` |
 | `run.cancelled` | `reason: "user"\|"confirmation_denied"`, `step_seq` (null before the first step) |
 | `run.resumed` | `step_seq`, `decision: "allow"` (after `/runs/{id}/confirm` allowed a paused step) |
+| `run.sketching` | `step_seq` (the hand-over step), `total_steps`, `source {url, title}`: a hybrid guide's sketch is drawn (#533); its steps replace the plan's steps after `step_seq` |
 | `takeover.started` | `step_seq` (the owner took control of the paused page, ADR 0008) |
 | `takeover.ended` | `step_seq`, `reason: "handed_back"\|"idle"\|"closed"\|"cancelled"`, `done?: "barrier"\|"step"\|"rest"` |
 

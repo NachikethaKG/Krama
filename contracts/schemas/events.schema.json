@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "events.schema.json",
   "title": "RunEvent",
-  "$comment": "v1.7. Live-view events sent over SSE on GET /runs/{id}/events. SSE `event:` = type, `id:` = seq. Keep-alives are SSE comment lines, not events.",
+  "$comment": "v1.8. Live-view events sent over SSE on GET /runs/{id}/events. SSE `event:` = type, `id:` = seq. Keep-alives are SSE comment lines, not events.",
   "type": "object",
   "oneOf": [
     { "$ref": "#/$defs/RunStartedEvent" },
@@ -17,6 +17,7 @@
     { "$ref": "#/$defs/RunFailedEvent" },
     { "$ref": "#/$defs/RunCancelledEvent" },
     { "$ref": "#/$defs/RunResumedEvent" },
+    { "$ref": "#/$defs/RunSketchingEvent" },
     { "$ref": "#/$defs/TakeoverStartedEvent" },
     { "$ref": "#/$defs/TakeoverEndedEvent" }
   ],
@@ -163,6 +164,11 @@
           "type": "boolean",
           "default": false,
           "description": "The run's owner may take over the live page now (POST /runs/{id}/takeover, ADR 0008)."
+        },
+        "sketch_available": {
+          "type": "boolean",
+          "default": false,
+          "description": "An auth_wall pause of a task run while sketch guides are on (ADR 0015): the owner may continue without signing in (POST /runs/{id}/sketch). The steps so far stay recorded; the rest becomes a sketch."
         }
       }
     },
@@ -215,6 +221,22 @@
           "minimum": 1,
           "description": "The step the run was on; null if it was cancelled before the first step"
         }
+      }
+    },
+    "RunSketchingEvent": {
+      "title": "RunSketchingEvent",
+      "type": "object",
+      "description": "A hybrid guide (ADR 0015, #533): the owner chose to continue without signing in and the sketch is drawn. step_seq is the hand-over step (the owner signs in themselves, performed_by human); the sketch steps follow it, up to total_steps. Steps after step_seq announced before are replaced.",
+      "required": ["type", "run_id", "seq", "ts", "step_seq", "total_steps", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "run.sketching" },
+        "run_id": { "type": "string", "format": "uuid" },
+        "seq": { "type": "integer", "minimum": 1 },
+        "ts": { "type": "string", "format": "date-time" },
+        "step_seq": { "type": "integer", "minimum": 1 },
+        "total_steps": { "type": "integer", "minimum": 1 },
+        "source": { "$ref": "common.schema.json#/$defs/GuideSource" }
       }
     },
     "RunResumedEvent": {

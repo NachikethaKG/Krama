@@ -1691,6 +1691,22 @@
         "title": "RunPage",
         "type": "object"
       },
+      "RunSketchRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "step_seq": {
+            "description": "The paused step: it becomes the hand-over step.",
+            "minimum": 1.0,
+            "title": "Step Seq",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "step_seq"
+        ],
+        "title": "RunSketchRequest",
+        "type": "object"
+      },
       "RunStatus": {
         "enum": [
           "queued",
@@ -5308,6 +5324,100 @@
           }
         },
         "summary": "Hand Back",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/v1/runs/{run_id}/sketch": {
+      "post": {
+        "description": "Continue a run paused at a sign-in wall without signing in (ADR 0015, #533). The steps so far stay\nrecorded, the paused step becomes \"sign in yourself\", and the rest of the task is drawn as a sketch from\nthe site's own help. The run then completes with a `hybrid` workflow, or fails with `no_sketch`.",
+        "operationId": "sketch_run_api_v1_runs__run_id__sketch_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunSketchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "No run with this id"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The run isn't paused at a sign-in wall at this step"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Sketch guides are off (no GROQ_API_KEY)"
+          }
+        },
+        "summary": "Sketch Run",
         "tags": [
           "runs"
         ]

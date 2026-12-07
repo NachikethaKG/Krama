@@ -104,6 +104,10 @@
     "confidence": {
       "high": "High confidence: the steps come from the maker's own help page, which matches your device.",
       "medium": "Medium confidence: the maker's help page may be for a different model or version than yours."
-    }
+    },
+    "hybridLabel": "Recorded, then sketched",
+    "hybrid": "{last, plural, one {Step 1 was} other {Steps 1–# were}} recorded on {site}. In step {step} you sign in yourself; after that, the screens are sketches.",
+    "hybridFromStart": "In step {step} you sign in to {site} yourself; after that, the screens are sketches.",
+    "theSite": "the site"
   }
 }

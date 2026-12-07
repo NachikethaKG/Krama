@@ -28,7 +28,7 @@ from app.runs.takeover_relay import ApiTakeoverRelay, RemoteTakeover
 
 JOB = "run_job"
 CONTROL = "krama:runs:control"
-"""API → worker: {"action": "stop" | "resume", "run_id": ...}."""
+"""API → worker: {"action": "stop" | "resume" | "sketch", "run_id": ...}."""
 FINAL = frozenset({RunStatus.VERIFIED, RunStatus.FAILED, RunStatus.CANCELLED})
 
 type Decision = Literal["allow", "deny"]
@@ -82,6 +82,23 @@ class ArqExecutor:
         if not await self._store.transition(run_id, RunStatus.RUNNING, resumed, from_=RunStatus.PAUSED):
             return False  # e.g. the pause timed out in the worker meanwhile
         await self._signal("resume", run_id)
+        return True
+
+    async def sketch(self, run_id: UUID, step_seq: int) -> bool:
+        """Continue a sign-in pause as a sketch (#533). The worker offered it in the pause's own event."""
+        try:
+            status, current = await self._store.current_step(run_id)
+        except RunNotFoundError:
+            return False
+        if status is not RunStatus.PAUSED or current != step_seq:
+            return False
+        pause = await self._store.last_pause(run_id)
+        if not pause or not pause.get("sketch_available") or pause.get("step_seq") != step_seq:
+            return False
+        resumed = {"step_seq": step_seq, "decision": "allow"}
+        if not await self._store.transition(run_id, RunStatus.RUNNING, resumed, from_=RunStatus.PAUSED):
+            return False
+        await self._signal("sketch", run_id)
         return True
 
     def takeover(self, run_id: UUID) -> RemoteTakeover | None:

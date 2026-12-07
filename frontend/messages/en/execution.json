@@ -193,7 +193,13 @@
     "signedInSummary": "Do it for me now acts in your own account on this site.",
     "backToTutorial": "Back to your tutorial",
     "sketchReady": "Sketch guide ready",
-    "sketchSummary": "{count, plural, one {# step} other {# steps}} drawn from the maker's help page. The screens are sketches: yours should look roughly like this."
+    "sketchSummary": "{count, plural, one {# step} other {# steps}} drawn from the maker's help page. The screens are sketches: yours should look roughly like this.",
+    "continueAsSketch": "Continue without signing in (sketch guide)",
+    "continueAsSketchHint": "Krama keeps the steps so far, then draws the rest from the site's own help. Nothing is typed into the sign-in form.",
+    "sketchFailed": "Couldn't continue as a sketch",
+    "sketchDrawing": "Reading the site's own help and drawing the rest of the steps… This usually takes 15–30 seconds.",
+    "sketchFrom": "After step {step}, where you sign in yourself, the screens are a sketch based on",
+    "hybridSummary": "{count, plural, one {# step} other {# steps}}: recorded on the real site up to the sign-in (step {step}), then sketched from the site's own help."
   },
   "noSketch": {
     "title": "Krama couldn't draw a sketch for this",

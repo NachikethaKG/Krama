@@ -35,10 +35,12 @@ from app.agent.page_text import PAGE_BUDGET_CHARS
 from app.agent.runlog import MASK, ScriptedStep, looks_sensitive, mask_expected, run_script
 from app.agent.vision import VisionLocator, masked_screenshot
 from app.contracts_gen.events_schema import PauseReason
+from app.contracts_gen.guide_schema import GuideRequest
 from app.contracts_gen.plan_schema import PlannedStep
 from app.db import WorkflowStepRow
 from app.db.base import literal_values
 from app.guides.maker import GuideMaker, NoSketch
+from app.guides.official import brand_of_site
 from app.guides.sketch import ORIGIN as SKETCH_ORIGIN
 from app.guides.sketch import plan_steps as sketch_plan
 from app.guides.sketch import serve as serve_sketch
@@ -99,6 +101,11 @@ class RunExecutor(Protocol):
 
     async def confirm(self, run_id: UUID, step_seq: int, decision: Decision) -> bool:
         """Answer a run paused at `step_seq`. False if it isn't paused there."""
+        ...
+
+    async def sketch(self, run_id: UUID, step_seq: int) -> bool:
+        """Continue a run paused at a sign-in wall without signing in (#533): the rest becomes a sketch. False
+        unless it is paused at `step_seq` with `sketch_available`."""
         ...
 
 
@@ -163,6 +170,15 @@ HUMAN_CAP = 0.7
 step."""
 
 
+class _SketchRest(Exception):
+    """The owner continued a sign-in pause without signing in (#533): the step loop stops here, and the rest
+    of the task becomes a sketch."""
+
+    def __init__(self, step_seq: int) -> None:
+        super().__init__(step_seq)
+        self.step_seq = step_seq
+
+
 def _verification(out: StepOutcome, *, by_hand: bool) -> dict[str, Any]:
     assert out.verification is not None
     stored = out.verification.verification.model_dump(mode="json")
@@ -202,6 +218,12 @@ class InProcessExecutor:
         """Active takeovers: one controller per run."""
         self._handbacks: dict[UUID, str] = {}
         """What the owner said they did when handing back (barrier / step / rest), until the run uses it."""
+        self._sketchable: set[UUID] = set()
+        """Runs paused at a sign-in wall that may continue as a sketch (#533)."""
+        self._sketching: set[UUID] = set()
+        """Runs whose owner chose that: the step loop hands the rest of the task to `_sketch_rest`."""
+        self._live_rows: dict[UUID, list[WorkflowStepRow]] = {}
+        """Each step loop's finished rows: a hybrid keeps them as its recorded part."""
 
     @property
     def artifacts_dir(self) -> Path:
@@ -238,6 +260,26 @@ class InProcessExecutor:
         if not await self._store.transition(run_id, RunStatus.RUNNING, resumed, from_=RunStatus.PAUSED):
             return False
         return self.resume(run_id)
+
+    async def sketch(self, run_id: UUID, step_seq: int) -> bool:
+        try:
+            status, current = await self._store.current_step(run_id)
+        except RunNotFoundError:
+            return False
+        waiting = self._answers.get(run_id)
+        if (
+            status is not RunStatus.PAUSED
+            or current != step_seq
+            or waiting is None
+            or waiting.done()
+            or run_id not in self._sketchable
+        ):
+            return False
+        await self.end_takeover(run_id, "closed")
+        resumed = {"step_seq": step_seq, "decision": "allow"}
+        if not await self._store.transition(run_id, RunStatus.RUNNING, resumed, from_=RunStatus.PAUSED):
+            return False
+        return self.resume(run_id, sketch=True)
 
     async def stop(self, run_id: UUID) -> None:
         """Stop a run's steps and close its browser. The caller has already recorded why in the database (the
@@ -311,12 +353,14 @@ class InProcessExecutor:
         if session is not None:
             await session.end(reason)
 
-    def resume(self, run_id: UUID) -> bool:
+    def resume(self, run_id: UUID, *, sketch: bool = False) -> bool:
         """Let a paused run go on. The caller has already moved it back to running in the database. False if
-        it isn't waiting here."""
+        it isn't waiting here. `sketch`: the owner continues a sign-in pause without signing in (#533)."""
         waiting = self._answers.get(run_id)
         if waiting is None or waiting.done():
             return False
+        if sketch and run_id in self._sketchable:
+            self._sketching.add(run_id)
         waiting.set_result(None)
         return True
 
@@ -453,16 +497,28 @@ class InProcessExecutor:
             recording = None
             if not do_it:  # a do-it run shows the user's own data: no rrweb recording is kept (P14)
                 await observer.start_recording(page)
+            hybrid: dict[str, Any] | None = None
             try:
                 verify_timeout_s = target.verify_timeout_s or env.verify_timeout_s
-                if job.mode == "steps" and job.kind == "task":
-                    rows = await self._decided(job, executor, observer, page, verify_timeout_s)
-                else:
-                    rows = await self._steps(job, executor, observer, page, verify_timeout_s)
+                try:
+                    if job.mode == "steps" and job.kind == "task":
+                        rows = await self._decided(job, executor, observer, page, verify_timeout_s)
+                    else:
+                        rows = await self._steps(job, executor, observer, page, verify_timeout_s)
+                except _SketchRest as rest:
+                    done = list(self._live_rows.get(run_id, []))
+                    made = await self._sketch_rest(
+                        job, done, rest.step_seq, session.context, page, observer, verify_timeout_s
+                    )
+                    rows, hybrid = made if made is not None else (None, None)
             finally:
+                self._sketching.discard(run_id)
+                self._live_rows.pop(run_id, None)
                 if not do_it:
                     recording = await observer.stop_recording()
-            missing = await self._missing_part(job, rows, page) if rows is not None else None
+            # A hybrid's last steps ran on its sketch: there is no real page to check the task on.
+            checked = rows is not None and hybrid is None
+            missing = await self._missing_part(job, rows, page) if checked and rows is not None else None
         if rows is None:
             return  # failed, paused out or cancelled; the store already says so
         if missing is not None:
@@ -501,6 +557,7 @@ class InProcessExecutor:
             recording_path=self._artifact_key(recording.path),
             viewport=_viewport(config),
             duration_ms=round((time.perf_counter() - t0) * 1000),
+            workflow_fields=hybrid,
         )
 
     async def _steps(
@@ -512,6 +569,7 @@ class InProcessExecutor:
         env, store = self._env, self._store
         steps = list(job.steps)
         rows: list[WorkflowStepRow] = []
+        self._live_rows[job.run_id] = rows
         budget = _Recovery(max_replans=env.max_replans_per_run)
         self._paused_s[job.run_id] = 0.0
         stored: dict[int, dict[str, Any]] = {}
@@ -650,6 +708,7 @@ class InProcessExecutor:
             )  # fmt: skip
             return None
         rows: list[WorkflowStepRow] = []
+        self._live_rows[job.run_id] = rows
         done: list[str] = []
         last_action: str | None = None
         calls = stalled = 0
@@ -1078,6 +1137,122 @@ class InProcessExecutor:
             },
         )
 
+    async def _sketch_rest(
+        self,
+        job: RunJob,
+        done: list[WorkflowStepRow],
+        at: int,
+        context: Any,
+        page: Page,
+        observer: Observer,
+        verify_timeout_s: float,
+    ) -> tuple[list[WorkflowStepRow], dict[str, Any]] | None:
+        """A hybrid guide (ADR 0015 §7, #533): the run stopped at a sign-in wall at step `at`, and its owner
+        chose not to sign in. The steps that ran stay recorded. Step `at` becomes the hand-over (the owner
+        signs in themselves). The rest of the task is drawn from the site's own help and recorded on the
+        sketch like a guide run, in the same recording. The rows and the workflow's sketch fields, or None if
+        the run stopped."""
+        env, store = self._env, self._store
+        if env.guides is None:
+            await store.fail(
+                job.run_id, from_=RunStatus.RUNNING, message="Sketch guides need GROQ_API_KEY on the server",
+                reason="guides_unavailable", step_seq=at,
+            )  # fmt: skip
+            return None
+        site = urlsplit(job.target_url).hostname or host_of(job.target_url)  # no port
+        request = GuideRequest(device_kind="website", brand=brand_of_site(site), task=job.prompt)
+        await store.add_guide(job, request)
+        made = await env.guides.make(request, site=site)
+        if isinstance(made, NoSketch):
+            source = made.source.as_json() if made.source else None
+            await store.save_guide(
+                job.run_id, source=source, answer=made.answer, llm_calls=made.llm_calls,
+                draft=made.draft.model_dump(mode="json") if made.draft else None,
+            )  # fmt: skip
+            await store.fail(
+                job.run_id, from_=RunStatus.RUNNING, message=made.answer, reason="no_sketch", why=made.reason,
+                answer=made.answer, sources=[source] if source else [], problems=made.problems, step_seq=at,
+            )  # fmt: skip
+            return None
+        sketch = made.sketch
+        drawn_steps = sketch_plan(sketch.draft)
+        steps = [s.model_copy(update={"seq": at + n}) for n, s in enumerate(drawn_steps, start=1)]
+        source = made.source.as_json()
+        await store.save_guide(
+            job.run_id, source=source, confidence_level=made.confidence_level,
+            draft=sketch.draft.model_dump(mode="json"), screens=sketch.pages(), llm_calls=made.llm_calls,
+        )  # fmt: skip
+        sketching = {"step_seq": at, "total_steps": at + len(steps), "source": source}
+        if not await store.event(job.run_id, "run.sketching", sketching):
+            return None
+        hand_over = await self._hand_over(job, at, site, page)
+        if hand_over is None:
+            return None
+
+        async def route(r: Any) -> None:
+            await serve_sketch(sketch, r)
+
+        await context.route("**/*", route)  # from here nothing leaves the browser but the sketch's pages
+        try:
+            await page.goto(SKETCH_ORIGIN + sketch.start_path)
+        except PlaywrightError:
+            await store.fail(
+                job.run_id, from_=RunStatus.RUNNING, message="Couldn't open the sketch", reason="crash",
+                step_seq=at,
+            )  # fmt: skip
+            return None
+        # Like a guide: exact role and name, no vision, heal, replan or policy (nothing real can change).
+        drawn = replace(job, steps=steps, kind="guide")
+        sketched = await self._steps(drawn, ActionExecutor(page, vision=None, exact=True), observer, page,
+                                     verify_timeout_s)  # fmt: skip
+        if sketched is None:
+            return None
+        for row in sketched:
+            row.sketch = True
+        fields = {"kind": "hybrid", "confidence_level": made.confidence_level, "sources": [source]}
+        return [*done, hand_over, *sketched], fields
+
+    async def _hand_over(self, job: RunJob, seq: int, site: str, page: Page) -> WorkflowStepRow | None:
+        """The hybrid's hand-over step (#533): done by the owner (`performed_by: human`), with no element. It
+        shows the sign-in page as Krama reached it; nothing was typed there."""
+        text = f"Sign in to {site} yourself. From here on, the screens are a sketch."
+        started = {"step_seq": seq, "instruction_text": text}
+        if not await self._store.event(job.run_id, "step.started", started, current_seq=seq, retry_count=0):
+            return None
+        shot = await self._focus_shot(job, seq, page)
+        parts = urlsplit(page.url)
+        url = f"{parts.scheme}://{parts.netloc}{parts.path}"  # no query: a sign-in URL can carry a token
+        try:
+            title = await page.title()
+        except PlaywrightError:
+            title = ""
+        verification = {"result": "verified", "method": ["url"], "confidence": HUMAN_CAP}
+        verified = {"step_seq": seq, "method": ["url"], "confidence": HUMAN_CAP, "performed_by": "human"}
+        if not await self._store.event(job.run_id, "step.verified", verified):
+            return None
+        now = datetime.now(UTC)
+        return WorkflowStepRow(
+            seq=seq,
+            action={"type": "wait"},
+            target={},
+            instruction_text=text,
+            expected_state={},
+            observed_state={
+                "url": url,
+                "title": title,
+                "headings": [],
+                "screenshot_path": shot,
+                "captured_at": now.isoformat(),
+            },
+            verification=verification,
+            risk="low",
+            performed_by="human",
+            sensitive=False,
+            screenshot_path=shot,
+            start_ms=_epoch_ms(now),
+            end_ms=_epoch_ms(now),
+        )
+
     async def _sign_in(self, job: RunJob, target: TargetSetup) -> None:
         """A sign-in run (ADR 0007): the site's sign-in page in a fresh browser, paused for the owner to sign
         in by hand in a takeover. Each hand-back, Krama asks the site who is signed in; once someone is, it
@@ -1183,7 +1358,10 @@ class InProcessExecutor:
         if decision.verdict == "allow":
             return True
         if decision.verdict == "pause" and decision.reason in PAUSE_REASONS:
-            return await self._pause(job, step.seq, decision.reason, decision.message or None, page=page)
+            allowed = await self._pause(job, step.seq, decision.reason, decision.message or None, page=page)
+            if allowed and job.run_id in self._sketching:
+                raise _SketchRest(step.seq)  # the owner won't sign in: the rest becomes a sketch (#533)
+            return allowed
         # A stop, or a pause the contract can't express: never continue.
         await self._store.fail(
             job.run_id,
@@ -1291,6 +1469,11 @@ class InProcessExecutor:
                     page, step_seq, hosts, open_sign_in=job.kind == "sign_in"
                 )
                 paused["takeover_available"] = True
+            sketchable = reason == "auth_wall" and job.kind == "task" and self._env.guides is not None
+            if page is not None and sketchable:
+                # A sign-in wall (#533): the owner may continue without signing in, as a sketch.
+                self._sketchable.add(job.run_id)
+                paused["sketch_available"] = True
             if not await self._store.transition(
                 job.run_id, RunStatus.PAUSED, paused, from_=RunStatus.RUNNING
             ):
@@ -1310,6 +1493,7 @@ class InProcessExecutor:
         finally:
             self._answers.pop(job.run_id, None)
             self._takeover_pages.pop(job.run_id, None)
+            self._sketchable.discard(job.run_id)
             # Still active only if the pause ended without an answer (cancel, timeout): its WebSocket closes.
             await self.end_takeover(job.run_id, "cancelled")
             if job.run_id in self._paused_s:

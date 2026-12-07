@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SketchNotice } from "@/components/player/SketchNotice";
 import { TutorialStatusBadge } from "@/components/tutorials/TutorialStatusBadge";
+import type { Workflow } from "@krama/contracts-ts";
 import { HttpApiClient } from "@/lib/api";
 import { workflowFreshness } from "@/lib/freshness";
 
@@ -57,6 +58,29 @@ describe("sketch guides are never called verified (#532)", () => {
       <SketchNotice workflow={{ kind: "verified", confidence_level: null, sources: [], created_at: null }} />,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("hybrid guides (#533)", () => {
+  it("says which steps were recorded and where the sketch begins", () => {
+    const step = (seq: number, sketch: boolean) => ({ seq, sketch }) as unknown as Workflow["steps"][number];
+    render(
+      <SketchNotice
+        workflow={{
+          kind: "hybrid",
+          confidence_level: "high",
+          sources: [{ url: "https://support.atlassian.com/trello/new-board", title: "Create a board" }],
+          created_at: "2026-12-07T10:00:00Z",
+          target_url: "https://trello.com/",
+          steps: [step(1, false), step(2, false), step(3, false), step(4, true), step(5, true)],
+        }}
+      />,
+    );
+
+    expect(screen.getByTestId("sketch-notice")).toHaveTextContent("Recorded, then sketched");
+    expect(screen.getByTestId("sketch-hybrid")).toHaveTextContent(
+      "Steps 1–2 were recorded on trello.com. In step 3 you sign in yourself",
+    );
   });
 });
 

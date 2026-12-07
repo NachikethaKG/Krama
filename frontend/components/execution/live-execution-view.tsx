@@ -85,6 +85,7 @@ export function LiveExecutionView({ runId, speed, client, className = "" }: Live
     proposedPlan,
     policyStop,
     takeover,
+    sketch,
     runError,
     replanState,
     elapsedSeconds,
@@ -111,11 +112,25 @@ export function LiveExecutionView({ runId, speed, client, className = "" }: Live
   const signIn = run?.kind === "sign_in";
   // A sketch-guide run (ADR 0015): never called verified; when no sketch was drawn, the text answer instead.
   const guide = run?.kind === "guide";
-  const noSketch = guide ? noSketchOf(runError?.details as Record<string, unknown> | undefined) : null;
+  // A guide run, or a task run whose owner continued a sign-in wall as a sketch (#533), may draw no sketch.
+  const noSketch = noSketchOf(runError?.details as Record<string, unknown> | undefined);
   const back = useSearchParams()?.get("back") ?? null;
   const backTo = back && back.startsWith("/") && !back.startsWith("//") ? back : null;
   const [watching, setWatching] = useState(false);
   const [takeoverError, setTakeoverError] = useState<string | null>(null);
+  // "Continue without signing in" (#533): asked for, until run.sketching says the sketch is drawn.
+  const [sketchAsked, setSketchAsked] = useState(false);
+  const [sketchError, setSketchError] = useState<string | null>(null);
+  const continueAsSketch = async (stepSeq: number) => {
+    setSketchError(null);
+    setSketchAsked(true);
+    try {
+      await api.sketchRun(runId, stepSeq);
+    } catch (err) {
+      setSketchAsked(false);
+      setSketchError(errorMessage(err, t("view.sketchFailed")));
+    }
+  };
   const startTakeover = async () => {
     setTakeoverError(null);
     try {
@@ -319,6 +334,25 @@ export function LiveExecutionView({ runId, speed, client, className = "" }: Live
               ) : null}
             </div>
           ) : null}
+          {pauseDetails.sketchAvailable && !watching && !takeover.active ? (
+            <div className="mt-2 flex flex-wrap items-center gap-2" data-testid="sketch-offer">
+              <button
+                type="button"
+                data-testid="continue-as-sketch-btn"
+                disabled={sketchAsked || isConfirming}
+                onClick={() => void continueAsSketch(pauseDetails.stepSeq)}
+                className="kr-btn kr-btn-ghost px-3.5 py-1.5 text-xs"
+              >
+                {t("view.continueAsSketch")}
+              </button>
+              <span className="text-xs text-ink-300">{t("view.continueAsSketchHint")}</span>
+              {sketchError ? (
+                <span role="alert" data-testid="sketch-error" className="text-xs font-semibold text-danger">
+                  {sketchError}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
         </PauseBanner>
       )}
 
@@ -330,6 +364,23 @@ export function LiveExecutionView({ runId, speed, client, className = "" }: Live
           onEnded={() => setWatching(false)}
           signIn={signIn}
         />
+      )}
+
+      {sketchAsked && !sketch && runStatus === "running" && (
+        <p role="status" data-testid="sketch-drawing" className="kr-glass rounded-2xl px-4 py-3 text-sm text-ink-300">
+          {t("view.sketchDrawing")}
+        </p>
+      )}
+
+      {sketch && (
+        <p data-testid="sketch-from" className="text-xs text-ink-400">
+          {t("view.sketchFrom", { step: sketch.stepSeq })}{" "}
+          {sketch.source.url.startsWith("https://") ? (
+            <a href={sketch.source.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">
+              {sketch.source.title || sketch.source.url}
+            </a>
+          ) : null}
+        </p>
       )}
 
       {runStatus === "failed" && noSketch && <NoSketchCard details={noSketch} />}
@@ -422,12 +473,14 @@ export function LiveExecutionView({ runId, speed, client, className = "" }: Live
         >
           <div>
             <div className="kr-display kr-gradient-text text-2xl font-extrabold">
-              {guide ? t("view.sketchReady") : t("view.tutorialReady")}
+              {guide || sketch ? t("view.sketchReady") : t("view.tutorialReady")}
             </div>
             <div className="text-xs font-normal text-ink-300">
-              {guide
-                ? t("view.sketchSummary", { count: totalSteps })
-                : t("view.completedSummary", { count: totalSteps })}
+              {sketch
+                ? t("view.hybridSummary", { count: totalSteps, step: sketch.stepSeq })
+                : guide
+                  ? t("view.sketchSummary", { count: totalSteps })
+                  : t("view.completedSummary", { count: totalSteps })}
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">

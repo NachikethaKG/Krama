@@ -417,6 +417,11 @@ export interface ApiClient {
   forgetSiteProfile(site: string): Promise<void>;
   /** POST /runs/{id}/takeover: take control of the paused run's live page (ADR 0008). 409 when none is possible. */
   startTakeover(runId: string): Promise<Run>;
+  /**
+   * POST /runs/{id}/sketch → 202 Run: continue a run paused at a sign-in wall without signing in (#533, ADR 0015).
+   * Only when the pause says `sketch_available`. 409 otherwise; 503 `llm_unavailable` when sketch guides are off.
+   */
+  sketchRun(runId: string, stepSeq: number): Promise<Run>;
   /** POST /runs/{id}/handback: end the takeover and say what was done (barrier | step | rest). */
   handBack(runId: string, stepSeq: number, done: HandBackDone): Promise<Run>;
   /** WS /runs/{id}/screen: the live page's frames, and the owner's input back. */
@@ -1017,6 +1022,10 @@ export class HttpApiClient implements ApiClient {
 
   startSignIn(site: string): Promise<Run> {
     return this.request<Run>(`/sites/${encodeURIComponent(site)}/sign-in`, this.json("POST"));
+  }
+
+  sketchRun(runId: string, stepSeq: number): Promise<Run> {
+    return this.request<Run>(`/runs/${encodeURIComponent(runId)}/sketch`, this.json("POST", { step_seq: stepSeq }));
   }
 
   startSignInAt(url: string): Promise<Run> {
@@ -1952,6 +1961,14 @@ export class MockApiClient implements ApiClient {
       retry_count: 0,
       created_at: nowTs(),
     };
+  }
+
+  async sketchRun(runId: string, stepSeq: number): Promise<Run> {
+    const run = await this.getRun(runId);
+    if (run.status !== "paused" || run.current_seq !== stepSeq) {
+      throw mockError(409, "run_not_active", `Run ${run.status} can't continue as a sketch at step ${stepSeq}`);
+    }
+    return { ...run, status: "running" };
   }
 
   async startTakeover(runId: string): Promise<Run> {

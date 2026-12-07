@@ -100,6 +100,7 @@ export type RunEvent =
   | RunFailedEvent
   | RunCancelledEvent
   | RunResumedEvent
+  | RunSketchingEvent
   | TakeoverStartedEvent
   | TakeoverEndedEvent;
 /**
@@ -538,6 +539,10 @@ export interface RunPausedEvent {
    * The run's owner may take over the live page now (POST /runs/{id}/takeover, ADR 0008).
    */
   takeover_available?: boolean;
+  /**
+   * An auth_wall pause of a task run while sketch guides are on (ADR 0015): the owner may continue without signing in (POST /runs/{id}/sketch). The steps so far stay recorded; the rest becomes a sketch.
+   */
+  sketch_available?: boolean;
 }
 export interface RunCompletedEvent {
   type: "run.completed";
@@ -582,6 +587,18 @@ export interface RunResumedEvent {
   ts: string;
   step_seq: number;
   decision: "allow";
+}
+/**
+ * A hybrid guide (ADR 0015, #533): the owner chose to continue without signing in and the sketch is drawn. step_seq is the hand-over step (the owner signs in themselves, performed_by human); the sketch steps follow it, up to total_steps. Steps after step_seq announced before are replaced.
+ */
+export interface RunSketchingEvent {
+  type: "run.sketching";
+  run_id: string;
+  seq: number;
+  ts: string;
+  step_seq: number;
+  total_steps: number;
+  source: GuideSource;
 }
 /**
  * The run's owner took control of the paused run's page (ADR 0008). The run stays paused.
@@ -1032,6 +1049,18 @@ export interface RunHandBackRequest {
 export interface RunConfirmRequest {
   step_seq: number;
   decision: "allow" | "deny";
+}
+/**
+ * Continue a run paused at a sign-in wall without signing in (ADR 0015, #533): the rest becomes a sketch. Only when the pause says sketch_available.
+ *
+ * This interface was referenced by `Run`'s JSON-Schema
+ * via the `definition` "RunSketchRequest".
+ */
+export interface RunSketchRequest {
+  /**
+   * The paused step: it becomes the hand-over step.
+   */
+  step_seq: number;
 }
 export interface ShareLink {
   id: string;
