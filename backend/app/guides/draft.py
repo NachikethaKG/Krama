@@ -270,6 +270,13 @@ def check(draft: GuideDraft, page_text: str) -> list[str]:
             problems.append(f"step {n}: select can't use {step.target!r}, a {item.kind}")
         if not step.instruction.strip():
             problems.append(f"step {n}: it has no instruction")
+        before = draft.steps[n - 2] if n > 1 else None
+        if before is not None and before.action == "type" and before.screen_id != step.screen_id:
+            # Typing never opens a screen: the sketch would stay on the form (#534, Windows background).
+            problems.append(
+                f"step {n}: it is on another screen, but step {n - 1} only types; "
+                "add the step that opens it (e.g. select Open or Save) on the same screen as the typing"
+            )
     return problems
 
 

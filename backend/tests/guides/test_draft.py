@@ -45,7 +45,31 @@ def test_check_lists_what_code_cannot_fix() -> None:
         "step 2: 'Nowhere' is on no screen",
         "step 4: select can't use 'Let Windows manage my default printer', a toggle",
         "step 5: type needs a text_field, but 'Office printer' is a list_item",
+        "step 6: it is on another screen, but step 5 only types; add the step that opens it "
+        "(e.g. select Open or Save) on the same screen as the typing",
     ]
+
+
+def test_check_wants_a_step_that_opens_the_next_screen_after_typing() -> None:
+    """#534: "type a file name", then a step on another screen; typing opens nothing, so the run stuck."""
+
+    def screen(sid: str, kind: str, label: str) -> dict[str, Any]:
+        return {"id": sid, "title": sid, "layout": "form", "items": [{"label": label, "kind": kind}]}
+
+    def step(sid: str, action: str, target: str) -> dict[str, Any]:
+        return {"screen_id": sid, "target": target, "action": action, "value": "x", "instruction": "Do it.",
+                "source_quote": "select the printer you want"}  # fmt: skip
+
+    screens = [screen("s1", "text_field", "Name"), screen("s2", "menu_item", "Fit")]
+    steps = [step("s1", "type", "Name"), step("s2", "select", "Fit")]
+    data = {"title": "t", "model_quote": "", "screens": screens, "steps": steps}
+    assert check(GuideDraft.model_validate(data), PAGE_TEXT) == [
+        "step 2: it is on another screen, but step 1 only types; add the step that opens it "
+        "(e.g. select Open or Save) on the same screen as the typing"
+    ]
+    screens[0]["items"].append({"label": "Open", "kind": "button"})
+    steps.insert(1, step("s1", "select", "Open"))
+    assert check(GuideDraft.model_validate(data), PAGE_TEXT) == []
 
 
 def _fake(*responses: tuple[list[str], dict[str, Any]]) -> FakeProvider:
