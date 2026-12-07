@@ -2,6 +2,17 @@
 
 Every change to `contracts/` is listed here. Additive change = minor version bump; breaking change = major bump + ADR.
 
+## 1.25 (#533)
+
+Hybrid guides (ADR 0015). Additive.
+
+- `events.schema.json` v1.8: `RunPausedEvent.sketch_available`, true on an `auth_wall` pause of a task run while
+  sketch guides are on. `POST /runs/{id}/sketch` then continues without signing in: the steps so far stay
+  recorded, one hand-over step (`performed_by: human`) says where the sketch begins, and the rest of the task is
+  drawn from the site's own help. New `RunSketchingEvent` (`run.sketching`): the hand-over `step_seq`, the new
+  `total_steps` and the `source`. The run completes with a workflow of `kind: "hybrid"`, or fails with
+  `details.reason: no_sketch` like a guide run.
+
 ## 1.24 (#532)
 
 Sketch guides in the UI (ADR 0015). Additive.
