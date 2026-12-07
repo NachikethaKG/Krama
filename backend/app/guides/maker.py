@@ -61,14 +61,16 @@ class GuideMaker:
         self._llm = llm
         self._max_pages = max_pages
 
-    async def make(self, request: GuideRequest) -> Prepared | NoSketch:
+    async def make(self, request: GuideRequest, *, site: str | None = None) -> Prepared | NoSketch:
+        """`site`: a hybrid guide's host (#533). Its own domain counts as official, and the sketch
+        shows it."""
         what = f"{request.brand} {request.task}".strip()
         try:
             found = await self._search.search(request)
         except GuideSearchError as e:
             message = f"Krama couldn't search for a guide right now ({e}). Try again later."
             return NoSketch("search_failed", message)
-        domains = official_domains(request)
+        domains = official_domains(request, site)
         official = [r for r in found.results if is_official(r.url, domains)][: self._max_pages]
         if not official:
             return NoSketch(
@@ -104,8 +106,8 @@ class GuideMaker:
             )
         level = confidence(request, drafted.draft, page.text, official=True)
         assert level is not None  # official is True
-        site = f"{brand_key(request.brand)}.com" if request.device_kind == "website" else ""
-        sketch = sketch_of(drafted.draft, request.device_kind, site)
+        shown = (site or f"{brand_key(request.brand)}.com") if request.device_kind == "website" else ""
+        sketch = sketch_of(drafted.draft, request.device_kind, shown)
         return Prepared(sketch, source, level, drafted.calls)
 
     async def _first_readable(
