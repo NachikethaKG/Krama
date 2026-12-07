@@ -12,6 +12,8 @@ Hybrid guides (ADR 0015). Additive.
   drawn from the site's own help. New `RunSketchingEvent` (`run.sketching`): the hand-over `step_seq`, the new
   `total_steps` and the `source`. The run completes with a workflow of `kind: "hybrid"`, or fails with
   `details.reason: no_sketch` like a guide run.
+- `run.schema.json` v1.6: `RunSketchRequest` (`step_seq`), the body of `POST /runs/{id}/sketch`. `409 conflict`
+  unless the run is paused there with `sketch_available`; `503 llm_unavailable` when sketch guides are off.
 
 ## 1.24 (#532)
 
