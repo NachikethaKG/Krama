@@ -95,6 +95,8 @@ describe("Contracts TypeScript Types", () => {
           return `cancelled: ${event.reason}`;
         case "run.resumed":
           return `resumed at step ${event.step_seq}`;
+        case "run.sketching":
+          return `sketch from step ${event.step_seq} of ${event.total_steps}`;
         case "takeover.started":
           return `takeover at step ${event.step_seq}`;
         case "takeover.ended":

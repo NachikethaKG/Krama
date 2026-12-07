@@ -60,6 +60,14 @@ export interface PauseDetails {
   planId?: string;
   /** The run's owner may take over the live page now (ADR 0008). */
   takeoverAvailable?: boolean;
+  /** A sign-in wall the owner may skip: continue without signing in, as a sketch guide (#533). */
+  sketchAvailable?: boolean;
+}
+
+/** A hybrid guide (#533): from run.sketching. The hand-over step, and the help page the sketch comes from. */
+export interface SketchState {
+  stepSeq: number;
+  source: { url: string; title: string };
 }
 
 /** Human takeover of the paused page (ADR 0008): from takeover.started / takeover.ended. */
@@ -110,6 +118,8 @@ export interface UseRunExecutionStreamResult {
   proposedPlan: ProposedPlanState | null;
   policyStop: PolicyStopDetails | null;
   takeover: TakeoverState;
+  /** Set once the rest of the run became a sketch (#533). */
+  sketch: SketchState | null;
   runError: ApiError | null;
   workflowId: string | null;
   replanState: ReplanState;
@@ -206,6 +216,7 @@ export function useRunExecutionStream({
   const [policyStop, setPolicyStop] = useState<PolicyStopDetails | null>(null);
   const [takeover, setTakeover] = useState<TakeoverState>({ active: false, endedReason: null });
   const [runError, setRunError] = useState<ApiError | null>(null);
+  const [sketch, setSketch] = useState<SketchState | null>(null);
   const [workflowId, setWorkflowId] = useState<string | null>(null);
   const [replanState, setReplanState] = useState<ReplanState>({ status: "idle", attempt: 0 });
   const [isLoading, setIsLoading] = useState(true);
@@ -429,6 +440,7 @@ export function useRunExecutionStream({
             message: event.message,
             planId: event.plan_id,
             takeoverAvailable: event.takeover_available ?? false,
+            sketchAvailable: event.sketch_available ?? false,
           };
           setPause(pause);
           if (event.reason === "replan_review") {
@@ -451,6 +463,18 @@ export function useRunExecutionStream({
               reason: event.message || prev.reason,
             }));
           }
+          break;
+        }
+        case "run.sketching": {
+          // The steps after the hand-over were the real plan's: the drawn steps replace them (#533).
+          const from = event.step_seq;
+          setSketch({ stepSeq: from, source: event.source });
+          setStepStates((prev) => {
+            const next: Record<number, StepExecutionState> = {};
+            for (const s of Object.values(prev)) if (s.seq <= from) next[s.seq] = s;
+            return next;
+          });
+          setTotalSteps(event.total_steps);
           break;
         }
         case "run.resumed": {
@@ -684,6 +708,7 @@ export function useRunExecutionStream({
     proposedPlan,
     policyStop,
     takeover,
+    sketch,
     runError,
     workflowId,
     replanState,
